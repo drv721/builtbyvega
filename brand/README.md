@@ -1,7 +1,7 @@
 # Built by Vega brand (Ledger in brick), chosen Dec 8, 2026
 
-- Logo: the Ledger seal (ring text "BUILT BY VEGA · NEW YORK CITY · CHICAGO ·", centered between the two rings; thickened italic V centered on its ink; lockup line "NEW YORK CITY · CHICAGO") with the "Built by Vega" wordmark, Vega in italic. Version 2, chosen Dec 9, 2026. Alternate: solid brick stamp.
-- Colors: see tokens.css (light: oat, espresso, Pilsen brick, periwinkle; dark: lake night page, lake card #34476A).
+- Logo: the Ledger seal (ring text "BUILT BY VEGA · CHICAGO · NEW YORK CITY ·", centered between the two rings; thickened italic V centered on its ink; lockup line "CHICAGO · NEW YORK CITY") with the "Built by Vega" wordmark, Vega in italic. Version 2, chosen Dec 9, 2026. Alternate: solid brick stamp. Place order changed to Chicago first on Dec 9, 2026 at Daniel's ask.
+- Colors: tokens.css still holds the older light and dark colors. Since Dec 9 the site uses one blue theme instead; the colors are in docs/rebuild-spec.md (Design rules).
 - Fonts: Instrument Serif (display), Instrument Sans (body), JetBrains Mono (code). All SIL OFL 1.1; license texts for the two Instrument fonts are in this folder.
 
 logo/ (SVG, text outlined, transparent background)
@@ -13,7 +13,7 @@ logo/ (SVG, text outlined, transparent background)
 - favicon.svg
 logo/png/: favicon 32, 180, 512; seals at 1024; lockups at 2000 wide
 
-"light" files go on light backgrounds, "dark" files on dark backgrounds.
+"light" files go on light backgrounds, "dark" files on dark backgrounds. The blue site uses the "dark" files.
 
 Instrument Serif has no bold weight; the V is the italic letter with its outline thickened by a same-color stroke.
 - bbv-brand-one-pager.png / .pdf / .svg: one-page summary of the final logo, colors and type (Dec 9, 2026)
