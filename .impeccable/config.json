@@ -1,0 +1,29 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-09T17:36:18.693Z",
+        "reason": "Locked brand: brand/README.md, brand/tokens.css and docs/rebuild-spec.md fix this; the user's instructions say not to change brand fonts or colors"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-09T17:36:18.702Z",
+        "reason": "Locked brand: brand/README.md, brand/tokens.css and docs/rebuild-spec.md fix this; the user's instructions say not to change brand fonts or colors"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-12-09T17:36:23.779Z",
+        "reason": "Locked brand: oat #F1EADF is --bg in brand/tokens.css, chosen Dec 8, 2026; the user's instructions say not to change brand colors"
+      }
+    ]
+  }
+}
