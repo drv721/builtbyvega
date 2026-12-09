@@ -103,6 +103,7 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 ### 2026-12-09 (signature details)
 - **Approved by Daniel, built:** live NYC and Chicago clocks in a strip above the header (top only; the footer line is locked copy), a "What's your idea?" box in the hero that hands off to the form, the solid seal stamped onto the hero on load and onto the thank-you card, "Start with this" links on each service card that preselect the need, a compact bar with the current section underlined, and drafting-style dimension lines in place of plain dividers.
 - **Calls for Daniel to confirm:** the idea box placeholder "A few words is plenty" is new copy; the button keeps the locked label "Start a project". The stamp sits above the headline on phones (it covered "activated." when placed beside it).
+- **Reloads start at the top (Daniel saw the page open on About):** in-page links no longer leave #section in the address bar, and the browser no longer restores the old scroll spot on reload. Shared links like /#contact still open on that section.
 - **Checked:** both modes at 320, 375, 390, 430, 768, 960 and 1280 px with no sideways scroll, idea and service prefill, reduced motion.
 
 ## Rebuild plan (phases, stop for review after each)

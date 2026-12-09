@@ -741,6 +741,16 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   }
   tick();
 
+  // Reloads start at the top: the browser does not restore the old scroll spot, and
+  // in-page links (menu, buttons) jump without leaving #section in the address bar.
+  // A shared link like /#contact still opens on that section.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    setTimeout(function () { history.replaceState(null, '', location.pathname + location.search); }, 0);
+  });
+
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Go to the form, then focus the first field still empty.
