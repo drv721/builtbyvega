@@ -118,15 +118,11 @@ p { margin: 0; text-wrap: pretty; }
 main:focus { outline: none; }
 
 /* Time bar: live local time in our two cities, Chicago first */
-.timebar { padding-top: env(safe-area-inset-top); border-bottom: 1px solid var(--line); }
-.timebar-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3em 1em; min-height: 34px; padding-top: 6px; padding-bottom: 6px; }
-.timebar .place { font-size: .6875rem; letter-spacing: .18em; }
-.timebar time { display: inline-block; min-width: 8ch; margin-left: .6em; font: 500 .6875rem/1 var(--font-mono); letter-spacing: .06em; color: var(--text); }
-.timebar .sep { color: var(--muted); }
 
 /* Header: sticky */
 .site-header {
   position: sticky; top: 0; z-index: 50;
+  padding-top: env(safe-area-inset-top);
   background: var(--bg); border-bottom: 1px solid var(--line);
 }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
@@ -381,14 +377,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 <a class="skip" href="#main">Skip to content</a>
 
-<aside class="timebar" id="top" aria-label="Local time in our two cities">
-  <p class="wrap timebar-row">
-    <span><span class="place">Chicago</span><time id="t-chi"></time></span>
-    <span class="sep" aria-hidden="true">·</span>
-    <span><span class="place">New York City</span><time id="t-ny"></time></span>
-  </p>
-</aside>
-
 <header class="site-header" id="site-header">
   <div class="wrap header-row">
     <a class="brand-link" href="/" aria-label="Built by Vega, home">
@@ -404,7 +392,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
         <li><a href="#services">What We Do</a></li>
         <li><a href="#process">How We Work</a></li>
         <li><a href="#about">About</a></li>
-        <li><a class="btn" href="#idea">What's Your Idea</a></li>
+        <li><a class="btn" href="#idea">What's Your Idea?</a></li>
       </ul>
     </nav>
   </div>
@@ -419,7 +407,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       <div class="hero-body" id="hero-body">
         <p class="lede" id="hero-lede">You have the idea, we bring it to life. <span class="then">Whether it's a new product or service, a community project or the next chapter of a business you already run.</span></p>
         <div class="actions">
-          <a class="btn" href="#idea">What's Your Idea</a>
+          <a class="btn" href="#idea">What's Your Idea?</a>
           <a class="arrow-btn" href="#approach" aria-label="Go to Our Approach">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5"/></svg>
           </a>
@@ -535,7 +523,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   <section class="section" id="idea" aria-labelledby="idea-title">
     <div class="wrap contact">
       <div class="contact-aside">
-        <p class="label">What's Your Idea</p>
+        <p class="label">What's Your Idea?</p>
         <h2 id="idea-title">Let's find the work you shouldn't be doing yourself.</h2>
         <p>Or write to <a class="email" href="mailto:dan@builtbyvega.com">dan@builtbyvega.com</a></p>
       </div>
@@ -606,17 +594,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Live local time, Chicago first, updated on the minute.
-  var clocks = [['t-chi', 'America/Chicago'], ['t-ny', 'America/New_York']].map(function (c) {
-    return { el: document.getElementById(c[0]), fmt: new Intl.DateTimeFormat('en-US', { timeZone: c[1], hour: 'numeric', minute: '2-digit' }) };
-  });
-  function tick() {
-    var now = new Date();
-    clocks.forEach(function (c) { c.el.textContent = c.fmt.format(now); c.el.dateTime = now.toISOString(); });
-    setTimeout(tick, 60000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50);
-  }
-  tick();
-
   // Sticky header height, so anchors land below it.
   var header = document.getElementById('site-header');
   function headerHeight() { root.style.setProperty('--header-h', header.offsetHeight + 'px'); }
@@ -659,14 +636,17 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     var hb = hero.getBoundingClientRect(), W = hero.clientWidth;
     var lines = lineRects(lede);
     if (!lines.length) return;
-    // The paragraph's lines are balanced, so its last line ends close to its widest. Centering on
-    // the widest line keeps the coin clear of every line above the last one.
-    var end = Math.max.apply(null, lines.map(function (l) { return l.right; }));
-    var bb = body.getBoundingClientRect();
+    // Daniel's placement: horizontally halfway between the right edge of the hero text (headline,
+    // paragraph and buttons) and the side of the page; vertically halfway between the top of the
+    // headline and the bottom of the buttons.
+    var title = lineRects(document.getElementById('hero-title'));
+    var acts = Array.prototype.slice.call(body.querySelectorAll('.actions > *')).map(function (e) { return e.getBoundingClientRect(); });
+    var texts = lines.concat(title, acts);
+    var end = Math.max.apply(null, texts.map(function (l) { return l.right; }));
+    var top = document.getElementById('hero-title').getBoundingClientRect().top;
+    var bottom = Math.max.apply(null, acts.map(function (l) { return l.bottom; }));
     var cx = (end - hb.left + W) / 2;
-    var cy = (bb.top + bb.bottom) / 2 - hb.top;
-    var texts = lines.concat(lineRects(document.getElementById('hero-title')),
-      Array.prototype.slice.call(body.querySelectorAll('.actions > *')).map(function (e) { return e.getBoundingClientRect(); }));
+    var cy = (top + bottom) / 2 - hb.top;
     var r = Math.min(MAX_D / 2, W - cx - 16);
     for (var pass = 0; pass < 3; pass++) {
       texts.forEach(function (t) {

@@ -122,6 +122,11 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Rust button edge:** 2.7:1 against the page. Kept as is with no ring: a button with a text label is identified by its text, so WCAG 1.4.11 does not require its edge to reach 3:1. Focus ring is accent at 6.8:1.
 - **Checks:** Lighthouse 13.7 phone and desktop: home 100/100/100/100 and 99/100/100/100, sample dashboard 100/100/100 with SEO 66 only because it is noindex on purpose. axe-core WCAG 2.2 AA: no violations on either page (the time bar became an aside and the dashboard icon rail a labelled aside, so all content sits in a landmark). Keyboard: every stop has a visible ring and none hides behind the sticky header. No sideways scroll from 160 to 1440 px. Coin never overlaps text; stands still under reduced motion; on desktop it stays hidden until placed so the page does not jump (layout shift 0.008). Still to check on Daniel's iPhone: Safari rendering, the coin spin, the menu.
 
+### 2026-12-09 (Daniel's laptop proofing of the preview)
+- **Clocks removed** from the top of the page. The iPhone notch spacing they carried moved to the sticky header.
+- **Coin re-centered:** horizontally halfway between the right edge of the hero text and the side of the page, vertically halfway between the top of the headline and the bottom of the buttons. It still shrinks to stay clear of text and drops below the text on phones. At 1280 and 1440 px it is 300 px and sits beside the headline and paragraph; the hairline under the headline runs behind it.
+- **"What's Your Idea?"** with a question mark on both buttons, the contact label and the sample dashboard link.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle

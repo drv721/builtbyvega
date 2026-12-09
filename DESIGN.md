@@ -61,7 +61,7 @@ Master files in `brand/logo/`, all Chicago first. The site uses copies in `publi
 Never redraw, recolor or rebuild the logo in CSS or text.
 
 ## Components
-- Buttons: pill, `--button` fill, `--on-button` text, Instrument Sans. Main label everywhere: "What's Your Idea".
+- Buttons: pill, `--button` fill, `--on-button` text, Instrument Sans. Main label everywhere: "What's Your Idea?" (with the question mark, Daniel Dec 9).
 - Arrow button: 52 px circle, `--beige` ring, down arrow, goes to Our Approach.
 - Cards: outline only, `--card-line` border, rounded corners; the V card adds a 3 px `--beige` top rule.
 - Pillars and steps: a `--beige` rule on top, mono accent number or label.
@@ -70,32 +70,30 @@ Never redraw, recolor or rebuild the logo in CSS or text.
 - Rules: 1 px `--line`. Section dividers are drafting dimension lines (a hairline with end ticks).
 
 ## Page structure (locked by the spec)
-1. Time bar, then sticky header: lockup, Our Approach, What We Do, How We Work, About, "What's Your Idea" button. Below 960 px the links fold into a Menu button.
-2. Hero: "Ideas, *activated.*", the two lines of copy, "What's Your Idea" and the arrow button, the coin.
+1. Sticky header: lockup, Our Approach, What We Do, How We Work, About, "What's Your Idea?" button. Below 960 px the links fold into a Menu button.
+2. Hero: "Ideas, *activated.*", the two lines of copy, "What's Your Idea?" and the arrow button, the coin.
 3. Our Approach: four pillars.
 4. What We Do: three cards (V card first), "Start with this" links, closing line.
 5. How We Work: four steps, then the dashboard block linking to /sample-dashboard.
 6. About: Daniel by name; draft text marked for Daniel to write or approve.
-7. What's Your Idea: lead form plus "Or write to" email link.
+7. What's Your Idea?: lead form plus "Or write to" email link.
 8. Footer: seal, "Chicago · New York City" place line, email, year.
 
 `/sample-dashboard` (file `public/sample-dashboard.html`) is a separate read-only page for the made-up Harbor Street Bakery, marked "Sample" throughout and set to noindex.
 
 ## The coin
 - Two sides: the solid stamp in front, the seal on the back. It turns once every 6 s at an even speed, without pauses. With reduced motion it stands still, front facing.
-- A small script places it: centered between the end of the hero paragraph and the right edge, and vertically on the paragraph plus buttons, up to 300 px wide and shrunk until it is at least 28 px from every line of text. If it would be smaller than 132 px, it drops below the text at 168 px.
-- The paragraph's second sentence is balanced (`text-wrap: balance`), so its last line ends close to its widest. The coin centers on the widest line's end, a small deviation from "end of the last line" that keeps it clear of the lines above.
+- A small script places it (Daniel, Dec 9 proofing): horizontally halfway between the right edge of the hero text (headline, paragraph and buttons) and the side of the page; vertically halfway between the top of the headline and the bottom of the buttons. Up to 300 px wide and shrunk until it is at least 28 px from every line of text. If it would be smaller than 132 px, it drops below the text at 168 px.
 - On screens 700 px and wider it stays hidden until placed, so nothing below jumps.
 - The spec says copper foil. The brand bans gradients and glows, so the coin uses the seal files' flat colors with no foil sheen.
 
 ## Signature details (approved by Daniel Dec 9, 2026; restyled in blue)
-- Time bar: a thin strip above the header with live local time, Chicago first, place names in the place-line style.
 - Drafting lines: on load a vertical guide at the text edge and a horizontal guide under the headline draw in; section dividers draw left to right as they come into view. Without JavaScript they are simply shown.
 - "Start with this": a link on each service card that jumps to the form with the matching need already picked.
 - Stamp: the solid seal presses onto the thank-you card after a lead is sent.
 - Current section: the header link for the section in view is underlined in accent (`aria-current="location"`).
 - With reduced motion, each appears in its final state with no movement.
-- Dropped in the update: the hero idea box and the slide-in compact bar.
+- Dropped: the hero idea box and the slide-in compact bar (Dec 9 update), the clocks strip (Daniel's Dec 9 proofing).
 
 ## Voice
 - "We", not "I". Daniel's bio is in third person by name.
@@ -107,6 +105,6 @@ Never redraw, recolor or rebuild the logo in CSS or text.
 - Respect `prefers-reduced-motion`.
 - Hover styles live inside `@media (hover: hover) and (pointer: fine)` so a tap never leaves a stuck hover.
 - Skip link, visible accent focus ring, sticky header accounted for with `scroll-padding-top`.
-- Landmarks: the time bar is an `aside`, then header, main, footer. Every piece of content sits in one.
+- Landmarks: header, main, footer. Every piece of content sits in one.
 - Touch first; tap targets at least 44 px.
 - Alt text on every image; decorative ones empty.
