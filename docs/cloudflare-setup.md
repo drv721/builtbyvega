@@ -48,7 +48,7 @@ Settled: dan@builtbyvega.com. Nothing to do.
 
 ## 5. Before launch (we do these, with your go)
 
-- Put the D1 Database ID in `wrangler.jsonc` and run the migration (step 1).
+- D1 Database ID is in `wrangler.jsonc` (done Dec 9). Still to do: create the `leads` table (step 1).
 - After the deploy, Daniel adds `TURNSTILE_SECRET` (step 3), then we send one real test lead.
 - Real Turnstile site key is in `public/index.html` (done Dec 9).
 - Check the preview version Cloudflare builds from the branch.
