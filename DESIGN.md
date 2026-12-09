@@ -1,135 +1,86 @@
-# DESIGN.md — builtbyvega.com
-> **Claude Code reads this before every build session.**
-> Last updated: 2026-08-10 — reflects the shipped stage-1 build (v15, iteration 3).
+# DESIGN.md: builtbyvega.com
+> Updated 2026-12-09 for the rebuild. Brand: Ledger in brick with periwinkle (chosen Dec 8, 2026; logo version 2 chosen Dec 9, 2026).
+> Read with `brand/README.md`, `brand/tokens.css`, `brand/bbv-brand-one-pager.png` and `docs/rebuild-spec.md`. If this file and those disagree, those win.
 
----
+## Principles
+- Proof first, sales second. The page exists to verify a reputation, then to collect leads.
+- Modern with a heritage look: generous space, thin rules, cream cards on oat paper.
+- No gradients, no glows, no decorative motion.
+- Brand, copy and voice are locked by the spec. Audits and skills may suggest changes to colors, fonts, logo or copy; those go into REBUILD.md as notes and are not applied.
 
-## Brand Identity
+## Color
+Use only the CSS variables from `brand/tokens.css`. Never hard-code a hex value in the page.
 
-| | |
+| Variable | Light | Dark | Use |
+|---|---|---|---|
+| `--bg` | #F1EADF oat | #111A2B lake night | page |
+| `--surface` | #FAF6EF cream | #34476A lake card | cards |
+| `--text` | #2B211C espresso | #F1EADF | body and headings |
+| `--muted` | #66594F | #AEB4C2 | secondary text on the page |
+| `--surface-muted` | = muted | #C3C8D4 | secondary text inside cards |
+| `--line` | #DDD2C2 | #2A3650 | rules and borders on the page |
+| `--surface-line` | = line | #566B93 | borders inside cards |
+| `--accent` | #973421 brick | #E48A6E | buttons, links, seal |
+| `--on-accent` | #FAF6EF | #111A2B | text on buttons |
+| `--pop` | #4F58B0 periwinkle | #A9B0F2 | labels, dots, link underline |
+| `--surface-pop` | = pop | #C4C9F7 | periwinkle inside cards |
+
+Rule of thumb: inside a card use the `--surface-*` variables, on the page use the plain ones. Every pair in tokens.css passes 4.5:1, so stick to these pairs.
+
+## Modes
+- Default follows the device (`prefers-color-scheme`), which is the only rule tokens.css has.
+- A toggle in the header overrides it and is saved in `localStorage` under `bbv_mode` (`light` or `dark`; no key means follow the device).
+- tokens.css stays untouched. The page CSS adds an override: `html[data-mode="light"]` and `html[data-mode="dark"]` repeat the matching values from tokens.css. A tiny inline script in `<head>` sets `data-mode` before first paint so there is no flash.
+- Logo files swap with the mode: "light" files on light backgrounds, "dark" files on dark.
+
+## Type
+Google Fonts, SIL OFL 1.1.
+
+| Role | Font | Notes |
+|---|---|---|
+| Headings, logo | Instrument Serif | regular and italic; there is no bold, never fake one |
+| Body, buttons | Instrument Sans | |
+| Small labels, data | JetBrains Mono | uppercase, letter-spaced |
+
+Syne, EB Garamond and Inter are out everywhere. Exactly one h1 (the hero).
+
+## Logo
+Master files in `brand/logo/`. The page uses copies in `public/brand/` (only files actually used).
+
+| Place | File |
 |---|---|
-| **Project** | builtbyvega.com |
-| **Leading tagline** | "Ideas, activated." (top promise — set large, italic) |
-| **Brand line** | "Built by Vega. Run by V." ("Run" singular) |
-| **Positioning** | People-forward, tech-backed. A person using intelligent tools (the AI sub-agent "V") to build considered, purposeful, lasting things. |
-| **Owner** | Daniel R. Vega, Chicago IL |
-| **Story angle** | The AI-augmented marketer who builds what others just talk about. |
+| Header | `bbv-lockup-light.svg` / `bbv-lockup-dark.svg` (seal plus wordmark) |
+| Below about 64 px | `bbv-mark-*.svg` (small seal, no ring text) |
+| Alternate | `bbv-seal-solid-*.svg` (solid stamp) |
+| Footer | seal mark |
+| Favicon | `favicon.svg` plus `png/favicon-32.png`, `-180.png`, `-512.png` |
+| Open Graph image | made from the lockup PNG |
 
-## The "V" mark
-The sub-brand symbol: a simple geometric uppercase "V", split **at the stroke seam** — `--split-a:var(--ink)` (headline) on the left, `--split-b:var(--accent)` (tagline orange) on the right, in BOTH themes. The fold is a `72deg` diagonal gradient (stops 50.5% / 49.5%) that follows the right stroke's inner edge, so the right stroke is FULLY orange with no bleed onto the left. Not a tech swoosh, not a gimmick. Appears:
-- in the hero: the `V` in "Built by Vega" uses the split gradient (`.split-v`)
-- the "V" is a *symbol*, never an extra text mention — max 2× brand name per viewport
-- Rendered inline via CSS `background-clip:text` — no image asset needed
+Never redraw, recolor or rebuild the logo in CSS or text. The old CSS split V is retired.
 
-## Color Tokens
+## Components (from the brand one-pager)
+- Cards: `--surface` background, thin `--surface-line` border, rounded corners, generous padding.
+- Primary button: pill shape, `--accent` fill, `--on-accent` text, Instrument Sans. Example label: "Start a project".
+- Links: `--pop` or `--accent`, underline offset, never color alone to signal a link.
+- Labels: JetBrains Mono, small, uppercase, letter-spaced.
+- Rules: 1 px `--line`.
 
-**Theme system:** the site ships with a light theme (original builtbyvega) + a dark theme (mission-control observatory). `html.light` / `html.dark` set CSS custom properties. Auto by local hour (dark 19:00–07:00), manual toggle ◐ in nav, persisted to `localStorage` (`bbv_theme`), `?theme=light|dark` URL param overrides.
+## Page structure (locked by the spec)
+1. Header: lockup, links Work, Services, About, Contact, mode toggle.
+2. Hero: "Ideas, activated." then, word for word, "We handle the work your business can't skip, so you can focus on what you do best." Button "Start a project" (to the form), second link "See the work".
+3. Founder (About): Daniel's path, written about him by name. Daniel writes or approves every line.
+4. Work: three or four case studies (problem, what was built, result, tools, live link). Placeholder cards until Daniel supplies real results.
+5. Services: three blocks, no prices. V first (AI front desk plus marketing engine, one offer) with "Built by Vega. Run by V." beside it; then website and brand builds; then marketing and partnership strategy.
+6. Contact: lead form plus a plain email link to the lead address.
+7. Footer: seal mark, "NEW YORK CITY · CHICAGO", email, year.
 
-### Light (default day)
+## Voice
+- "We", not "I". Daniel's bio is in third person by name.
+- No em dashes.
+- Never invent results, quotes, numbers or logos.
+- V is named only in the services block.
 
-```css
---bg:#F2F5FA; --bg-deep:#E6EBF3; --ink:#12203D; --ink-soft:#3A4A6B;
---navy:#002D72; --accent:#FF5910; --tert:#2F6F6A;
---line:rgba(18,32,61,0.14); --rule:rgba(0,45,114,0.14);
---surface:#FFFFFF; --on-accent:#FFFFFF;
---split-a:var(--ink); --split-b:var(--accent);   /* V follows headline + tagline */
-```
-
-### Dark (mission-control r1)
-
-```css
---bg:#0E2433; --bg-deep:#0A1B27; --ink:#E8F0ED; --ink-soft:#D2E8E3;
---navy:#153544; --accent:#C65A2E; --tert:#2F6F6A;
---line:rgba(47,111,106,0.3); --surface:rgba(21,53,68,0.9); --on-accent:#0E2433;
---split-a:var(--ink); --split-b:var(--accent);   /* V follows headline + tagline */
-```
-
-**Tertiary accent:** verdigris `#2F6F6A` (mint/teal from the mission-control palette) — used for eyebrows, section labels, module accents.
-
-## Typography
-
-```css
---font-display: 'EB Garamond', Georgia, serif;  /* 600 — headlines, section titles */
---font-promise: 'Instrument Serif', Georgia, serif; /* italic — tagline, accents */
---font-body:    'Inter', system-ui, sans-serif;     /* 400/500/600 — body copy */
---font-mono:    'JetBrains Mono', monospace;        /* eyebrows, labels, tags */
-```
-
-**Google Fonts import (single link):**
-```html
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-```
-
-**Design rationale (approved direction):** heritage serif, people-forward. The headline moved off the thin sans (Inter Tight 500 was the disliked baseline) onto EB Garamond 600 — warm, bookish, humanist trust register. "Ideas, activated." is Instrument Serif italic, set **LARGER** than sub copy, as the contrast.
-
-**Type scale:** 12 / 14 / 16 / 20 / 24 / 32 / 48 / 64 / 84px
-- Section labels: mono 10px, `letter-spacing:.16em`, uppercase, `--tert`
-- Hero headline: EB Garamond 600, `clamp(44px, 8vw, 84px)`, `-0.02em`
-- Tagline: Instrument Serif italic, `clamp(26px, 5vw, 46px)`
-
-## Layout
-
-```css
---max-w: 1200px;   /* max content width */
---pad-v: clamp(48px, 8vw, 96px);
---pad-h: clamp(20px, 5vw, 48px);
-```
-
-- **12-column grid background** — vertical tie-lines via `.bg-grid` (fixed, `opacity:.45`, `calc(100%/12)`; 4 columns under 720px). Lines never extend above the top horizontal edge. This is the single most-praised element — keep it.
-- Ambient radial glows via `.bg-glow` (themes' `--glow-1`/`--glow-2`).
-- Mobile-first — iPhone Safari primary target.
-
-## Interaction Principles
-
-- **Two-path flip cards** — `#paths`. Two cards ("I have an idea" / "I need marketing"), each a 3D flip (`.inner` rotateY 180°, `.65s` cubic-bezier). Front = colored label; back = headline + body, second click returns. Tap-friendly.
-- **Theme toggle** — sticky nav, persisted, auto-by-hour default.
-- **Notify-me box** — `#contact`. Email validates (regex), on success form swaps to confirmation. No backend wired yet (stage-1).
-- **No autoplay audio/video.**
-- `prefers-reduced-motion` respected (all animations ~0).
-
-## Section Order
-
-| # | Section | id | Notes |
-|---|---------|----|-------|
-| 01 | Hero | — | "Build by V+" split-V, tagline, wave divider, promise, CTA |
-| 02 | The studio | `#about` | Daniel Vega with V at the controls; V-star SVG + status box (sputnik card filled: "V active") |
-| 03 | Work | `#work` | real project cards (Southside Drops, R.E.D., My Plan, "Your next thing") — second content section |
-| 04 | What we build | `#services` | Strategy Sprint · Campaign Execution · V Deployment (T1/T2/T3 flywheel) |
-| 05 | Choose your path | `#paths` | flip cards — the "what's missing is being found" moment |
-| 06 | Contact | `#contact` | notify-me + email link |
-| — | Footer | — | "Built by Vega · Run by V", `$ stage-1 · coming soon` |
-
-**Wave divider** (`.wave-divider`, hero): stroke driven by a `--wave` token (light + dark each). v15 offers three looks as separate files: **accent** (light = `var(--accent)` orange, dark = `#D2E8E3` ice — the default), **verdigris** (`#2F6F6A` both themes), **ice** (`#D2E8E3` both themes). Never navy.
-
-## Logo / lockup
-Logo redesign tracked separately (OpenDesign) — **not final**. Site uses the text lockup "Built by Vega · Run by V" in EB Garamond with the split-V rendered via CSS. Favicon is a simple orange V stroke (inline SVG data URI).
-
-## Voice / Copy Principles
-
-- First person, direct. Short sentences. Strong verbs.
-- No buzzwords: "synergy", "leverage", "holistic", "full-stack solutions". Avoid the word "small" — use considered, purposeful, lasting.
-- No fake data, no invented case studies, no fabrication — real only (all project links verified live).
-- Max 2× brand name per viewport.
-- Headline reads "Built by Vega" — no period after "Vega."
-- CTAs: action-first ("Let's build something" not "Submit").
-
-## Live Links (verified 2026-08-10)
-
-| Project | URL | Status |
-|---------|-----|--------|
-| Southside Drops | https://drv721.github.io/murakami/ | live |
-| R.E.D. (app) | https://red.builtbyvega.com | live |
-| R.E.D. (API) | https://red-api.builtbyvega.com/api/feed?tz=America/Chicago | live |
-| My Plan | https://drv721.github.io/claude-apps/meals.html | live |
-
-## Open Items (update as resolved)
-
-| Item | Priority | Phase |
-|------|----------|-------|
-| Logo — new mark via OpenDesign | High | 2 |
-| Contact form backend (Web3Forms / Cloudflare Worker) | Medium | 2 |
-| Notify-me email actually capturing submissions | Medium | 2 |
-| "What's Your Idea?" centerpiece (V backend, stage-2 hero) | High | 2 |
-| Work section case-study depth (per-project pages) | Medium | 2 |
-| Analytics (Cloudflare, deliberate + transparent) | Low | 2 |
-| Stage-2 6-section depth: real pricing tiers | Medium | 2 |
+## Motion and access
+- Respect `prefers-reduced-motion`.
+- Touch first; tap targets at least 44 px.
+- Alt text on every image. Visible focus states.

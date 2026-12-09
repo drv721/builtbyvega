@@ -63,3 +63,23 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - [ ] Daniel reviews v15 (Desktop previews + localhost): pick wave color (accent / verdigris / ice) → anything to change
 - [ ] Deploy to Cloudflare Workers (needs token + Daniel's go)
 - [ ] Stage 2: "What's Your Idea?" V-backend centerpiece, logo via OpenDesign, contact form backend, real case-study depth
+---
+
+### 2026-12-09 (rebuild, phase 1: repo cleanup)
+- **New brand replaces the August direction.** Ledger in brick with periwinkle (chosen Dec 8, 2026; logo v2 chosen Dec 9). Master files in `brand/`, spec in `docs/rebuild-spec.md`. Everything above this entry about navy/orange, EB Garamond, Inter, the split V, wave divider, flip cards, hour-based theme and notify box is superseded.
+- **Branch:** `rebuild`, cut from `brand-assets`. Nothing goes to `main`, nothing is merged or deployed without Daniel's go.
+- **Site moved into `public/`.** `index.html` now lives at `public/index.html` (still the old v15 page until phase 2 replaces it).
+- **`wrangler.jsonc` assets directory changed from `.` to `./public`.** Deployment impact: on the next deploy, README.md, CLAUDE.md, DESIGN.md, REBUILD.md, docs/ and brand/ stop being served (builtbyvega.com/README.md currently loads). The page itself is unaffected. Nothing deployed.
+- **CLAUDE.md and DESIGN.md rewritten** for the new brand, the spec's page structure and voice rules. README.md updated to match.
+- **Mode toggle decision:** device setting by default, toggle saved as `localStorage` `bbv_mode`, override via `html[data-mode]` in page CSS so tokens.css stays untouched.
+
+## Rebuild plan (phases, stop for review after each)
+- [x] 1. Repo cleanup
+- [ ] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
+- [ ] 3. Lead form: /api/lead Worker route, Turnstile plus honeypot, D1 table, send_email binding (Daniel sets up Cloudflare resources)
+- [ ] 4. Checks: web-quality-audit in both modes, Impeccable audit and polish, mobile-native, fix-layout-shift, break-ui, cro and ai-seo as audits only
+
+## Open questions for Daniel
+- Lead address: confirm the exact builtbyvega address (believed dan@builtbyvega.com) and how its forward is set up.
+- Founder bio copy and photo.
+- Case-study picks and real results.

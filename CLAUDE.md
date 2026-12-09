@@ -1,38 +1,61 @@
-# CLAUDE.md — builtbyvega.com build conventions
-> Update: 2026-08-10. This file reflects the current stack and conventions after the stage-1 rebuild.
+# CLAUDE.md: builtbyvega.com build conventions
+> Updated 2026-12-09 for the rebuild (Ledger brand in brick). Source of truth for scope and copy: `docs/rebuild-spec.md`. Source of truth for look: `brand/` and `DESIGN.md`.
 
 ## What this is
-**Built by Vega (builtbyvega.com)** — "Ideas, activated." Portfolio & brand site for Daniel Vega, demonstrating AI-powered brand building delivered through **V**, his AI agent. Serves two audiences: public (hiring managers, clients) and future private (passion projects).
+Built by Vega (builtbyvega.com). The site's job: a reputation builder and verifier first, a lead generator second. Proof first, sales second.
 
-## Project structure (current)
-**Single-file build output.** `index.html` is a self-contained page — HTML + CSS + JS inlined, no build step, no `src/` directory. Google Fonts is the only external dependency. Do not split or restructure the file layout unless explicitly asked.
+## Read first, every session
+1. `docs/rebuild-spec.md`: page structure, copy, voice, lead form, SEO. Brand, copy and voice there are locked.
+2. `brand/README.md` and `brand/tokens.css`: the final logo, colors and type. Use them as is.
+3. `DESIGN.md`: how the brand is applied on the site.
+4. `REBUILD.md`: the decision log. Append to it at the end of each session.
 
-## Brand (source: DESIGN.md — read it first)
-- **Type:** EB Garamond 600 (headline) · Instrument Serif italic (tagline, set larger) · Inter (body) · JetBrains Mono (labels/accents)
-- **Light theme:** bg `#F2F5FA` · navy `#002D72` · accent orange `#FF5910` · tertiary verdigris `#2F6F6A`
-- **Dark theme:** space `#0E2433` · ember `#C65A2E` · ice `#EAF4F2` (mission-control observatory palette)
-- **Split-V mark:** the "V" rendered half navy / half orange via `background-clip:text` — always, everywhere
-- **Copy rules:** no period after "Vega"; "Run by V" (singular); max 2× brand name per viewport; no fake data/stats/case studies — real links only; avoid "small"
+## Project structure
+```
+public/            everything the Worker serves (and nothing else)
+  index.html       the whole page: HTML, CSS and JS inline, no build step
+  brand/           copies of only the brand files the page uses
+brand/             master brand files (logo SVG/PNG, tokens.css, font licenses). Do not edit.
+docs/              specs. Never served.
+wrangler.jsonc     Worker config. Static assets come from ./public
+```
+Docs (CLAUDE.md, DESIGN.md, REBUILD.md, README.md, docs/, brand/) live at the repo root and are not served. Do not put anything in `public/` that should not be public.
+
+## Brand in one screen (details in DESIGN.md)
+- Fonts: Instrument Serif (headings), Instrument Sans (body, buttons), JetBrains Mono (small labels). Syne, EB Garamond and Inter are out.
+- Colors: only the variables in `brand/tokens.css`. Never hard-code a hex value in the page.
+- Logo: seal lockup in the header, small mark under about 64 px, seal in the footer, favicon set. Light files on light backgrounds, dark files on dark.
+- Feel: modern with a heritage look. Generous space, thin rules, cream cards. No gradients, no glows.
+
+## Copy and voice rules
+- Write as "we". Avoid "I" wherever possible. Daniel's bio is written about him by name.
+- No em dashes anywhere in site copy or docs.
+- Never invent results, quotes, numbers, logos or testimonials. Missing words or results get a clearly marked placeholder for Daniel.
+- Name V only where the page explains what V is (the services block). Never in the hero, header or footer.
+- "Ideas, activated." stays in the hero. "Built by Vega. Run by V." appears only beside V in services.
+- Every project link is checked live before it is added or changed.
+
+## Modes
+Follow the device setting by default. A toggle overrides it and is saved in the browser. tokens.css only has the device rule, so the override lives in the page CSS (see DESIGN.md).
 
 ## Running locally
 ```bash
-python3 -m http.server 8787   # then open http://127.0.0.1:8787/
+python3 -m http.server 8787 --directory public
 ```
+Then open http://127.0.0.1:8787/
 
 ## Deployment
-Cloudflare Workers static site via Wrangler (assets from project root). `npx wrangler deploy` = production. Requires a Cloudflare API token. Domain: builtbyvega.com (Daniel's, live on Cloudflare).
+Cloudflare Worker `builtbyvega`, static assets from `./public`. Domain builtbyvega.com.
+- Never push to `main`, merge, or deploy without Daniel's explicit go. Deploying is not reversible from his side.
+- A preview for review is a version upload, not a deploy, and still needs his go.
+- Do not create Cloudflare resources (D1, Turnstile, email routing). List what Daniel needs to set up instead.
+- Do not touch `wrangler.jsonc` without stating the deployment impact.
 
 ## Conventions
-- **Single self-contained file** — keep it that way; inline everything (CSS + JS), no external libs.
-- **Real data only** — every project link must be verified live before adding/updating. Never invent case studies, stats, or testimonials.
-- **Theme system is load-bearing** — light/dark via `html.light` / `html.dark` custom properties; auto-by-hour + manual toggle (localStorage `bbv_theme`), `?theme=` param. Preserve it.
-- **Mobile-first** — iPhone Safari is the primary target. All interactions (flip cards, toggle, notify) must work via touch.
-- **prefers-reduced-motion** respected.
-- **No additional dependencies without explicit approval.** Keep `index.html` self-contained unless architecture intentionally changes. Do not touch `wrangler.jsonc` without confirming deployment impact.
-- **Deploy is an irreversible bucket action** — requires Daniel's explicit go before running wrangler.
-
-## State / handoff
-Multi-session builds append locked decisions to the project's **REBUILD.md** at session close (G1: state lives in files, not threads). Iteration history + design variants live in `Vega/Deliverables/BbV-Design/`. Locked direction (2026-08-06 decisions log + 2026-08-07 design brief v3): navy/orange original palette, EB Garamond/Instrument Serif, two-path flip cards, notify-me, stage-2 "What's Your Idea?" centerpiece via V backend.
+- Single page, mobile first. iPhone Safari is the primary target; every interaction works by touch.
+- Respect `prefers-reduced-motion`.
+- No new dependencies or external scripts without Daniel's approval. Allowed external: Google Fonts, Cloudflare Turnstile, Cloudflare Web Analytics.
+- Any skill or audit that suggests changing colors, fonts, the logo or copy: list it as a note, do not apply it.
 
 ## Working style
-Preview → write → commit are separate steps. Commit after Daniel approves content. Batch related changes into one commit. Plain language for Daniel (non-coder): define technical terms, give exact paths + commands.
+Preview, then write, then commit, as separate steps. Work in phases and stop for Daniel's review after each. Plain language for Daniel (non-coder): define technical terms, give exact paths and commands. Log locked decisions in REBUILD.md at session close.
