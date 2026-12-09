@@ -100,6 +100,11 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Order changed by Daniel:** menu and page are now About, Services, Work, Contact (was About, Work, Services on the page and Work, Services, About in the menu). Spec and DESIGN.md updated.
 - **Header logo 40% larger:** 67px tall on phones, 90px on desktop (was 48 to 64px). Below 360px wide it is 58px so the mode toggle stays on the same row.
 
+### 2026-12-09 (signature details)
+- **Approved by Daniel, built:** live NYC and Chicago clocks in a strip above the header (top only; the footer line is locked copy), a "What's your idea?" box in the hero that hands off to the form, the solid seal stamped onto the hero on load and onto the thank-you card, "Start with this" links on each service card that preselect the need, a compact bar with the current section underlined, and drafting-style dimension lines in place of plain dividers.
+- **Calls for Daniel to confirm:** the idea box placeholder "A few words is plenty" is new copy; the button keeps the locked label "Start a project". The stamp sits above the headline on phones (it covered "activated." when placed beside it).
+- **Checked:** both modes at 320, 375, 390, 430, 768, 960 and 1280 px with no sideways scroll, idea and service prefill, reduced motion.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle

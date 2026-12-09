@@ -5,7 +5,7 @@
 ## Principles
 - Proof first, sales second. The page exists to verify a reputation, then to collect leads.
 - Modern with a heritage look: generous space, thin rules, cream cards on oat paper.
-- No gradients, no glows, no decorative motion.
+- No gradients, no glows. Motion is limited to the few moves listed under "Signature details", each tied to the brand.
 - Brand, copy and voice are locked by the spec. Audits and skills may suggest changes to colors, fonts, logo or copy; those go into REBUILD.md as notes and are not applied.
 
 ## Color
@@ -65,7 +65,16 @@ Never redraw, recolor or rebuild the logo in CSS or text. The old CSS split V is
 - Primary button: pill shape, `--accent` fill, `--on-accent` text, Instrument Sans. Example label: "Start a project".
 - Links: `--pop` or `--accent`, underline offset, never color alone to signal a link.
 - Labels: JetBrains Mono, small, uppercase, letter-spaced.
-- Rules: 1 px `--line`.
+- Rules: 1 px `--line`. Section dividers are drafting dimension lines (a hairline with end ticks).
+
+## Signature details (approved by Daniel Dec 9, 2026)
+- Time bar: a thin JetBrains Mono strip above the header with live local time, "NEW YORK CITY 2:14 PM · CHICAGO 1:14 PM" (NYC and CHI under 380 px). The footer keeps the locked "NEW YORK CITY · CHICAGO" unchanged.
+- Idea box: the hero asks "What's your idea?" with a text field beside the "Start a project" button. Submitting carries the text into the form's message, jumps to the form and focuses the first empty field.
+- Seal stamp: the solid seal (`bbv-seal-solid-*.svg`) presses onto the hero on load, rotated -8 degrees, set where it never covers type (above the headline on phones and tablets, beside the idea box from 960 px). The same press marks the thank-you card after a lead is sent.
+- Drafting lines: on load, a vertical guide at the text edge and a horizontal guide under the headline draw in and cross like construction lines. Section dividers draw left to right as they come into view. Without JavaScript they are simply shown.
+- "Start with this": a link on each service card that jumps to the form with the matching need already picked.
+- Compact bar: once the header scrolls away, a slim bar with the small seal, the four section links and (on desktop) the mode toggle slides in. The section in view is underlined in `--pop` in both menus (`aria-current="location"`).
+- With reduced motion on, every one of these appears in its final state with no movement.
 
 ## Page structure (locked by the spec)
 1. Header: lockup, links About, Services, Work, Contact (order changed by Daniel Dec 9, 2026, to match the page), mode toggle.

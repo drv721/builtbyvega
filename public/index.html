@@ -38,6 +38,7 @@
    Runs before first paint: a classic script waits for the stylesheet above. */
 (function () {
   var KEY = 'bbv_mode', root = document.documentElement;
+  root.classList.add('js');
   var mq = window.matchMedia('(prefers-color-scheme: dark)');
   var darkRule = null, original = '';
   try {
@@ -149,7 +150,50 @@ html[data-mode="dark"] .logo-dark { display: block; }
 .card .tbd { color: var(--surface-pop); }
 
 /* Header */
-.site-header { padding-top: max(16px, env(safe-area-inset-top)); }
+.site-header { padding-top: 12px; }
+
+/* Time bar: live local time in our two cities */
+.timebar { padding-top: env(safe-area-inset-top); border-bottom: 1px solid var(--line); }
+.timebar-row {
+  display: flex; align-items: center; gap: .9em; min-height: 34px;
+  font: 500 .6875rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted);
+}
+.timebar time { display: inline-block; min-width: 8ch; color: var(--text); }
+.timebar .city-short { display: none; }
+@media (max-width: 379px) {
+  .timebar-row { letter-spacing: .08em; gap: .6em; }
+  .timebar .city-long { display: none; }
+  .timebar .city-short { display: inline; }
+}
+
+/* Current-section marker, used by both menus */
+.nav a[aria-current], .mini-nav a[aria-current] {
+  text-decoration: underline; text-decoration-color: var(--pop);
+  text-decoration-thickness: 2px; text-underline-offset: .45em;
+}
+
+/* Compact bar that slides in once the header scrolls away */
+.minibar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  padding-top: env(safe-area-inset-top);
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  transform: translateY(-100%); visibility: hidden;
+  transition: transform .22s cubic-bezier(.2,.7,.2,1), visibility 0s linear .22s;
+}
+.minibar.is-shown { transform: none; visibility: visible; transition: transform .22s cubic-bezier(.2,.7,.2,1); }
+.minibar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
+.mini-mark { display: block; flex: none; border-radius: 999px; }
+.mini-mark img { width: 36px; height: 36px; }
+.mini-nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
+.mini-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+  color: var(--text); text-decoration: none; font-weight: 500; font-size: .9375rem;
+}
+.minibar .mode-toggle { width: 40px; height: 40px; }
+@media (max-width: 719px) { .minibar .mode-toggle { display: none; } .mini-nav a { padding: 0 7px; font-size: .875rem; } }
+@media (max-width: 359px) { .mini-nav a { padding: 0 5px; } }
+
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
 .brand-link { display: block; border-radius: 6px; }
 .brand-link img { height: clamp(67px, 12.6vw, 90px); width: auto; } /* 40% larger than the first build (48 to 64px) */
@@ -187,7 +231,76 @@ html[data-mode="dark"] .mode-toggle .icon-moon { display: none; }
 .hero h1 { font-size: clamp(3.5rem, 13vw, 8.5rem); line-height: .95; letter-spacing: -0.02em; }
 .hero h1 em { font-style: italic; }
 .hero .lede { margin-top: clamp(20px, 3vw, 32px); max-width: 34ch; font-size: clamp(1.1875rem, 2.4vw, 1.5rem); line-height: 1.45; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: clamp(32px, 5vw, 48px); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 16px; }
+.hero { overflow: hidden; } /* drafting lines overshoot past the edge */
+.hero-inner { position: relative; }
+.hero h1, .hero .lede, .idea, .actions { position: relative; z-index: 1; }
+
+.idea { margin-top: clamp(28px, 4.5vw, 44px); max-width: 600px; }
+.idea-label { display: block; font-weight: 500; margin-bottom: 10px; }
+.idea-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.idea-input {
+  flex: 1 1 240px; min-width: 0;
+  background: var(--surface); border-color: var(--muted);
+}
+.idea-input::placeholder { color: var(--surface-muted); opacity: 1; }
+.idea-input:focus-visible { outline-color: var(--surface-pop); }
+.idea .btn { flex: none; }
+@media (max-width: 479px) { .idea .btn { flex: 1 1 100%; } }
+
+/* Drafting lines: thin construction lines that overshoot where they cross */
+.draft { position: absolute; z-index: 0; background: var(--line); pointer-events: none; }
+.draft-v { left: calc(clamp(20px, 5vw, 48px) - 14px); top: -40px; bottom: -28px; width: 1px; transform-origin: top; }
+.hero h1 { position: relative; }
+.hero h1::after {
+  content: ""; position: absolute; left: -28px; right: -40px; bottom: -.12em; height: 1px;
+  background: var(--line); transform-origin: left; z-index: -1;
+}
+@media (max-width: 719px) { .draft-v { left: calc(clamp(20px, 5vw, 48px) - 10px); } .hero h1::after { left: -18px; right: -20px; } }
+@keyframes draw-y { from { transform: scaleY(0); } }
+@keyframes draw-x { from { transform: scaleX(0); } }
+.draft-v { animation: draw-y 1.1s cubic-bezier(.2,.7,.2,1) both; }
+.hero h1::after { animation: draw-x 1.1s .15s cubic-bezier(.2,.7,.2,1) both; }
+
+/* The seal stamp: pressed onto the hero on load, and onto the thank-you card */
+.stamp { position: absolute; z-index: 2; pointer-events: none; transform: rotate(-8deg); }
+.stamp img { width: 100%; height: auto; }
+@keyframes stamp {
+  0% { opacity: 0; transform: rotate(-8deg) scale(1.7); }
+  55% { opacity: 1; transform: rotate(-8deg) scale(.93); }
+  78% { transform: rotate(-8deg) scale(1.02); }
+  100% { opacity: 1; transform: rotate(-8deg) scale(1); }
+}
+.stamp { animation: stamp .55s .45s cubic-bezier(.3,.7,.3,1) both; }
+.hero-stamp { right: clamp(20px, 5vw, 48px); width: 76px; top: -60px; }
+@media (max-width: 389px) { .hero-stamp { width: 64px; top: -56px; } }
+@media (min-width: 640px) { .hero-stamp { width: 92px; top: -84px; } }
+@media (min-width: 960px) { .hero-stamp { top: auto; bottom: 4px; width: clamp(136px, 14vw, 176px); } }
+.thanks { position: relative; }
+.thanks-stamp { right: -4px; top: -8px; width: 92px; animation-delay: .1s; }
+
+/* Section dividers as dimension lines: a hairline with end ticks that draws in */
+.draft-rule { position: relative; height: 11px; }
+.draft-rule::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1px;
+  background: var(--line); transform-origin: left;
+  transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+}
+.draft-rule::after {
+  content: ""; position: absolute; inset: 0;
+  border-left: 1px solid var(--muted); border-right: 1px solid var(--muted);
+  opacity: .55; transition: opacity .4s .9s;
+}
+html.js .draft-rule:not(.is-drawn)::before { transform: scaleX(0); }
+html.js .draft-rule:not(.is-drawn)::after { opacity: 0; }
+
+.service .start-with { margin-top: 16px; }
+.start-with a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--surface-pop); font-weight: 600; text-underline-offset: .3em;
+}
+.start-with a::after { content: "→"; display: inline-block; margin-left: .4em; text-decoration: none; }
+
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 52px; padding: 0 28px;
@@ -202,7 +315,7 @@ html[data-mode="dark"] .mode-toggle .icon-moon { display: none; }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--accent); }
 
 /* Sections */
-section { scroll-margin-top: 16px; }
+section { scroll-margin-top: 72px; } /* clears the compact bar */
 .section { padding: clamp(64px, 10vw, 120px) 0; }
 .section-head { display: grid; gap: 14px; margin-bottom: clamp(32px, 5vw, 56px); }
 .section-head h2 { font-size: clamp(2.5rem, 6.5vw, 4.25rem); }
@@ -320,6 +433,14 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 </head>
 <body>
 
+<div class="timebar" id="top">
+  <p class="wrap timebar-row">
+    <span><span class="city-long">New York City</span><span class="city-short">NYC</span> <time id="t-ny"></time></span>
+    <span aria-hidden="true">·</span>
+    <span><span class="city-long">Chicago</span><span class="city-short">CHI</span> <time id="t-chi"></time></span>
+  </p>
+</div>
+
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand-link" href="/" aria-label="Built by Vega, home">
@@ -345,20 +466,49 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   </div>
 </header>
 
+<div class="minibar" id="minibar">
+  <div class="wrap minibar-row">
+    <a class="mini-mark" href="#top" aria-label="Back to top">
+      <img class="logo-light" src="/brand/bbv-mark-light.svg" alt="" width="36" height="36">
+      <img class="logo-dark" src="/brand/bbv-mark-dark.svg" alt="" width="36" height="36">
+    </a>
+    <nav class="mini-nav" aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="mode-toggle" type="button" data-mode-toggle aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+    </button>
+  </div>
+</div>
+
 <main>
 
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
+    <div class="wrap hero-inner">
+      <span class="draft draft-v" aria-hidden="true"></span>
+      <div class="stamp hero-stamp" aria-hidden="true"><img class="logo-light" src="/brand/bbv-seal-solid-light.svg" alt="" width="120" height="120"><img class="logo-dark" src="/brand/bbv-seal-solid-dark.svg" alt="" width="120" height="120"></div>
       <h1 id="hero-title">Ideas, <em>activated.</em></h1>
       <p class="lede">We build and run your brand, marketing and customer experience.</p>
+      <form class="idea" id="idea-form" action="#contact">
+        <label class="idea-label" for="idea">What's your idea?</label>
+        <div class="idea-row">
+          <input class="input idea-input" id="idea" name="idea" type="text" maxlength="2000" autocomplete="off" enterkeyhint="go" placeholder="A few words is plenty">
+          <button class="btn" type="submit">Start a project</button>
+        </div>
+      </form>
       <div class="actions">
-        <a class="btn" href="#contact">Start a project</a>
         <a class="text-link" href="#work">See the work</a>
       </div>
     </div>
   </section>
 
-  <div class="wrap"><hr class="rule"></div>
+  <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
 
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap founder">
@@ -375,7 +525,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     </div>
   </section>
 
-  <div class="wrap"><hr class="rule"></div>
+  <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
 
   <section class="section" id="services" aria-labelledby="services-title">
     <div class="wrap">
@@ -390,6 +540,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
             <p class="label">01 · V</p>
             <h3>An AI front desk and a marketing engine, as one offer.</h3>
             <p>V is the AI we build and run for your business. It answers your clients at the front desk and runs your marketing behind it.</p>
+            <p class="start-with"><a href="#contact" data-need="ai-front-desk">Start with this</a></p>
           </div>
           <p class="signoff">Built by Vega. Run by V.</p>
         </article>
@@ -397,17 +548,19 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <p class="label">02</p>
           <h3>Website and brand builds</h3>
           <p>Sites and brand identities, designed and built end to end.</p>
+          <p class="start-with"><a href="#contact" data-need="website">Start with this</a></p>
         </article>
         <article class="card service">
           <p class="label">03</p>
           <h3>Marketing and partnership strategy</h3>
           <p>Plans for how you reach people and who you partner with, drawing on Daniel's partnership and sponsorship work at Metro.</p>
+          <p class="start-with"><a href="#contact" data-need="marketing">Start with this</a></p>
         </article>
       </div>
     </div>
   </section>
 
-  <div class="wrap"><hr class="rule"></div>
+  <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
 
   <section class="section" id="work" aria-labelledby="work-title">
     <div class="wrap">
@@ -454,7 +607,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     </div>
   </section>
 
-  <div class="wrap"><hr class="rule"></div>
+  <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
 
   <section class="section" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact">
@@ -502,6 +655,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <div><button class="btn" type="submit" id="send">Send</button></div>
         </form>
         <div class="thanks" id="thanks" hidden tabindex="-1">
+          <div class="stamp thanks-stamp" aria-hidden="true"><img class="logo-light" src="/brand/bbv-seal-solid-light.svg" alt="" width="120" height="120"><img class="logo-dark" src="/brand/bbv-seal-solid-dark.svg" alt="" width="120" height="120"></div>
           <h3>Thank you.</h3>
           <p>We have your message.</p>
         </div>
@@ -574,6 +728,80 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   } else { loadTurnstile(); }
   form.addEventListener('focusin', loadTurnstile);
   form.addEventListener('input', function () { if (!send.disabled) note.textContent = ''; });
+
+
+  // Live local time in New York City and Chicago, updated on the minute.
+  var clocks = [['t-ny', 'America/New_York'], ['t-chi', 'America/Chicago']].map(function (c) {
+    return { el: document.getElementById(c[0]), fmt: new Intl.DateTimeFormat('en-US', { timeZone: c[1], hour: 'numeric', minute: '2-digit' }) };
+  });
+  function tick() {
+    var now = new Date();
+    clocks.forEach(function (c) { c.el.textContent = c.fmt.format(now); c.el.dateTime = now.toISOString(); });
+    setTimeout(tick, 60000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50);
+  }
+  tick();
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Go to the form, then focus the first field still empty.
+  function toForm() {
+    document.getElementById('contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    var first = ['f-name', 'f-email', 'f-message'].map(function (id) { return document.getElementById(id); })
+      .filter(function (el) { return el && !el.value; })[0] || document.getElementById('f-name');
+    if (first) first.focus({ preventScroll: true });
+    loadTurnstile();
+  }
+
+  // Hero idea box: carry the idea into the message field.
+  document.getElementById('idea-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var idea = document.getElementById('idea').value.trim();
+    var msg = document.getElementById('f-message');
+    if (idea && msg.value.indexOf(idea) === -1) msg.value = msg.value ? msg.value + '\n\n' + idea : idea;
+    toForm();
+  });
+
+  // "Start with this" on each service: preselect what they need.
+  document.querySelectorAll('[data-need]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var r = form.querySelector('input[name="need"][value="' + a.getAttribute('data-need') + '"]');
+      if (r) r.checked = true;
+      toForm();
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    // Compact bar once the header has scrolled away.
+    var mini = document.getElementById('minibar');
+    new IntersectionObserver(function (entries) {
+      var en = entries[0];
+      mini.classList.toggle('is-shown', !en.isIntersecting && en.boundingClientRect.top < 0);
+    }).observe(document.querySelector('.site-header'));
+
+    // Mark the section in view in both menus.
+    var links = document.querySelectorAll('.nav a[href^="#"], .mini-nav a[href^="#"]');
+    var current = null;
+    function mark(id) {
+      if (id === current) return; current = id;
+      links.forEach(function (l) {
+        if (l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'location');
+        else l.removeAttribute('aria-current');
+      });
+    }
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section').forEach(function (s) { spy.observe(s); });
+
+    // Draft lines draw in as they come into view.
+    var drawer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-drawn'); drawer.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('.draft-rule').forEach(function (r) { drawer.observe(r); });
+  } else {
+    document.querySelectorAll('.draft-rule').forEach(function (r) { r.classList.add('is-drawn'); });
+  }
 
   var MESSAGES = {
     invalid: 'Please check the highlighted fields.',
