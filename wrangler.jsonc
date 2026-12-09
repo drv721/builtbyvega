@@ -25,12 +25,16 @@
       "migrations_dir": "migrations"
     }
   ],
-  // Lead emails. The recipient is the LEAD_TO secret, so no private address is committed.
-  // While the account's email sending is "verified only", Cloudflare only delivers to
-  // verified Email Routing destination addresses.
+  // Lead emails go to dan@builtbyvega.com (public on the site, verified as an
+  // Email Routing destination address). The binding is locked to that one recipient
+  // and one sender.
+  "vars": {
+    "LEAD_TO": "dan@builtbyvega.com"
+  },
   "send_email": [
     {
       "name": "LEAD_EMAIL",
+      "destination_address": "dan@builtbyvega.com",
       "allowed_sender_addresses": ["forms@builtbyvega.com"]
     }
   ]

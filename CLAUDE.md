@@ -54,10 +54,11 @@ npx wrangler dev
 Then open http://127.0.0.1:8787/
 
 ## Lead form
-`/api/lead` in `src/worker.js`: same-origin check, honeypot field `website`, field checks, Turnstile check, save to D1 (`DB`), email through the `send_email` binding `LEAD_EMAIL` (sender locked to forms@builtbyvega.com). Secrets `TURNSTILE_SECRET` and `LEAD_TO` live in Cloudflare, never in the repo (the repo is public). Setup steps: `docs/cloudflare-setup.md`.
+`/api/lead` in `src/worker.js`: same-origin check, honeypot field `website`, field checks, Turnstile check, save to D1 (`DB`), email through the `send_email` binding `LEAD_EMAIL` (sender locked to forms@builtbyvega.com). Recipient `LEAD_TO` = dan@builtbyvega.com, set in wrangler.jsonc and locked in the binding. The one secret, `TURNSTILE_SECRET`, lives in Cloudflare, never in the repo (the repo is public). Setup steps: `docs/cloudflare-setup.md`.
 
 ## Deployment
 Cloudflare Worker `builtbyvega`, static assets from `./public`. Domain builtbyvega.com.
+- Workers Builds is connected to this GitHub repo: a push to `main` deploys to production automatically, and a push to any other branch uploads a preview version (not live). So every push is an upload to Cloudflare; push only with Daniel's go.
 - Never push to `main`, merge, or deploy without Daniel's explicit go. Deploying is not reversible from his side.
 - A preview for review is a version upload, not a deploy, and still needs his go.
 - Do not create Cloudflare resources (D1, Turnstile, email routing). List what Daniel needs to set up instead.

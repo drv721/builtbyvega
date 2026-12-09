@@ -4,11 +4,12 @@ Written Dec 9, 2026 for phase 3 of the rebuild. Do these in the Cloudflare dashb
 
 What the form does: a visitor fills it in, Cloudflare Turnstile checks they are a person, the Worker saves the lead in a D1 database (a small SQL database Cloudflare hosts) and emails it to you.
 
-## What already exists (read from your account on Dec 9)
+## Where things stand (updated Dec 9, 2026)
 
-- Email Routing on builtbyvega.com is on. dan@builtbyvega.com and daniel@builtbyvega.com forward to your Gmail, which is a verified destination address.
-- Email sending for the account is "verified only": the Worker can email only verified destination addresses (today, your Gmail). It cannot email dan@builtbyvega.com until builtbyvega.com is onboarded for Email Sending, which Cloudflare's docs say needs the Workers Paid plan.
-- No D1 database for the site and no Turnstile widget yet.
+- dan@builtbyvega.com is a Google Workspace inbox (MX records point to Google). It is also verified as a Cloudflare Email Routing destination address, which is what lets the Worker email it.
+- The recipient is set in `wrangler.jsonc` (`LEAD_TO`, and the email binding is locked to that one address). It is not a secret, since the address is shown on the site.
+- Workers Builds is connected to the GitHub repo. A push to `main` deploys to production automatically; a push to any other branch uploads a preview version that is not live.
+- The live site is still the August page, deployed Aug 10, 2026.
 
 ## 1. Create the D1 database
 
@@ -31,30 +32,26 @@ npx wrangler d1 migrations apply builtbyvega-leads --remote
 5. Copy the **Site key** and send it to us. It is public by design and goes into the page.
 6. Keep the **Secret key** private. It goes in step 3, never in chat.
 
-## 3. Add the Worker's two secrets
+## 3. Add the Turnstile secret (after the new code is uploaded)
 
-Dashboard: **Workers & Pages** > `builtbyvega` > **Settings** > **Variables and Secrets** > **Add**, type **Secret**:
+The dashboard cannot hold runtime secrets for a Worker that is only static files, which is what the live site is today. So this step waits until the new code is deployed. Then:
 
-| Name | Value |
-|---|---|
-| `TURNSTILE_SECRET` | the Turnstile secret key from step 2 |
-| `LEAD_TO` | the address that receives leads (see step 4) |
+Dashboard: **Workers & Pages** > `builtbyvega` > **Settings** > **Variables and secrets** (the top section, not the one under Builds) > **Add**. Type **Secret**, name `TURNSTILE_SECRET`, value the Turnstile secret key from step 2. Then **Deploy**.
 
-Select **Deploy** to save them. Cloudflare redeploys the site exactly as it is today with the secrets attached; the current page ignores them, so visitors see no change. Secrets carry over to the new code later.
+Until it is added, the form politely refuses submissions ("The spam check did not pass"). Nothing else breaks.
 
-## 4. Choose where lead emails go
+Note: a variable added under **Builds** > **Variables and secrets** only exists while Cloudflare builds the site. The running form never sees it.
 
-Recommended: set `LEAD_TO` to your verified Gmail address. Works on the free plan today, costs nothing, needs no DNS changes. Leads land in the same inbox dan@builtbyvega.com forwards to; the only difference is the email's "To" line shows your Gmail. The address stays a secret, so it never appears in this public repo.
+## 4. Where lead emails go
 
-Alternative: set `LEAD_TO` to dan@builtbyvega.com. Before that works, onboard builtbyvega.com under **Email Service** > **Email Sending** (Workers Paid plan, Email Sending is in beta), which adds sending DNS records to the domain.
-
-Either way, emails come from forms@builtbyvega.com, and replying goes straight to the visitor.
+Settled: dan@builtbyvega.com. Nothing to do.
 
 ## 5. Before launch (we do these, with your go)
 
 - Put the D1 Database ID in `wrangler.jsonc` and run the migration (step 1).
+- After the deploy, Daniel adds `TURNSTILE_SECRET` (step 3), then we send one real test lead.
 - Replace the Turnstile test site key in `public/index.html` (`TURNSTILE_SITEKEY`) with your real one.
-- Upload a preview version, send one real test lead, and check it reaches your inbox and the database.
+- Check the preview version Cloudflare builds from the branch.
 - Deploy only after your yes.
 
 ## Optional

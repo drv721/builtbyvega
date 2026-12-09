@@ -10,9 +10,10 @@
 //   5. save to D1 (binding DB, table leads)
 //   6. email the lead through the send_email binding (LEAD_EMAIL) to env.LEAD_TO
 //
-// Secrets (set with `npx wrangler secret put NAME`, never committed):
+// Secret (Worker runtime secret, never committed):
 //   TURNSTILE_SECRET  Turnstile secret key
-//   LEAD_TO           address that receives leads
+// Plain setting in wrangler.jsonc:
+//   LEAD_TO           address that receives leads (dan@builtbyvega.com)
 
 const NEEDS = {
   "ai-front-desk": "AI front desk",
