@@ -36,7 +36,7 @@ Docs (CLAUDE.md, DESIGN.md, REBUILD.md, README.md, docs/, brand/) live at the re
 - Every project link is checked live before it is added or changed.
 
 ## Modes
-Follow the device setting by default. A toggle overrides it and is saved in the browser. tokens.css only has the device rule, so the override lives in the page CSS (see DESIGN.md).
+Follow the device setting by default. A toggle overrides it and is saved in the browser. The page links an unchanged copy of tokens.css and switches its dark rule on or off from a small script; color values are never repeated in the page (see DESIGN.md).
 
 ## Running locally
 ```bash

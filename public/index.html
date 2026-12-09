@@ -1,509 +1,553 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Built by Vega — Ideas, activated.</title>
-<meta name="description" content="Built by Vega is a studio by Daniel Vega — ideas, activated. Strategy, design &amp; build, and growth, delivered fast with an AI-native workflow. Run by V.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 10L16 26L25 10' stroke='%23FF5910' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter' fill='none'/></svg>">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Built by Vega | Ideas, activated.</title>
+<meta name="description" content="We handle the work your business can't skip, so you can focus on what you do best. AI front desk and marketing, website and brand builds, marketing and partnership strategy.">
+<link rel="canonical" href="https://builtbyvega.com/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Built by Vega">
+<meta property="og:title" content="Built by Vega | Ideas, activated.">
+<meta property="og:description" content="We handle the work your business can't skip, so you can focus on what you do best.">
+<meta property="og:url" content="https://builtbyvega.com/">
+<meta property="og:image" content="https://builtbyvega.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Built by Vega logo: the seal with a V and the words New York City, Chicago">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/brand/favicon-180.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<!-- Brand tokens: an unchanged copy of brand/tokens.css. Never edit the copy; re-copy from brand/. -->
+<link rel="stylesheet" href="/brand/tokens.css" id="tokens">
+
+<script>
+/* Mode: follow the device on first visit; a saved choice (localStorage bbv_mode) overrides it.
+   tokens.css holds the only color values. To force a mode we switch the media condition of its
+   dark rule ("all" = always dark, "not all" = never dark), so no color is repeated here.
+   Runs before first paint: a classic script waits for the stylesheet above. */
+(function () {
+  var KEY = 'bbv_mode', root = document.documentElement;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var darkRule = null, original = '';
+  try {
+    var sheet = document.getElementById('tokens').sheet;
+    for (var i = 0; i < sheet.cssRules.length; i++) {
+      var r = sheet.cssRules[i];
+      if (r.media && /prefers-color-scheme:\s*dark/.test(r.media.mediaText)) { darkRule = r; original = r.media.mediaText; break; }
+    }
+  } catch (e) {}
+  function saved() { try { var v = localStorage.getItem(KEY); return v === 'light' || v === 'dark' ? v : null; } catch (e) { return null; } }
+  function apply() {
+    var s = saved();
+    var mode = s || (mq.matches ? 'dark' : 'light');
+    if (darkRule) darkRule.media.mediaText = s ? (s === 'dark' ? 'all' : 'not all') : original;
+    root.setAttribute('data-mode', mode);
+    root.style.colorScheme = mode;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
+    return mode;
+  }
+  window.bbvMode = {
+    apply: apply,
+    toggle: function () {
+      var next = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+      return apply();
+    }
+  };
+  if (mq.addEventListener) mq.addEventListener('change', function () { if (!saved()) apply(); });
+  apply();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://builtbyvega.com/#org",
+      "name": "Built by Vega",
+      "url": "https://builtbyvega.com/",
+      "logo": "https://builtbyvega.com/brand/favicon-512.png",
+      "slogan": "Ideas, activated.",
+      "founder": { "@id": "https://builtbyvega.com/#daniel" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://builtbyvega.com/#daniel",
+      "name": "Daniel Vega",
+      "url": "https://builtbyvega.com/#about",
+      "worksFor": { "@id": "https://builtbyvega.com/#org" }
+    }
+  ]
+}
+</script>
+
 <style>
-/* ============ THEMES ============
-   LIGHT  = original builtbyvega (navy #002D72 + orange #FF5910 on paper)
-   DARK   = mission-control r1    (space #0E2433 + ember #C65A2E + verdigris #2F6F6A) */
-html.light{
-  --bg:#F2F5FA; --bg-deep:#E6EBF3; --ink:#12203D; --ink-soft:#3A4A6B;
-  --navy:#002D72; --accent:#FF5910; --tert:#2F6F6A;
-  --line:rgba(18,32,61,0.14); --line-strong:rgba(18,32,61,0.28);
-  --surface:#FFFFFF; --surface-2:rgba(255,255,255,0.55);
-  --rule:rgba(0,45,114,0.14);
-  --split-a:var(--ink); --split-b:var(--accent);  /* V follows headline + tagline */
-  --star:rgba(18,32,61,0.16);
-  --svg-line:rgba(18,32,61,0.22); --svg-dot:rgba(18,32,61,0.32);
-  --on-accent:#FFFFFF; --chip-border:rgba(18,32,61,0.16);
-  --input-bg:#FFFFFF; --shadow:0 14px 40px rgba(18,32,61,0.10);
-  --glow-1:rgba(47,111,106,0.07); --glow-2:rgba(255,89,16,0.05);
+/* Layout and components only. Every color comes from tokens.css variables. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
-html.dark{
-  --bg:#0E2433; --bg-deep:#0A1B27; --ink:#E8F0ED; --ink-soft:#D2E8E3;
-  --navy:#153544; --accent:#C65A2E; --tert:#2F6F6A;
-  --line:rgba(47,111,106,0.3); --line-strong:rgba(47,111,106,0.5);
-  --surface:rgba(21,53,68,0.9); --surface-2:rgba(210,232,227,0.04);
-  --rule:rgba(250,250,247,0.18);
-  --split-a:var(--ink); --split-b:var(--accent);  /* V follows headline + tagline */
-  --star:rgba(210,232,227,0.22);
-  --svg-line:rgba(210,232,227,0.2); --svg-dot:rgba(210,232,227,0.35);
-  --on-accent:#0E2433; --chip-border:rgba(47,111,106,0.4);
-  --input-bg:#0C1E2A; --shadow:0 14px 40px rgba(0,0,0,0.35);
-  --glow-1:rgba(47,111,106,0.06); --glow-2:rgba(198,90,46,0.05);
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: var(--pop); }
+:focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; line-height: 1.05; letter-spacing: -0.01em; }
+p { margin: 0; }
+
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+.label {
+  font: 500 .75rem/1.4 var(--font-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--pop);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg); color:var(--ink);
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-  line-height:1.6;
-  transition:background .4s ease,color .4s ease;
+.card .label { color: var(--surface-pop); }
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+/* Logo swap: light files on light pages, dark files on dark pages */
+.logo-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode]) .logo-light { display: none; }
+  html:not([data-mode]) .logo-dark { display: block; }
 }
-/* ---------- background layers ---------- */
-.bg-grid{
-  position: fixed; inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--rule) 1px, transparent 1px);
-  background-size: calc(100% / 12) 100%;
-  opacity: .45;
-  z-index: 0;
+html[data-mode="dark"] .logo-light { display: none; }
+html[data-mode="dark"] .logo-dark { display: block; }
+
+/* Placeholder marker for lines Daniel still has to write or approve. Remove all before launch. */
+.tbd {
+  display: inline-block;
+  font: 500 .6875rem/1 var(--font-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--pop);
+  border: 1px dashed currentColor;
+  border-radius: 999px;
+  padding: .35em .7em;
+  vertical-align: middle;
 }
-@media (max-width: 720px) { .bg-grid { background-size: calc(100% / 4) 100%; } }
-.bg-glow{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:
-    radial-gradient(900px 460px at 50% -5%, var(--glow-1), transparent 60%),
-    radial-gradient(640px 320px at 88% 32%, var(--glow-2), transparent 55%),
-    radial-gradient(520px 260px at 10% 72%, var(--glow-1), transparent 50%);
+.card .tbd { color: var(--surface-pop); }
+
+/* Header */
+.site-header { padding-top: max(16px, env(safe-area-inset-top)); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.brand-link { display: block; border-radius: 6px; }
+.brand-link img { height: clamp(48px, 9vw, 64px); width: auto; }
+.nav { display: flex; align-items: center; gap: clamp(4px, 2vw, 28px); }
+.nav ul { display: flex; gap: clamp(2px, 2vw, 24px); list-style: none; margin: 0; padding: 0; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px;
+  color: var(--text); text-decoration: none; font-weight: 500; font-size: .9375rem;
+}
+.nav a:hover { text-decoration: underline; text-decoration-color: var(--pop); }
+.mode-toggle {
+  flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--muted); border-radius: 999px;
+  background: transparent; color: var(--text); cursor: pointer;
+  touch-action: manipulation;
+}
+.mode-toggle svg { width: 20px; height: 20px; }
+.mode-toggle .icon-sun { display: none; }
+html[data-mode="dark"] .mode-toggle .icon-sun { display: block; }
+html[data-mode="dark"] .mode-toggle .icon-moon { display: none; }
+@media (max-width: 719px) {
+  .header-row { flex-wrap: wrap; }
+  .nav { width: 100%; order: 3; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 4px; }
+  .nav ul { gap: 0; margin-left: -8px; }
+  .nav .mode-toggle { display: none; }
+  .header-row > .mode-toggle { display: inline-flex; }
+}
+@media (min-width: 720px) { .header-row > .mode-toggle { display: none; } }
+
+/* Hero */
+.hero { padding: clamp(64px, 14vw, 160px) 0 clamp(72px, 12vw, 144px); }
+.hero h1 { font-size: clamp(3.5rem, 13vw, 8.5rem); line-height: .95; letter-spacing: -0.02em; }
+.hero h1 em { font-style: italic; }
+.hero .lede { margin-top: clamp(20px, 3vw, 32px); max-width: 34ch; font-size: clamp(1.1875rem, 2.4vw, 1.5rem); line-height: 1.45; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: clamp(32px, 5vw, 48px); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 28px;
+  border: 0; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent);
+  font: 600 1rem/1 var(--font-body); text-decoration: none;
+  cursor: pointer; touch-action: manipulation;
+  -webkit-user-select: none; user-select: none;
+}
+.btn:hover { text-decoration: none; filter: brightness(1.06); }
+.btn:active { transform: translateY(1px); }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--accent); }
+
+/* Sections */
+section { scroll-margin-top: 16px; }
+.section { padding: clamp(64px, 10vw, 120px) 0; }
+.section-head { display: grid; gap: 14px; margin-bottom: clamp(32px, 5vw, 56px); }
+.section-head h2 { font-size: clamp(2.5rem, 6.5vw, 4.25rem); }
+.section-head p { color: var(--muted); max-width: 52ch; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+  border-radius: 16px;
+  padding: clamp(24px, 4vw, 36px);
 }
 
-/* ---------- nav ---------- */
-nav{
-  position:sticky;top:0;z-index:10;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:16px 40px;
-  background:color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
+/* Founder */
+.founder { display: grid; gap: clamp(28px, 5vw, 64px); align-items: start; }
+@media (min-width: 800px) { .founder { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.photo-slot {
+  aspect-ratio: 4 / 5;
+  display: grid; place-items: center; gap: 12px; text-align: center;
+  border: 1px dashed var(--muted); border-radius: 16px;
+  color: var(--muted);
+  padding: 24px;
 }
-nav .cmd-bar{display:flex;align-items:center;gap:10px}
-nav .cmd-chip{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);padding:5px 10px;border:1px solid var(--chip-border);border-radius:4px;background:var(--surface-2)}
-nav .cmd-chip.live{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%, transparent)}
-nav .cmd-chip.link{cursor:pointer;text-decoration:none;transition:border-color .2s,color .2s}
-nav .cmd-chip.link:hover{border-color:var(--accent);color:var(--accent)}
-nav .cmd-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;box-shadow:0 0 8px var(--accent);animation:dot-pulse 2.5s ease-in-out infinite}
-@keyframes dot-pulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
-nav .theme-btn{cursor:pointer;user-select:none;transition:border-color .2s}
-nav .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width: 799px) { .photo-slot { max-width: 280px; } }
+.founder-text h2 { font-size: clamp(2.5rem, 6.5vw, 4.25rem); margin: 14px 0 24px; }
+.founder-text p { font-size: 1.125rem; max-width: 56ch; }
+.founder-text p + p { margin-top: 1em; }
+.founder-text .tbd { margin-bottom: 16px; }
 
-/* ---------- hero ---------- */
-.hero{
-  position:relative;z-index:1;
-  padding:clamp(64px,12vh,120px) 40px clamp(44px,8vh,72px);
-  text-align:center;
-}
-.eyebrow{
-  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--tert);
-  margin-bottom:16px;display:inline-flex;align-items:center;gap:10px;
-}
-.eyebrow::before,.eyebrow::after{content:'';width:24px;height:1px;background:var(--tert);opacity:.6}
-h1.headline{
-  font-family:'EB Garamond',serif;font-weight:600;
-  font-size:clamp(44px,8vw,84px);line-height:1.02;letter-spacing:-0.02em;color:var(--ink);
-}
-.tagline{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(26px,5vw,46px);line-height:1.12;color:var(--accent);margin-top:6px;letter-spacing:-0.01em}
-.promise{font-size:16px;color:var(--ink-soft);max-width:560px;margin:0 auto;line-height:1.7}
-.cta{
-  display:inline-flex;align-items:center;gap:8px;margin-top:26px;
-  background:var(--accent);color:var(--on-accent);border:none;
-  font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.03em;
-  padding:14px 30px;border-radius:5px;cursor:pointer;text-decoration:none;
-  transition:transform .12s, box-shadow .18s, filter .18s;
-}
-.cta:hover{transform:translateY(-1px);box-shadow:0 0 26px color-mix(in srgb,var(--accent) 35%, transparent);filter:brightness(1.04)}
-.cta:active{transform:scale(.98)}
+/* Work */
+.grid { display: grid; gap: clamp(16px, 2.5vw, 24px); }
+@media (min-width: 720px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.case h3 { font-size: 2rem; margin: 12px 0 20px; color: var(--surface-muted); }
+.case dl { margin: 0; display: grid; gap: 14px; }
+.case dt { font: 500 .6875rem/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--surface-pop); }
+.case dd { margin: 2px 0 0; color: var(--surface-muted); }
 
-/* ---------- sections ---------- */
-.section{position:relative;z-index:1;margin:0 40px clamp(48px,7vh,72px)}
-.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:10px}
-.section-head .s-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--tert)}
-.section-head .s-index{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-soft)}
-
-/* ---------- two paths (flip cards) ---------- */
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px)}
-@media(max-width:760px){.paths{grid-template-columns:1fr}}
-.path-card{perspective:1200px;cursor:pointer}
-.path-card .inner{
-  position:relative;width:100%;min-height:230px;
-  transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,.1,.2,1);
+/* Services */
+.service h3 { font-size: clamp(1.875rem, 3.5vw, 2.375rem); margin: 12px 0 16px; }
+.service p { color: var(--surface-muted); }
+.service-v { display: grid; gap: 24px; }
+@media (min-width: 900px) {
+  .service-v { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+  .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .services-grid .service-v { grid-column: 1 / -1; }
 }
-.path-card.flipped .inner{transform:rotateY(180deg)}
-.face{
-  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
-  padding:32px;text-align:center;
-  background:var(--surface);border:1px solid var(--line);border-radius:12px;
-  box-shadow:var(--shadow);overflow:hidden;
+.signoff {
+  font: italic 400 clamp(1.75rem, 3.6vw, 2.5rem)/1.15 var(--font-display);
+  color: var(--text);
+  border-left: 1px solid var(--surface-line);
+  padding-left: 20px;
 }
-.face::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
-.face .f-num{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--ink-soft)}
-.face .f-title{font-family:'EB Garamond',serif;font-weight:600;font-size:clamp(22px,2.6vw,28px);letter-spacing:-0.01em;color:var(--ink)}
-.face .f-hint{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-soft)}
-.face.back{
-  transform:rotateY(180deg);
-  background:color-mix(in srgb,var(--accent) 7%, var(--surface));
-  border-color:color-mix(in srgb,var(--accent) 35%, var(--line));
+@media (max-width: 899px) { .signoff { border-left: 0; padding-left: 0; border-top: 1px solid var(--surface-line); padding-top: 20px; } }
+
+/* Contact */
+.contact { display: grid; gap: clamp(32px, 5vw, 64px); }
+@media (min-width: 900px) { .contact { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.contact-aside h2 { font-size: clamp(2.5rem, 6.5vw, 4.25rem); margin: 14px 0 20px; }
+.contact-aside p { color: var(--muted); max-width: 40ch; }
+.contact-aside p + p { margin-top: 1em; }
+.form { display: grid; gap: 20px; }
+.field { display: grid; gap: 8px; }
+.field label, .field legend { font-weight: 500; color: var(--text); padding: 0; }
+.field .hint { font-size: .875rem; color: var(--surface-muted); font-weight: 400; }
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  font: 400 1rem/1.4 var(--font-body); /* 16px or more: iOS will not zoom on focus */
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--surface-muted);
+  border-radius: 10px;
+  -webkit-appearance: none; appearance: none;
 }
-.face.back .f-title{font-size:clamp(18px,2vw,22px);max-width:34ch}
-.face.back .f-hint{color:var(--tert)}
-.path-card:hover .face{border-color:var(--accent)}
-
-/* ---------- work ---------- */
-.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:clamp(14px,2vw,22px)}
-.work-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:12px;
-  padding:clamp(22px,3vw,30px);display:flex;flex-direction:column;gap:8px;
-  text-decoration:none;color:var(--ink);position:relative;overflow:hidden;
-  transition:transform .15s,border-color .25s,box-shadow .25s;
+textarea.input { min-height: 132px; resize: vertical; }
+.input:focus-visible { outline: 2px solid var(--surface-pop); outline-offset: 1px; }
+fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--surface-muted); border-radius: 999px;
+  color: var(--text); background: var(--bg);
+  font-size: .9375rem;
+  -webkit-user-select: none; user-select: none;
 }
-.work-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--tert),transparent)}
-.work-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
-.work-card .wc-meta{display:flex;align-items:center;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
-.work-card .wc-meta .live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent)}
-.work-card .wc-meta .inprog-dot{width:6px;height:6px;border-radius:50%;background:var(--ink-soft)}
-.work-card h3{font-family:'EB Garamond',serif;font-size:22px;font-weight:600;letter-spacing:-0.01em;color:var(--ink);margin-top:2px}
-.work-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.6;flex:1}
-.work-card .wc-link{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--tert);letter-spacing:.06em;display:inline-flex;align-items:center;gap:6px;margin-top:6px}
-.work-card .wc-link::before{content:'>';color:var(--accent)}
-.work-card:hover .wc-link{color:var(--accent)}
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip input:focus-visible + span { outline: 2px solid var(--surface-pop); outline-offset: 2px; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-note { font-size: .9375rem; color: var(--surface-muted); min-height: 1.5em; }
+.form-note:empty { display: none; }
+.thanks h3 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 12px 0 12px; }
+.thanks p { color: var(--surface-muted); }
 
-/* ---------- capabilities ---------- */
-.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(12px,2vw,20px)}
-.module{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3vw,26px);position:relative;overflow:hidden;transition:border-color .2s}
-.module::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--tert),transparent)}
-.module:hover{border-color:color-mix(in srgb,var(--accent) 40%, var(--line))}
-.module .mod-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.module .mod-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
-.module .mod-dot{width:6px;height:6px;border-radius:50%;background:var(--ink-soft)}
-.module .mod-dot.live{background:var(--accent)}
-.module h3{font-family:'EB Garamond',serif;font-size:20px;font-weight:600;letter-spacing:-0.01em;color:var(--ink);margin-bottom:8px}
-.module p{font-size:13.5px;color:var(--ink-soft);line-height:1.6}
-.module .mod-footer{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-soft);letter-spacing:.06em;display:flex;align-items:center;gap:6px}
-.module .mod-footer::before{content:'>';color:var(--accent)}
+/* Footer */
+.site-footer { padding: 48px 0 max(48px, env(safe-area-inset-bottom)); }
+.footer-rule { margin-bottom: 40px; }
+.footer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+.footer-row img { width: 56px; height: 56px; }
+.footer-row .place { font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .2em; color: var(--accent); }
+.footer-row .meta { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--muted); font-size: .9375rem; }
+@media (max-width: 719px) { .footer-row .meta { margin-left: 0; width: 100%; } }
 
-/* ---------- about ---------- */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center}
-@media(max-width:760px){.about{grid-template-columns:1fr}}
-.about h2{font-family:'EB Garamond',serif;font-size:clamp(24px,3.8vw,32px);font-weight:600;letter-spacing:-0.01em;color:var(--ink);margin-bottom:12px}
-.about p{font-size:15px;color:var(--ink-soft);line-height:1.7;max-width:420px;margin-bottom:12px}
-.about .v-line{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--tert);margin-top:14px;display:inline-flex;align-items:center;gap:8px}
-.about .v-line::before{content:'';width:20px;height:1px;background:var(--tert);opacity:.5}
-.visual-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(28px,4vw,44px);display:flex;align-items:center;justify-content:center;min-height:190px;position:relative;overflow:hidden}
-.visual-card::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:200px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 10%, transparent),transparent 70%);border-radius:50%}
-.visual-card svg{width:clamp(80px,13vw,116px);height:auto;position:relative;z-index:1}
-.visual-card .v-svg-line{stroke:var(--svg-line);stroke-width:1}
-.visual-card .v-svg-dot{fill:var(--svg-dot)}
-.visual-card .v-svg-core{fill:var(--accent)}
-.visual-card .v-svg-ring{stroke:var(--accent);opacity:.45}
-
-/* v15: fill the visual-card — real status content, no fake stats */
-.visual-card .vc-stack{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;position:relative;z-index:1}
-.visual-card .vc-stack svg{width:clamp(56px,9vw,84px);height:auto}
-.visual-card .vc-status{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--tert);display:inline-flex;align-items:center;gap:7px}
-.visual-card .vc-status .vc-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 60%,transparent)}
-.visual-card .vc-line{font-family:'Instrument Serif',serif;font-style:italic;font-size:15px;color:var(--ink);letter-spacing:-0.01em;line-height:1.35}
-
-/* ---------- contact ---------- */
-.contact-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(28px,5vw,44px);text-align:center;position:relative;overflow:hidden}
-.contact-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--tert),transparent)}
-.contact-panel h2{font-family:'EB Garamond',serif;font-size:clamp(22px,3.4vw,28px);font-weight:600;letter-spacing:-0.01em;margin-bottom:8px;color:var(--ink)}
-.contact-panel p{font-size:14px;color:var(--ink-soft);margin-bottom:24px}
-.contact-panel .contact-links{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.05em;margin-bottom:22px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
-.contact-panel .contact-links a{color:var(--tert);text-decoration:none;border-bottom:1px dashed color-mix(in srgb,var(--tert) 50%, transparent);transition:color .2s,border-color .2s}
-.contact-panel .contact-links a:hover{color:var(--accent);border-color:var(--accent)}
-.notify-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
-.contact-panel input[type="email"]{background:var(--input-bg);border:1px solid var(--line);color:var(--ink);font-family:'Inter',sans-serif;font-size:14px;padding:14px 18px;border-radius:6px;width:100%;max-width:300px;outline:none;transition:border-color .18s}
-.contact-panel input[type="email"]::placeholder{color:var(--ink-soft)}
-.contact-panel input[type="email"]:focus{border-color:var(--accent)}
-.notify-btn{background:var(--accent);color:var(--on-accent);border:none;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.03em;padding:14px 24px;border-radius:6px;cursor:pointer;transition:filter .18s,transform .12s}
-.notify-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
-.confirmed{display:none;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--tert);letter-spacing:.04em}
-.confirmed.show{display:block}
-@media(max-width:500px){.notify-row{flex-direction:column}.contact-panel input[type="email"]{max-width:100%}}
-
-/* ---------- footer ---------- */
-footer{position:relative;z-index:1;padding:clamp(20px,3vh,32px) clamp(20px,5vw,56px);text-align:center;border-top:1px solid var(--line);font-size:11px;color:var(--ink-soft);letter-spacing:.06em}
-footer .brand-lockup{font-family:'EB Garamond',serif;font-size:16px;font-weight:600;letter-spacing:.03em;color:var(--ink)}
-footer .brand-lockup em{font-style:normal;font-weight:700;color:var(--accent)}
-footer .brand-lockup .run-by{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:15px;color:var(--ink-soft);letter-spacing:.02em}
-footer .v-console{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-soft);letter-spacing:.08em;margin-top:6px}
-
-/* headline split-V accent (two halves: navy/ember light, ice/ember dark) */
-h1.headline .split-v{
-  background-image:linear-gradient(72deg, var(--split-a) 50.5%, var(--split-b) 49.5%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  display:inline-block;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
-/* wave divider (monochrome mark from logo brief v7) under the headline */
-.wave-divider{
-  width:84px;height:24px;margin:18px auto;display:block;pointer-events:none;
-}
-html.light .wave-divider .w-line{stroke:var(--wave);stroke-width:1.6;stroke-linecap:round;fill:none}
-html.light .wave-divider .w-hash{stroke:var(--wave);stroke-width:1.4;stroke-linecap:round}
-html.dark .wave-divider .w-line{stroke:var(--wave);stroke-width:1.6;stroke-linecap:round;fill:none}
-html.dark .wave-divider .w-hash{stroke:var(--wave);stroke-width:1.4;stroke-linecap:round}
-/* "That's where we come in." — own line, not italic, not shrunk, ember (CTA color) */
-.promise-outcome{
-  font-family:'Inter',sans-serif;font-style:normal;font-weight:600;
-  font-size:16px;color:var(--accent);margin:14px auto 0;max-width:560px;line-height:1.7;
-}
-@media (prefers-reduced-motion: reduce){
-  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-}
-
-/* v15: wave color variants */
-html.light{--wave:var(--accent);}
-html.dark{--wave:#D2E8E3;}
-
-/* underine 'activated' in tagline — logo-creation style */
-.tagline .underline-mark{
-  background-image:linear-gradient(var(--accent),var(--accent));
-  background-repeat:no-repeat;
-  background-size:100% 4px;
-  background-position:0 92%;
-  padding-bottom:3px;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 </style>
 </head>
-<body data-theme="light">
-<div class="bg-grid" aria-hidden="true"></div>
-<div class="bg-glow" aria-hidden="true"></div>
+<body>
 
-<!-- ============ NAV ============ -->
-<nav>
-  <div class="cmd-bar">
-    <div class="cmd-dot"></div>
-    <div class="cmd-chip live">V active</div>
-    <div class="cmd-chip link"><a href="#about" style="color:inherit;text-decoration:none">THE STUDIO</a></div>
-    <div class="cmd-chip link"><a href="#work" style="color:inherit;text-decoration:none">WORK</a></div>
-    <div class="cmd-chip link"><a href="#services" style="color:inherit;text-decoration:none">WHAT WE BUILD</a></div>
-    <div class="cmd-chip link"><a href="#contact" style="color:inherit;text-decoration:none">CONTACT</a></div>
-    <div class="cmd-chip theme-btn" id="themeBtn" title="Toggle theme">◐ <span id="themeLabel">auto</span></div>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand-link" href="/" aria-label="Built by Vega, home">
+      <img class="logo-light" src="/brand/bbv-lockup-light.svg" alt="Built by Vega, New York City and Chicago" width="376" height="104">
+      <img class="logo-dark" src="/brand/bbv-lockup-dark.svg" alt="Built by Vega, New York City and Chicago" width="376" height="104">
+    </a>
+    <button class="mode-toggle" type="button" data-mode-toggle aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+    </button>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="mode-toggle" type="button" data-mode-toggle aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      </button>
+    </nav>
   </div>
-</nav>
+</header>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <h1 class="headline">Built by <span class="split-v" aria-hidden="true">V</span>ega</h1>
-  <div class="tagline">Ideas, <span class="underline-mark">activated</span>.</div>
-  <svg class="wave-divider" viewBox="0 0 84 24" fill="none" aria-hidden="true">
-    <line class="w-hash" x1="30.5" y1="19.5" x2="37.5" y2="4.5"/>
-    <line class="w-hash" x1="46.5" y1="19.5" x2="53.5" y2="4.5"/>
-    <path class="w-line" d="M4 11 C 14 8, 25 8.8, 34 12 C 39 14, 45 14, 50 12 C 59 8.8, 70 8, 78 10.5"/>
-  </svg>
-  <p class="promise">You&rsquo;ve built something real &mdash; or you&rsquo;re sitting on an idea that won&rsquo;t leave you alone. What&rsquo;s missing isn&rsquo;t effort &mdash; it&rsquo;s being found.</p>
-  <p class="promise-outcome">That&rsquo;s where we come in.</p>
-  <a href="#contact" class="cta">Let&rsquo;s build something →</a>
-</section>
+<main>
 
-<!-- ============ ABOUT ============ -->
-<section class="section" id="about">
-  <div class="section-head">
-    <span class="s-label">The studio</span>
-    <span class="s-index">/ 02</span>
-  </div>
-  <div class="about">
-    <div class="about-content">
-      <h2>Daniel Vega,<br>with V at the controls</h2>
-      <p>Daniel runs the studio. V runs the tools. Together they move fast, ship clean, and build things that last &mdash; without the overhead of a traditional agency.</p>
-      <div class="v-line">V &mdash; always running</div>
-    </div>
-    <div class="visual-card">
-      <div class="vc-stack">
-        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <line class="v-svg-line" x1="10" y1="60" x2="60" y2="10"/>
-          <line class="v-svg-line" x1="110" y1="60" x2="60" y2="10"/>
-          <line class="v-svg-line" x1="60" y1="10" x2="60" y2="110"/>
-          <circle class="v-svg-dot" cx="10" cy="60" r="3"/>
-          <circle class="v-svg-dot" cx="110" cy="60" r="3"/>
-          <circle class="v-svg-dot" cx="60" cy="110" r="3"/>
-          <circle class="v-svg-ring" cx="60" cy="10" r="12" fill="none" stroke-width="1.5"/>
-          <circle class="v-svg-core" cx="60" cy="10" r="3"/>
-        </svg>
-        <div class="vc-status"><span class="vc-dot"></span>V active</div>
-        <div class="vc-line">Daniel runs the studio.<br>V runs the tools.</div>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 id="hero-title">Ideas, <em>activated.</em></h1>
+      <p class="lede">We handle the work your business can't skip, so you can focus on what you do best.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Start a project</a>
+        <a class="text-link" href="#work">See the work</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ WORK ============ -->
-<section class="section" id="work">
-  <div class="section-head">
-    <span class="s-label">The work</span>
-    <span class="s-index">/ 03</span>
-  </div>
-  <div class="work-grid">
-    <a class="work-card" href="https://drv721.github.io/murakami/" target="_blank" rel="noopener">
-      <div class="wc-meta"><span>Brand Launch</span><span class="live-dot"></span></div>
-      <h3>Southside Drops</h3>
-      <p>A streetwear brand built from the ground up &mdash; identity, product line, and web presence. The Daimyo aesthetic, in motion.</p>
-      <span class="wc-link">drv721.github.io/murakami</span>
-    </a>
-    <a class="work-card" href="https://red.builtbyvega.com" target="_blank" rel="noopener">
-      <div class="wc-meta"><span>Product · App</span><span class="live-dot"></span></div>
-      <h3>R.E.D.</h3>
-      <p>An accountability app that turns daily goals into streaks &mdash; designed, built, and shipped on Cloudflare&#39;s global edge.</p>
-      <span class="wc-link">red.builtbyvega.com</span>
-    </a>
-    <a class="work-card" href="https://drv721.github.io/claude-apps/meals.html" target="_blank" rel="noopener">
-      <div class="wc-meta"><span>Tool · Wellness</span><span class="live-dot"></span></div>
-      <h3>My Plan</h3>
-      <p>A wellness planning tool that makes the daily choices visible &mdash; meals, movement, and the habits that compound.</p>
-      <span class="wc-link">drv721.github.io/claude-apps/meals.html</span>
-    </a>
-    <a class="work-card" href="#contact">
-      <div class="wc-meta"><span>In progress</span><span class="inprog-dot"></span></div>
-      <h3>Your next thing</h3>
-      <p>Every project here started as an idea and a note. Yours is next &mdash; bring us the rough version and we&#39;ll make it real.</p>
-      <span class="wc-link">Start a conversation</span>
-    </a>
-  </div>
-</section>
+  <div class="wrap"><hr class="rule"></div>
 
-<!-- ============ SERVICES ============ -->
-<section class="section" id="services">
-  <div class="section-head">
-    <span class="s-label">What we build</span>
-    <span class="s-index">/ 04</span>
-  </div>
-  <div class="modules">
-    <div class="module">
-      <div class="mod-header"><span class="mod-label">Strategy Sprint</span><span class="mod-dot live"></span></div>
-      <h3>Strategy</h3>
-      <p>Clarify the vision before building. Market positioning, brand architecture &mdash; the moves that matter.</p>
-      <div class="mod-footer">Direction first</div>
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap founder">
+      <div class="photo-slot" role="img" aria-label="Photo of Daniel Vega, to come">
+        <span class="tbd">Photo slot</span>
+      </div>
+      <div class="founder-text">
+        <p class="label">About</p>
+        <h2 id="about-title">Daniel Vega</h2>
+        <p class="tbd">Draft: Daniel to write or approve</p>
+        <p>Daniel Vega ran partnerships and sponsorships at Metro. Today he builds real products with AI.</p>
+        <p>His roots are in Chicago and New York.</p>
+      </div>
     </div>
-    <div class="module">
-      <div class="mod-header"><span class="mod-label">Campaign Execution</span><span class="mod-dot live"></span></div>
-      <h3>Design &amp; Build</h3>
-      <p>Sites, tools, experiences &mdash; designed and shipped fast with AI-native workflows.</p>
-      <div class="mod-footer">Ship clean</div>
-    </div>
-    <div class="module">
-      <div class="mod-header"><span class="mod-label">V Deployment</span><span class="mod-dot"></span></div>
-      <h3>Grow &amp; Iterate</h3>
-      <p>Real data, real feedback. Continuous improvement without the agency bloat.</p>
-      <div class="mod-footer">Optimize over time</div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ TWO PATHS ============ -->
-<section class="section" id="paths">
-  <div class="section-head">
-    <span class="s-label">Choose your path</span>
-    <span class="s-index">/ 05</span>
-  </div>
-  <div class="paths">
-    <div class="path-card" id="cardIdea">
-      <div class="inner">
-        <div class="face">
-          <span class="f-num">PATH 01</span>
-          <span class="f-title">I have an idea</span>
-          <span class="f-hint">tap to see what happens next</span>
-        </div>
-        <div class="face back">
-          <span class="f-num">PATH 01 · REVEALED</span>
-          <span class="f-title">You can see what it could be &mdash; you just can&rsquo;t see the way there. We map it, build it, and put it in the world.</span>
-          <span class="f-hint">tap again to return</span>
+  <div class="wrap"><hr class="rule"></div>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Work</p>
+        <h2 id="work-title">Proof first.</h2>
+        <p><span class="tbd">Placeholder</span> Case studies go here once the projects are finished and Daniel supplies real results.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card case" aria-label="Case study 1, placeholder">
+          <p class="label">Case study 01</p>
+          <h3>Project to come</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>To come</dd></div>
+            <div><dt>What we built</dt><dd>To come</dd></div>
+            <div><dt>Result</dt><dd>To come</dd></div>
+            <div><dt>Tools</dt><dd>To come</dd></div>
+            <div><dt>Live link</dt><dd>To come</dd></div>
+          </dl>
+        </article>
+        <article class="card case" aria-label="Case study 2, placeholder">
+          <p class="label">Case study 02</p>
+          <h3>Project to come</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>To come</dd></div>
+            <div><dt>What we built</dt><dd>To come</dd></div>
+            <div><dt>Result</dt><dd>To come</dd></div>
+            <div><dt>Tools</dt><dd>To come</dd></div>
+            <div><dt>Live link</dt><dd>To come</dd></div>
+          </dl>
+        </article>
+        <article class="card case" aria-label="Case study 3, placeholder">
+          <p class="label">Case study 03</p>
+          <h3>Project to come</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>To come</dd></div>
+            <div><dt>What we built</dt><dd>To come</dd></div>
+            <div><dt>Result</dt><dd>To come</dd></div>
+            <div><dt>Tools</dt><dd>To come</dd></div>
+            <div><dt>Live link</dt><dd>To come</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Services</p>
+        <h2 id="services-title">What we do.</h2>
+        <p><span class="tbd">Draft: Daniel to approve</span></p>
+      </div>
+      <div class="grid services-grid">
+        <article class="card service service-v">
+          <div>
+            <p class="label">01 · V</p>
+            <h3>An AI front desk and a marketing engine, as one offer.</h3>
+            <p>V is the AI we build and run for your business. It answers your clients at the front desk and runs your marketing behind it.</p>
+          </div>
+          <p class="signoff">Built by Vega. Run by V.</p>
+        </article>
+        <article class="card service">
+          <p class="label">02</p>
+          <h3>Website and brand builds</h3>
+          <p>Sites and brand identities, designed and built end to end.</p>
+        </article>
+        <article class="card service">
+          <p class="label">03</p>
+          <h3>Marketing and partnership strategy</h3>
+          <p>Plans for how you reach people and who you partner with, drawing on Daniel's partnership and sponsorship work at Metro.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div class="contact-aside">
+        <p class="label">Contact</p>
+        <h2 id="contact-title">Start a project.</h2>
+        <p>Tell us what you need.</p>
+        <p>Prefer email? <a href="mailto:dan@builtbyvega.com">dan@builtbyvega.com</a></p>
+        <p><span class="tbd">Lead address to confirm</span></p>
+      </div>
+
+      <div class="card">
+        <form class="form" id="lead-form" action="/api/lead" method="post" novalidate>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input class="input" id="f-name" name="name" type="text" autocomplete="name" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required maxlength="200">
+          </div>
+          <div class="field">
+            <label for="f-business">Business</label>
+            <input class="input" id="f-business" name="business" type="text" autocomplete="organization" maxlength="160">
+          </div>
+          <fieldset class="field">
+            <legend>What do you need?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="need" value="ai-front-desk" required><span>AI front desk</span></label>
+              <label class="chip"><input type="radio" name="need" value="website"><span>Website</span></label>
+              <label class="chip"><input type="radio" name="need" value="brand"><span>Brand</span></label>
+              <label class="chip"><input type="radio" name="need" value="marketing"><span>Marketing</span></label>
+              <label class="chip"><input type="radio" name="need" value="other"><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="f-message">Message <span class="hint">(a few lines is plenty)</span></label>
+            <textarea class="input" id="f-message" name="message" required maxlength="2000"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">Leave this empty</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+          <div><button class="btn" type="submit">Send</button></div>
+        </form>
+        <div class="thanks" id="thanks" hidden tabindex="-1">
+          <p class="label">Message sent</p>
+          <h3>Thank you.</h3>
+          <p>We have your message.</p>
         </div>
       </div>
     </div>
-    <div class="path-card" id="cardMarketing">
-      <div class="inner">
-        <div class="face">
-          <span class="f-num">PATH 02</span>
-          <span class="f-title">I need marketing</span>
-          <span class="f-hint">tap to see what happens next</span>
-        </div>
-        <div class="face back">
-          <span class="f-num">PATH 02 · REVEALED</span>
-          <span class="f-title">You&rsquo;ve built something real &mdash; and it&rsquo;s the best-kept secret in the room. We make sure the right people find it, and remember it.</span>
-          <span class="f-hint">tap again to return</span>
-        </div>
-      </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><hr class="rule footer-rule"></div>
+  <div class="wrap footer-row">
+    <img class="logo-light" src="/brand/bbv-mark-light.svg" alt="Built by Vega seal" width="120" height="120">
+    <img class="logo-dark" src="/brand/bbv-mark-dark.svg" alt="Built by Vega seal" width="120" height="120">
+    <p class="place">NEW YORK CITY · CHICAGO</p>
+    <div class="meta">
+      <a href="mailto:dan@builtbyvega.com">dan@builtbyvega.com</a>
+      <span>© <span id="year">2026</span> Built by Vega</span>
     </div>
   </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section class="section" id="contact">
-  <div class="contact-panel">
-    <h2>Be the first to know</h2>
-    <p>The studio launches soon. Drop your email or reach out directly &mdash; we&rsquo;ll tell you when we&rsquo;re live.</p>
-    <div class="contact-links">
-      <a href="mailto:hello@builtbyvega.com">hello@builtbyvega.com</a>
-    </div>
-    <div id="notifyForm">
-      <div class="notify-row">
-        <input type="email" id="emailInput" placeholder="Your email address" aria-label="Email address">
-        <button class="notify-btn" id="notifyBtn">Notify me</button>
-      </div>
-    </div>
-    <div id="notifyConfirmed" class="confirmed">You&rsquo;re on the list. We&rsquo;ll be in touch.</div>
-  </div>
-</section>
-
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="brand-lockup">Built by <em>Vega</em> <span class="run-by">&middot; Run by V</span></div>
-  <div class="v-console">$ stage-1 &middot; coming soon</div>
 </footer>
 
 <script>
-(function(){
-  /* ---------- theme: auto by hour + manual override ---------- */
-  var html=document.documentElement;
-  var themeBtn=document.getElementById('themeBtn');
-  var themeLabel=document.getElementById('themeLabel');
-  var PREF='bbv_theme';
-  function apply(t){
-    html.classList.remove('light','dark');
-    html.classList.add(t);
-    themeLabel.textContent=t;
+(function () {
+  // Mode toggle buttons
+  var buttons = document.querySelectorAll('[data-mode-toggle]');
+  function label() {
+    var dark = document.documentElement.getAttribute('data-mode') === 'dark';
+    buttons.forEach(function (b) { b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); });
   }
-  function autoTheme(){ var h=new Date().getHours(); return (h>=19||h<7)?'dark':'light'; }
-  var qs=new URLSearchParams(location.search);
-  if(qs.get('theme')){ apply(qs.get('theme')); localStorage.setItem(PREF,qs.get('theme')); }
-  else {
-  var saved=localStorage.getItem(PREF);
-  if(saved) apply(saved); else apply(autoTheme());
-  }
-  themeBtn.addEventListener('click',function(){
-    var next=html.classList.contains('dark')?'light':'dark';
-    apply(next);
-    localStorage.setItem(PREF,next);
-  });
+  buttons.forEach(function (b) { b.addEventListener('click', function () { window.bbvMode.toggle(); label(); }); });
+  label();
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
 
-  /* ---------- flip cards ---------- */
-  var cards=document.querySelectorAll('.path-card');
-  cards.forEach(function(c){ c.addEventListener('click',function(){ c.classList.toggle('flipped'); }); });
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* ---------- notify ---------- */
-  var btn=document.getElementById('notifyBtn');
-  var input=document.getElementById('emailInput');
-  var form=document.getElementById('notifyForm');
-  var confirmed=document.getElementById('notifyConfirmed');
-  function isValid(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-  function submit(){
-    var val=input.value.trim();
-    if(!val||!isValid(val)){ input.style.borderColor='#FF7D7D'; setTimeout(function(){input.style.borderColor='';},1200); return; }
-    form.style.display='none'; confirmed.classList.add('show');
-  }
-  btn.addEventListener('click',submit);
-  input.addEventListener('keydown',function(e){ if(e.key==='Enter') submit(); });
-
-  /* ---------- starfield (removed in v12 — div gone, guard kept) ---------- */
-  var sf=document.getElementById('starfield');
-  if(sf){
-    for(var i=0;i<26;i++){
-      var d=document.createElement('div');
-      d.className='star-dot-fixed';
-      d.style.cssText='top:'+Math.random()*100+'%;left:'+Math.random()*100+'%;animation-delay:'+Math.random()*4+'s;animation-duration:'+(3+Math.random()*4)+'s';
-      sf.appendChild(d);
+  // Lead form: checks fields in the browser. Sending is wired in phase 3 (/api/lead).
+  var form = document.getElementById('lead-form');
+  var note = document.getElementById('form-note');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      var bad = form.querySelector(':invalid');
+      note.textContent = bad && bad.name === 'need' ? 'Pick what you need.' : 'Please fill in your name, a valid email and a short message.';
+      if (bad) bad.focus();
+      return;
     }
-  }
+    note.textContent = 'Preview only: sending is not connected yet.';
+  });
 })();
 </script>
 </body>

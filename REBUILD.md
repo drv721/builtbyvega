@@ -71,11 +71,20 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Site moved into `public/`.** `index.html` now lives at `public/index.html` (still the old v15 page until phase 2 replaces it).
 - **`wrangler.jsonc` assets directory changed from `.` to `./public`.** Deployment impact: on the next deploy, README.md, CLAUDE.md, DESIGN.md, REBUILD.md, docs/ and brand/ stop being served (builtbyvega.com/README.md currently loads). The page itself is unaffected. Nothing deployed.
 - **CLAUDE.md and DESIGN.md rewritten** for the new brand, the spec's page structure and voice rules. README.md updated to match.
-- **Mode toggle decision:** device setting by default, toggle saved as `localStorage` `bbv_mode`, override via `html[data-mode]` in page CSS so tokens.css stays untouched.
+- **Mode toggle decision:** device setting on first visit, choice saved as `localStorage` `bbv_mode` (approved by Daniel). Revised in phase 2 so color values are never repeated (see below).
+
+### 2026-12-09 (rebuild, phase 2: sections)
+- **Daniel's notes applied:** `bbv_mode` approved with first visit following the device; tokens.css is copied unchanged to `public/brand/` and linked, so `brand/` stays the one source (no color values repeated in the page); small labels in JetBrains Mono per the spec; JetBrains Mono OFL license added as `brand/OFL-JetBrainsMono.txt`.
+- **How the toggle works without repeating tokens:** an inline script after the tokens link switches the media condition of the tokens' dark rule (`all` / `not all` / original). Tested in Chromium: both device modes, toggle, saved choice survives reload, logo swaps. Not yet tested in Safari (no WebKit in this environment).
+- **Page built in spec order:** header (lockup, Work, Services, About, Contact, toggle), hero (locked copy, "Start a project", "See the work"), founder, work (three placeholder cards), services (V first with "Built by Vega. Run by V."), contact (form fields, honeypot, email link), footer (mark, NEW YORK CITY · CHICAGO, email, year).
+- **Brand files in public/brand/:** tokens.css, lockup light/dark, mark light/dark, favicon.svg, favicon 32/180/512 PNG.
+- **SEO basics:** title, description, canonical, Open Graph and Twitter tags, `og.png` (1200 x 630, rendered from the light lockup on oat), favicon set, Organization and Person structured data, robots.txt, sitemap.xml. Cloudflare Web Analytics not added yet (needs Daniel's site token or the dashboard's automatic setup).
+- **Placeholders, all marked `class="tbd"` in the page:** founder photo, founder bio draft, case studies, services copy draft, lead address. Every `tbd` must be gone before launch.
+- **Form:** checks fields in the browser only; sending is wired in phase 3.
 
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
-- [ ] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
+- [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
 - [ ] 3. Lead form: /api/lead Worker route, Turnstile plus honeypot, D1 table, send_email binding (Daniel sets up Cloudflare resources)
 - [ ] 4. Checks: web-quality-audit in both modes, Impeccable audit and polish, mobile-native, fix-layout-shift, break-ui, cro and ai-seo as audits only
 

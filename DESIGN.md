@@ -30,7 +30,9 @@ Rule of thumb: inside a card use the `--surface-*` variables, on the page use th
 ## Modes
 - Default follows the device (`prefers-color-scheme`), which is the only rule tokens.css has.
 - A toggle in the header overrides it and is saved in `localStorage` under `bbv_mode` (`light` or `dark`; no key means follow the device).
-- tokens.css stays untouched. The page CSS adds an override: `html[data-mode="light"]` and `html[data-mode="dark"]` repeat the matching values from tokens.css. A tiny inline script in `<head>` sets `data-mode` before first paint so there is no flash.
+- `public/brand/tokens.css` is an unchanged copy of `brand/tokens.css`, linked from the page. Color values live only there; the page never repeats them.
+- To force a mode, a small inline script in `<head>` (right after the tokens link, so it runs before first paint) switches the media condition of the tokens' dark rule: `all` forces dark, `not all` forces light, the original `(prefers-color-scheme: dark)` follows the device. It also sets `html[data-mode]` to the mode in effect, which the page CSS uses for logo swaps and the toggle icon.
+- If brand/tokens.css changes, re-copy it to public/brand/. Never edit the copy.
 - Logo files swap with the mode: "light" files on light backgrounds, "dark" files on dark.
 
 ## Type
