@@ -91,6 +91,11 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Tested locally (wrangler dev, simulated D1 and email):** all rejection paths, success path, header-injection attempt neutralised, HTML escaped in email, browser flow in both modes. challenges.cloudflare.com is blocked in this build environment, so Turnstile was stood in by a local fake; the real widget gets tested on the first preview.
 - **Daniel's setup list:** `docs/cloudflare-setup.md`.
 
+### 2026-12-09 (Daniel's copy review)
+- **Hero line changed by Daniel:** "We build and run your brand, marketing and customer experience." replaces "We handle the work your business can't skip, so you can focus on what you do best." (read as word soup: abstract phrases, nothing a visitor could check). Updated in the page, meta and Open Graph descriptions, DESIGN.md and the spec.
+- **Services unchanged:** Daniel says what he sells fits under brand, marketing and customer experience, so the three service blocks and form options stay as built.
+- **Setup done:** Turnstile widget created (site key in the page), D1 `builtbyvega-leads` created by Daniel, `leads` table created with his go, lead recipient locked to dan@builtbyvega.com (now a Google Workspace inbox, verified as an Email Routing destination). Preview built from the branch: https://rebuild-builtbyvega.vegajunkmail.workers.dev. Live site unchanged.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle

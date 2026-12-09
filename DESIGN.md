@@ -69,7 +69,7 @@ Never redraw, recolor or rebuild the logo in CSS or text. The old CSS split V is
 
 ## Page structure (locked by the spec)
 1. Header: lockup, links Work, Services, About, Contact, mode toggle.
-2. Hero: "Ideas, activated." then, word for word, "We handle the work your business can't skip, so you can focus on what you do best." Button "Start a project" (to the form), second link "See the work".
+2. Hero: "Ideas, activated." then, word for word, "We build and run your brand, marketing and customer experience." Button "Start a project" (to the form), second link "See the work".
 3. Founder (About): Daniel's path, written about him by name. Daniel writes or approves every line.
 4. Work: three or four case studies (problem, what was built, result, tools, live link). Placeholder cards until Daniel supplies real results.
 5. Services: three blocks, no prices. V first (AI front desk plus marketing engine, one offer) with "Built by Vega. Run by V." beside it; then website and brand builds; then marketing and partnership strategy.

@@ -19,7 +19,7 @@ The site's job, in Daniel's words: "a reputation builder / verifier and as a lea
 ## Page structure (one page, in this order)
 
 1. **Header:** lockup logo (light or dark file to match the mode), links Work, Services, About, Contact, a mode toggle.
-2. **Hero:** "Ideas, activated." with this line directly under it, word for word: "We handle the work your business can't skip, so you can focus on what you do best." Main button "Start a project" (to the form), second link "See the work".
+2. **Hero:** "Ideas, activated." with this line directly under it, word for word: "We build and run your brand, marketing and customer experience." (changed by Daniel Dec 9, 2026; was "We handle the work your business can't skip, so you can focus on what you do best.") Main button "Start a project" (to the form), second link "See the work".
 3. **Founder:** Daniel's path from running partnerships and sponsorships at Metro to building real products with AI, plus Chicago and New York roots. Short, written about Daniel by name rather than in first person, with a photo if he has one. Daniel writes or approves every line.
 4. **Work:** three or four case studies. Each card: the problem, what he built, the result, tools used, a live link. Results are only real ones Daniel supplies; no invented numbers, quotes or logos. Build this section last, since none of the candidate projects is fully finished yet; until then it holds placeholder cards.
 5. **Services:** three short blocks, no prices at launch (recommendation). V goes first as one offer that combines an AI front desk for clients and a marketing engine, built fully before it is sold, with the line "Built by Vega. Run by V." beside it; then website and brand builds; then marketing and partnership strategy.
@@ -61,6 +61,6 @@ Title and meta description, canonical URL, Open Graph image made from the lockup
 
 - **Case studies:** built last, since none of the candidate projects is fully finished yet. Candidates: the Laney Belle library app, Mets360 charts and Instagram carousel, and the three on today's site (Southside Drops, R.E.D., My Plan). Picks still open.
 - **V:** the service block names both the AI front desk and the marketing engine, as one offer.
-- **Positioning line:** "We handle the work your business can't skip, so you can focus on what you do best." It sits directly under "Ideas, activated." in the hero.
+- **Positioning line:** "We build and run your brand, marketing and customer experience." (changed by Daniel Dec 9, 2026). It sits directly under "Ideas, activated." in the hero.
 - **Leads:** go to Daniel's builtbyvega address, which forwards to another inbox. Open: confirm the exact address (believed to be dan@builtbyvega.com).
 - **Taglines:** "Ideas, activated." stays in the hero. "Built by Vega. Run by V." stays only in the services block next to V, never in the header or footer.
