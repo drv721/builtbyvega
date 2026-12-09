@@ -82,13 +82,26 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Placeholders, all marked `class="tbd"` in the page:** founder photo, founder bio draft, case studies, services copy draft, lead address. Every `tbd` must be gone before launch.
 - **Form:** checks fields in the browser only; sending is wired in phase 3.
 
+### 2026-12-09 (rebuild, phase 3: lead form)
+- **Lead address confirmed by Daniel:** dan@builtbyvega.com, forwarded to his Gmail by Email Routing. "To confirm" tag removed.
+- **Account checked (read only):** Email Routing on; one verified destination (Gmail); account email sending is "verified only", so the send_email binding can reach the Gmail but not dan@builtbyvega.com until builtbyvega.com is onboarded for Email Sending (Workers Paid, beta). No D1 or Turnstile yet.
+- **Recipient kept out of the repo:** the repo is public, so the recipient is the Worker secret `LEAD_TO`, not a `destination_address` in wrangler.jsonc. Binding locked to sender forms@builtbyvega.com.
+- **Built:** `src/worker.js` (/api/lead: origin check, honeypot, field checks, Turnstile siteverify, D1 insert, email with reply-to set to the visitor, status written back to D1), `migrations/0001_leads.sql` (no IP stored, country only), form wiring in the page (Turnstile loads only when the form is near, follows the mode, thank-you on success, reset on failure).
+- **`wrangler.jsonc` changed:** added `main`, assets binding with `run_worker_first: ["/api/*"]`, D1 binding (ID placeholder), send_email binding. Deployment impact: once deployed, /api/* runs Worker code; every other path is still served straight from ./public. Not deployed.
+- **Tested locally (wrangler dev, simulated D1 and email):** all rejection paths, success path, header-injection attempt neutralised, HTML escaped in email, browser flow in both modes. challenges.cloudflare.com is blocked in this build environment, so Turnstile was stood in by a local fake; the real widget gets tested on the first preview.
+- **Daniel's setup list:** `docs/cloudflare-setup.md`.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
-- [ ] 3. Lead form: /api/lead Worker route, Turnstile plus honeypot, D1 table, send_email binding (Daniel sets up Cloudflare resources)
+- [x] 3. Lead form: /api/lead Worker route, Turnstile plus honeypot, D1 table, send_email binding (Daniel sets up Cloudflare resources)
 - [ ] 4. Checks: web-quality-audit in both modes, Impeccable audit and polish, mobile-native, fix-layout-shift, break-ui, cro and ai-seo as audits only
 
+## Open before launch
+- [ ] Daniel: D1 database, Turnstile widget, two Worker secrets, recipient choice (docs/cloudflare-setup.md)
+- [ ] D1 ID into wrangler.jsonc, remote migration, real Turnstile site key into the page
+- [ ] Preview upload and one real test lead end to end
+
 ## Open questions for Daniel
-- Lead address: confirm the exact builtbyvega address (believed dan@builtbyvega.com) and how its forward is set up.
 - Founder bio copy and photo.
 - Case-study picks and real results.

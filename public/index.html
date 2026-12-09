@@ -107,6 +107,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
+[hidden] { display: none !important; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-color: var(--pop); }
@@ -292,6 +293,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .chip input:focus-visible + span { outline: 2px solid var(--surface-pop); outline-offset: 2px; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.ts:empty { display: none; }
+.btn[disabled] { opacity: .6; cursor: progress; }
 .form-note { font-size: .9375rem; color: var(--surface-muted); min-height: 1.5em; }
 .form-note:empty { display: none; }
 .thanks h3 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 0 0 12px; }
@@ -459,7 +462,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
         <h2 id="contact-title">Start a project.</h2>
         <p>Tell us what you need.</p>
         <p>Prefer email? <a href="mailto:dan@builtbyvega.com">dan@builtbyvega.com</a></p>
-        <p><span class="tbd">Lead address to confirm</span></p>
       </div>
 
       <div class="card">
@@ -494,8 +496,9 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
             <label for="f-website">Leave this empty</label>
             <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
+          <div class="ts" id="ts"></div>
           <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
-          <div><button class="btn" type="submit">Send</button></div>
+          <div><button class="btn" type="submit" id="send">Send</button></div>
         </form>
         <div class="thanks" id="thanks" hidden tabindex="-1">
           <h3>Thank you.</h3>
@@ -534,18 +537,86 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Lead form: checks fields in the browser. Sending is wired in phase 3 (/api/lead).
+  // Lead form: browser checks, Cloudflare Turnstile, then POST to /api/lead (src/worker.js).
+  // TURNSTILE_SITEKEY is Cloudflare's public test key (always passes). Replace it with the real
+  // site key from the Turnstile dashboard before deploying. Site keys are public by design.
+  var TURNSTILE_SITEKEY = '1x00000000000000000000AA';
   var form = document.getElementById('lead-form');
   var note = document.getElementById('form-note');
+  var send = document.getElementById('send');
+  var widget = null, loading = false;
+
+  // Load Turnstile only when the form is near, so the rest of the page stays fast.
+  window.bbvTurnstileReady = function () {
+    widget = window.turnstile.render('#ts', {
+      sitekey: TURNSTILE_SITEKEY,
+      action: 'lead',
+      appearance: 'interaction-only',
+      theme: document.documentElement.getAttribute('data-mode') === 'dark' ? 'dark' : 'light',
+      'response-field-name': 'cf-turnstile-response',
+      'error-callback': function () { note.textContent = 'The spam check could not load. Refresh the page or email us.'; }
+    });
+  };
+  function loadTurnstile() {
+    if (loading) return; loading = true;
+    var sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=bbvTurnstileReady';
+    sc.async = true; sc.defer = true;
+    document.head.appendChild(sc);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (en) { return en.isIntersecting; })) { loadTurnstile(); io.disconnect(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(form);
+  } else { loadTurnstile(); }
+  form.addEventListener('focusin', loadTurnstile);
+  form.addEventListener('input', function () { if (!send.disabled) note.textContent = ''; });
+
+  var MESSAGES = {
+    invalid: 'Please check the highlighted fields.',
+    challenge_missing: 'One moment: the spam check is still running. Try again in a few seconds.',
+    challenge_failed: 'The spam check did not pass. Please try again.',
+    too_large: 'That message is too long. Please shorten it.',
+  };
+  var FALLBACK = 'Something went wrong on our side. Please email dan@builtbyvega.com.';
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!form.checkValidity()) {
-      var bad = form.querySelector(':invalid');
+      var bad = form.querySelector('input:invalid, textarea:invalid');
       note.textContent = bad && bad.name === 'need' ? 'Pick what you need.' : 'Please fill in your name, a valid email and a short message.';
       if (bad) bad.focus();
       return;
     }
-    note.textContent = 'Preview only: sending is not connected yet.';
+    loadTurnstile();
+    var token = widget !== null && window.turnstile ? window.turnstile.getResponse(widget) : '';
+    if (!token) { note.textContent = MESSAGES.challenge_missing; return; }
+
+    send.disabled = true;
+    note.textContent = 'Sending...';
+    fetch('/api/lead', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (data) {
+        if (data.ok) {
+          form.hidden = true;
+          var t = document.getElementById('thanks');
+          t.hidden = false; t.focus();
+          return;
+        }
+        if (data.fields && data.fields.length) {
+          var first = form.querySelector('[name="' + data.fields[0] + '"]');
+          if (first) first.focus();
+        }
+        note.textContent = MESSAGES[data.error] || FALLBACK;
+        if (window.turnstile && widget !== null) window.turnstile.reset(widget);
+        send.disabled = false;
+      })
+      .catch(function () {
+        note.textContent = 'Could not reach the server. Check your connection and try again.';
+        if (window.turnstile && widget !== null) window.turnstile.reset(widget);
+        send.disabled = false;
+      });
   });
 })();
 </script>

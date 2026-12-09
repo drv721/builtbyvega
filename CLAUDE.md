@@ -15,6 +15,8 @@ Built by Vega (builtbyvega.com). The site's job: a reputation builder and verifi
 public/            everything the Worker serves (and nothing else)
   index.html       the whole page: HTML, CSS and JS inline, no build step
   brand/           copies of only the brand files the page uses
+src/worker.js      Worker code; runs only for /api/* (the lead form route /api/lead)
+migrations/        D1 table definitions (leads)
 brand/             master brand files (logo SVG/PNG, tokens.css, font licenses). Do not edit.
 docs/              specs. Never served.
 wrangler.jsonc     Worker config. Static assets come from ./public
@@ -39,10 +41,20 @@ Docs (CLAUDE.md, DESIGN.md, REBUILD.md, README.md, docs/, brand/) live at the re
 Follow the device setting by default. A toggle overrides it and is saved in the browser. The page links an unchanged copy of tokens.css and switches its dark rule on or off from a small script; color values are never repeated in the page (see DESIGN.md).
 
 ## Running locally
+Page only:
 ```bash
 python3 -m http.server 8787 --directory public
 ```
+Page plus the lead form (simulated D1 and email, nothing leaves this machine):
+```bash
+cp .dev.vars.example .dev.vars
+npx wrangler d1 migrations apply builtbyvega-leads --local
+npx wrangler dev
+```
 Then open http://127.0.0.1:8787/
+
+## Lead form
+`/api/lead` in `src/worker.js`: same-origin check, honeypot field `website`, field checks, Turnstile check, save to D1 (`DB`), email through the `send_email` binding `LEAD_EMAIL` (sender locked to forms@builtbyvega.com). Secrets `TURNSTILE_SECRET` and `LEAD_TO` live in Cloudflare, never in the repo (the repo is public). Setup steps: `docs/cloudflare-setup.md`.
 
 ## Deployment
 Cloudflare Worker `builtbyvega`, static assets from `./public`. Domain builtbyvega.com.

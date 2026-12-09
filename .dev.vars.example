@@ -1,0 +1,7 @@
+# Local testing only. Copy to .dev.vars (git ignores it).
+# Cloudflare's public Turnstile test secret: accepts test tokens.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Local email is simulated: wrangler writes it to .wrangler/tmp/email instead of sending.
+LEAD_TO=test@example.com
+# Optional: point the Turnstile check at a local stand-in when challenges.cloudflare.com is unreachable.
+# TURNSTILE_VERIFY_URL=http://127.0.0.1:8799/

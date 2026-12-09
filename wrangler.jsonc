@@ -1,14 +1,37 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "builtbyvega",
+  "main": "src/worker.js",
   "compatibility_date": "2026-04-21",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "observability": {
     "enabled": true
   },
+  // Static files come from ./public. Only /api/* runs the Worker code first.
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   },
-  "compatibility_flags": [
-    "nodejs_compat"
+  // Lead database. Daniel creates it in the dashboard (name: builtbyvega-leads)
+  // and pastes its database ID below.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "builtbyvega-leads",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Lead emails. The recipient is the LEAD_TO secret, so no private address is committed.
+  // While the account's email sending is "verified only", Cloudflare only delivers to
+  // verified Email Routing destination addresses.
+  "send_email": [
+    {
+      "name": "LEAD_EMAIL",
+      "allowed_sender_addresses": ["forms@builtbyvega.com"]
+    }
   ]
 }
