@@ -93,5 +93,8 @@ Never redraw, recolor or rebuild the logo in CSS or text. The old CSS split V is
 
 ## Motion and access
 - Respect `prefers-reduced-motion`.
+- Hover styles live inside `@media (hover: hover) and (pointer: fine)` so a tap never leaves a stuck hover. Press feedback comes from `:active`.
+- While the brand fonts load, the page shows Georgia and Arial resized to the Instrument metrics (`@font-face` rules at the top of the page styles), so text does not jump. tokens.css stays unchanged.
+- A skip link leads to the content for keyboard users.
 - Touch first; tap targets at least 44 px.
 - Alt text on every image. Visible focus states.

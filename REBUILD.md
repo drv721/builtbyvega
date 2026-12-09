@@ -106,11 +106,16 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Reloads start at the top (Daniel saw the page open on About):** in-page links no longer leave #section in the address bar, and the browser no longer restores the old scroll spot on reload. Shared links like /#contact still open on that section.
 - **Checked:** both modes at 320, 375, 390, 430, 768, 960 and 1280 px with no sideways scroll, idea and service prefill, reduced motion.
 
+### 2026-12-09 (phase 4: checks)
+- **Lighthouse 13.7, phone and desktop, light and dark:** performance 99 to 100, accessibility, best practices and SEO 100 in all four runs. Run with the Lighthouse CLI on this machine's Chromium (no Chrome DevTools MCP in this session).
+- **Applied (no brand, copy or structure change):** skip link to the content; anchors and tabbed-to fields clear the compact bar; each "Start with this" link names its service for screen readers; balanced heading lines and no one-word last lines; text selection and the input cursor in brand colors; a drawn arrow instead of the "→" character; hover styles only on devices with a mouse, press feedback on chips and the mode toggle; metric-matched Georgia and Arial stand-ins so text does not jump when the fonts load; the form note moved below Send so the button never moves; the idea box never pushes the message past 2,000 characters; at 200% zoom on small phones the menus wrap, long words wrap, the headline scales and the compact bar stays hidden.
+- **Notes for Daniel, not applied:** docs/phase4-audit-notes.md (locked items the tools flagged, conversion and AI search notes, what to check on his iPhone).
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
 - [x] 3. Lead form: /api/lead Worker route, Turnstile plus honeypot, D1 table, send_email binding (Daniel sets up Cloudflare resources)
-- [ ] 4. Checks: web-quality-audit in both modes, Impeccable audit and polish, mobile-native, fix-layout-shift, break-ui, cro and ai-seo as audits only
+- [x] 4. Checks: web-quality-audit in both modes, Impeccable audit and polish, mobile-native, fix-layout-shift, break-ui, cro and ai-seo as audits only
 
 ## Open before launch
 - [ ] Daniel: D1 database, Turnstile widget, two Worker secrets, recipient choice (docs/cloudflare-setup.md)

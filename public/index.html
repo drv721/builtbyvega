@@ -97,6 +97,15 @@
 </script>
 
 <style>
+/* Metric-matched stand-ins. While Instrument Serif and Instrument Sans load, the browser shows
+   Georgia and Arial (the fallbacks named in tokens.css). These faces resize those system fonts to
+   the Instrument metrics so text does not jump when the real fonts arrive. Numbers computed from
+   @capsizecss/metrics (size-adjust from average width, then ascent/descent scaled by it). */
+@font-face { font-family: "Georgia"; src: local("Georgia"); size-adjust: 76.49%; ascent-override: 129.43%; descent-override: 40.53%; line-gap-override: 0%; }
+@font-face { font-family: "Georgia"; font-style: italic; src: local("Georgia Italic"), local("Georgia-Italic"); size-adjust: 76.49%; ascent-override: 129.43%; descent-override: 40.53%; line-gap-override: 0%; }
+@font-face { font-family: "Arial"; src: local("Arial"), local("ArialMT"); size-adjust: 102.74%; ascent-override: 94.42%; descent-override: 24.33%; line-gap-override: 0%; }
+@font-face { font-family: "Arial"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 102.74%; ascent-override: 94.42%; descent-override: 24.33%; line-gap-override: 0%; }
+
 /* Layout and components only. Every color comes from tokens.css variables. */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -111,7 +120,7 @@ body {
 [hidden] { display: none !important; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-color: var(--pop); }
+a, .chip { touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; border-radius: 4px; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; line-height: 1.05; letter-spacing: -0.01em; }
 p { margin: 0; }
@@ -152,6 +161,21 @@ html[data-mode="dark"] .logo-dark { display: block; }
 /* Header */
 .site-header { padding-top: 12px; }
 
+/* Browser surfaces in brand colors */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--accent); color: var(--on-accent); }
+.input { caret-color: var(--accent); }
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip {
+  position: absolute; left: 12px; top: -100px; z-index: 60;
+  padding: 12px 18px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+main:focus { outline: none; }
+
 /* Time bar: live local time in our two cities */
 .timebar { padding-top: env(safe-area-inset-top); border-bottom: 1px solid var(--line); }
 .timebar-row {
@@ -185,7 +209,8 @@ html[data-mode="dark"] .logo-dark { display: block; }
 .minibar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
 .mini-mark { display: block; flex: none; border-radius: 999px; }
 .mini-mark img { width: 36px; height: 36px; }
-.mini-nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
+.mini-nav { min-width: 0; }
+.mini-nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; list-style: none; margin: 0; padding: 0; }
 .mini-nav a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
   color: var(--text); text-decoration: none; font-weight: 500; font-size: .9375rem;
@@ -199,12 +224,11 @@ html[data-mode="dark"] .logo-dark { display: block; }
 .brand-link img { height: clamp(67px, 12.6vw, 90px); width: auto; } /* 40% larger than the first build (48 to 64px) */
 @media (max-width: 359px) { .brand-link img { height: 58px; } } /* keeps the mode toggle on the same row on 320px phones */
 .nav { display: flex; align-items: center; gap: clamp(4px, 2vw, 28px); }
-.nav ul { display: flex; gap: clamp(2px, 2vw, 24px); list-style: none; margin: 0; padding: 0; }
+.nav ul { display: flex; flex-wrap: wrap; gap: clamp(2px, 2vw, 24px); list-style: none; margin: 0; padding: 0; }
 .nav a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px;
   color: var(--text); text-decoration: none; font-weight: 500; font-size: .9375rem;
 }
-.nav a:hover { text-decoration: underline; text-decoration-color: var(--pop); }
 .mode-toggle {
   flex: none;
   display: inline-flex; align-items: center; justify-content: center;
@@ -233,6 +257,13 @@ html[data-mode="dark"] .mode-toggle .icon-moon { display: none; }
 .hero .lede { margin-top: clamp(20px, 3vw, 32px); max-width: 34ch; font-size: clamp(1.1875rem, 2.4vw, 1.5rem); line-height: 1.45; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 16px; }
 .hero { overflow: hidden; } /* drafting lines overshoot past the edge */
+/* Under 300px (a small phone at 200% zoom) the headline scales with the screen so no word is clipped */
+@media (max-width: 299px) {
+  .hero h1 { font-size: calc((100vw - 40px) / 3.6); }
+  body { overflow-wrap: anywhere; }
+  .grid > *, .contact > *, .founder > * { min-width: 0; }
+  .minibar { display: none; } /* would stack four rows deep; the header menu is still at the top */
+}
 .hero-inner { position: relative; }
 .hero h1, .hero .lede, .idea, .actions { position: relative; z-index: 1; }
 
@@ -299,7 +330,7 @@ html.js .draft-rule:not(.is-drawn)::after { opacity: 0; }
   display: inline-flex; align-items: center; min-height: 44px;
   color: var(--surface-pop); font-weight: 600; text-underline-offset: .3em;
 }
-.start-with a::after { content: "→"; display: inline-block; margin-left: .4em; text-decoration: none; }
+.start-with svg { width: 1em; height: 1em; margin-left: .4em; flex: none; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -310,12 +341,20 @@ html.js .draft-rule:not(.is-drawn)::after { opacity: 0; }
   cursor: pointer; touch-action: manipulation;
   -webkit-user-select: none; user-select: none;
 }
-.btn:hover { text-decoration: none; filter: brightness(1.06); }
 .btn:active { transform: translateY(1px); }
+.mode-toggle:active, .chip:active span { transform: scale(.96); }
+.mode-toggle, .chip span { transition: transform .12s cubic-bezier(.2,.7,.2,1); }
+
+/* Hover only where there is a real mouse, so a tap on a phone never leaves a stuck hover */
+@media (hover: hover) and (pointer: fine) {
+  a:hover { text-decoration-color: var(--pop); }
+  .nav a:hover, .mini-nav a:hover { text-decoration: underline; text-decoration-color: var(--pop); }
+  .btn:hover { text-decoration: none; filter: brightness(1.06); }
+}
 .text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--accent); }
 
 /* Sections */
-section { scroll-margin-top: 72px; } /* clears the compact bar */
+html { scroll-padding-top: 72px; } /* anchors and tabbed-to fields clear the compact bar */
 .section { padding: clamp(64px, 10vw, 120px) 0; }
 .section-head { display: grid; gap: 14px; margin-bottom: clamp(32px, 5vw, 56px); }
 .section-head h2 { font-size: clamp(2.5rem, 6.5vw, 4.25rem); }
@@ -433,6 +472,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <div class="timebar" id="top">
   <p class="wrap timebar-row">
     <span><span class="city-long">New York City</span><span class="city-short">NYC</span> <time id="t-ny"></time></span>
@@ -487,7 +528,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   </div>
 </div>
 
-<main>
+<main id="main" tabindex="-1">
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
@@ -538,23 +579,23 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
         <article class="card service service-v">
           <div>
             <p class="label">01 · V</p>
-            <h3>An AI front desk and a marketing engine, as one offer.</h3>
+            <h3 id="svc-v">An AI front desk and a marketing engine, as one offer.</h3>
             <p>V is the AI we build and run for your business. It answers your clients at the front desk and runs your marketing behind it.</p>
-            <p class="start-with"><a href="#contact" data-need="ai-front-desk">Start with this</a></p>
+            <p class="start-with"><a href="#contact" data-need="ai-front-desk" aria-describedby="svc-v">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
           </div>
           <p class="signoff">Built by Vega. Run by V.</p>
         </article>
         <article class="card service">
           <p class="label">02</p>
-          <h3>Website and brand builds</h3>
+          <h3 id="svc-web">Website and brand builds</h3>
           <p>Sites and brand identities, designed and built end to end.</p>
-          <p class="start-with"><a href="#contact" data-need="website">Start with this</a></p>
+          <p class="start-with"><a href="#contact" data-need="website" aria-describedby="svc-web">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
         </article>
         <article class="card service">
           <p class="label">03</p>
-          <h3>Marketing and partnership strategy</h3>
+          <h3 id="svc-mkt">Marketing and partnership strategy</h3>
           <p>Plans for how you reach people and who you partner with, drawing on Daniel's partnership and sponsorship work at Metro.</p>
-          <p class="start-with"><a href="#contact" data-need="marketing">Start with this</a></p>
+          <p class="start-with"><a href="#contact" data-need="marketing" aria-describedby="svc-mkt">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
         </article>
       </div>
     </div>
@@ -651,8 +692,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
             <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
           <div class="ts" id="ts"></div>
-          <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
           <div><button class="btn" type="submit" id="send">Send</button></div>
+          <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
         </form>
         <div class="thanks" id="thanks" hidden tabindex="-1">
           <div class="stamp thanks-stamp" aria-hidden="true"><img class="logo-light" src="/brand/bbv-seal-solid-light.svg" alt="" width="120" height="120"><img class="logo-dark" src="/brand/bbv-seal-solid-dark.svg" alt="" width="120" height="120"></div>
@@ -767,7 +808,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     e.preventDefault();
     var idea = document.getElementById('idea').value.trim();
     var msg = document.getElementById('f-message');
-    if (idea && msg.value.indexOf(idea) === -1) msg.value = msg.value ? msg.value + '\n\n' + idea : idea;
+    if (idea && msg.value.indexOf(idea) === -1) msg.value = (msg.value ? msg.value + '\n\n' + idea : idea).slice(0, msg.maxLength);
     toForm();
   });
 
