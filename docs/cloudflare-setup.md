@@ -50,7 +50,7 @@ Settled: dan@builtbyvega.com. Nothing to do.
 
 - Put the D1 Database ID in `wrangler.jsonc` and run the migration (step 1).
 - After the deploy, Daniel adds `TURNSTILE_SECRET` (step 3), then we send one real test lead.
-- Replace the Turnstile test site key in `public/index.html` (`TURNSTILE_SITEKEY`) with your real one.
+- Real Turnstile site key is in `public/index.html` (done Dec 9).
 - Check the preview version Cloudflare builds from the branch.
 - Deploy only after your yes.
 

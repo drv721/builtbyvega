@@ -538,9 +538,10 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // Lead form: browser checks, Cloudflare Turnstile, then POST to /api/lead (src/worker.js).
-  // TURNSTILE_SITEKEY is Cloudflare's public test key (always passes). Replace it with the real
-  // site key from the Turnstile dashboard before deploying. Site keys are public by design.
-  var TURNSTILE_SITEKEY = '1x00000000000000000000AA';
+  // Turnstile site key for the "builtbyvega.com contact form" widget (hostnames builtbyvega.com
+  // and vegajunkmail.workers.dev). Site keys are public by design; the secret stays in Cloudflare.
+  // For local testing on 127.0.0.1, swap in Cloudflare's test key 1x00000000000000000000AA.
+  var TURNSTILE_SITEKEY = '0x4AAAAAAGoCtWYUfJ_lwVp-';
   var form = document.getElementById('lead-form');
   var note = document.getElementById('form-note');
   var send = document.getElementById('send');
