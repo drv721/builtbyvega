@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Built by Vega | Ideas, activated.</title>
-<meta name="description" content="We build and run your brand, marketing and customer experience. AI front desk and marketing, website and brand builds, marketing and partnership strategy.">
+<meta name="description" content="You have the idea, we bring it to life. Whether it's a new product or service, a community project or the next chapter of a business you already run.">
 <link rel="canonical" href="https://builtbyvega.com/">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111A2B">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Built by Vega">
 <meta property="og:title" content="Built by Vega | Ideas, activated.">
-<meta property="og:description" content="We build and run your brand, marketing and customer experience.">
+<meta property="og:description" content="You have the idea, we bring it to life.">
 <meta property="og:url" content="https://builtbyvega.com/">
 <meta property="og:image" content="https://builtbyvega.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Built by Vega logo: the seal with a V and the words New York City, Chicago">
+<meta property="og:image:alt" content="Built by Vega logo: the seal with a V and the words Chicago, New York City">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
@@ -29,48 +29,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
 
 <!-- Brand tokens: an unchanged copy of brand/tokens.css. Never edit the copy; re-copy from brand/. -->
-<link rel="stylesheet" href="/brand/tokens.css" id="tokens">
+<link rel="stylesheet" href="/brand/tokens.css">
 
-<script>
-/* Mode: follow the device on first visit; a saved choice (localStorage bbv_mode) overrides it.
-   tokens.css holds the only color values. To force a mode we switch the media condition of its
-   dark rule ("all" = always dark, "not all" = never dark), so no color is repeated here.
-   Runs before first paint: a classic script waits for the stylesheet above. */
-(function () {
-  var KEY = 'bbv_mode', root = document.documentElement;
-  root.classList.add('js');
-  var mq = window.matchMedia('(prefers-color-scheme: dark)');
-  var darkRule = null, original = '';
-  try {
-    var sheet = document.getElementById('tokens').sheet;
-    for (var i = 0; i < sheet.cssRules.length; i++) {
-      var r = sheet.cssRules[i];
-      if (r.media && /prefers-color-scheme:\s*dark/.test(r.media.mediaText)) { darkRule = r; original = r.media.mediaText; break; }
-    }
-  } catch (e) {}
-  function saved() { try { var v = localStorage.getItem(KEY); return v === 'light' || v === 'dark' ? v : null; } catch (e) { return null; } }
-  function apply() {
-    var s = saved();
-    var mode = s || (mq.matches ? 'dark' : 'light');
-    if (darkRule) darkRule.media.mediaText = s ? (s === 'dark' ? 'all' : 'not all') : original;
-    root.setAttribute('data-mode', mode);
-    root.style.colorScheme = mode;
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
-    return mode;
-  }
-  window.bbvMode = {
-    apply: apply,
-    toggle: function () {
-      var next = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(KEY, next); } catch (e) {}
-      return apply();
-    }
-  };
-  if (mq.addEventListener) mq.addEventListener('change', function () { if (!saved()) apply(); });
-  apply();
-})();
-</script>
+<script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
 {
@@ -108,7 +69,10 @@
 
 /* Layout and components only. Every color comes from tokens.css variables. */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h, 96px) + 16px); /* anchors and tabbed-to fields clear the sticky header */
+}
 body {
   margin: 0;
   background: var(--bg);
@@ -120,169 +84,126 @@ body {
 [hidden] { display: none !important; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
-a, .chip { touch-action: manipulation; }
-:focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; border-radius: 4px; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; line-height: 1.05; letter-spacing: -0.01em; }
-p { margin: 0; }
-
+a, .chip, button { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+::selection { background: var(--accent); color: var(--bg); }
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+.v { font-family: var(--font-display); font-style: normal; font-weight: 400; font-size: 1.12em; line-height: 1; } /* V is always upright Instrument Serif */
 .label {
   font: 500 .75rem/1.4 var(--font-mono);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--pop);
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent);
 }
-.card .label { color: var(--surface-pop); }
-.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
-
-/* Logo swap: light files on light pages, dark files on dark pages */
-.logo-dark { display: none; }
-@media (prefers-color-scheme: dark) {
-  html:not([data-mode]) .logo-light { display: none; }
-  html:not([data-mode]) .logo-dark { display: block; }
+.place {
+  font: 600 .75rem/1.4 var(--font-body);
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--accent);
 }
-html[data-mode="dark"] .logo-light { display: none; }
-html[data-mode="dark"] .logo-dark { display: block; }
-
-/* Placeholder marker for lines Daniel still has to write or approve. Remove all before launch. */
 .tbd {
   display: inline-block;
-  font: 500 .6875rem/1 var(--font-mono);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--pop);
-  border: 1px dashed currentColor;
-  border-radius: 999px;
-  padding: .35em .7em;
-  vertical-align: middle;
+  font: 500 .6875rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--beige); border: 1px dashed var(--beige); border-radius: 999px; padding: 3px 10px;
 }
-.card .tbd { color: var(--surface-pop); }
-
-/* Header */
-.site-header { padding-top: 12px; }
-
-/* Browser surfaces in brand colors */
-h1, h2, h3 { text-wrap: balance; }
-p { text-wrap: pretty; }
-::selection { background: var(--accent); color: var(--on-accent); }
-.input { caret-color: var(--accent); }
+.email { color: var(--email); }
 
 /* Skip link: hidden until a keyboard user tabs to it */
 .skip {
   position: absolute; left: 12px; top: -100px; z-index: 60;
   padding: 12px 18px; border-radius: 999px;
-  background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none;
+  background: var(--button); color: var(--on-button); font-weight: 600; text-decoration: none;
 }
 .skip:focus { top: 12px; }
 main:focus { outline: none; }
 
-/* Time bar: live local time in our two cities */
+/* Time bar: live local time in our two cities, Chicago first */
 .timebar { padding-top: env(safe-area-inset-top); border-bottom: 1px solid var(--line); }
-.timebar-row {
-  display: flex; align-items: center; gap: .9em; min-height: 34px;
-  font: 500 .6875rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
-  color: var(--muted);
-}
-.timebar time { display: inline-block; min-width: 8ch; color: var(--text); }
-.timebar .city-short { display: none; }
-@media (max-width: 379px) {
-  .timebar-row { letter-spacing: .08em; gap: .6em; }
-  .timebar .city-long { display: none; }
-  .timebar .city-short { display: inline; }
-}
+.timebar-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3em 1em; min-height: 34px; padding-top: 6px; padding-bottom: 6px; }
+.timebar .place { font-size: .6875rem; letter-spacing: .18em; }
+.timebar time { display: inline-block; min-width: 8ch; margin-left: .6em; font: 500 .6875rem/1 var(--font-mono); letter-spacing: .06em; color: var(--text); }
+.timebar .sep { color: var(--muted); }
 
-/* Current-section marker, used by both menus */
-.nav a[aria-current], .mini-nav a[aria-current] {
-  text-decoration: underline; text-decoration-color: var(--pop);
-  text-decoration-thickness: 2px; text-underline-offset: .45em;
-}
-
-/* Compact bar that slides in once the header scrolls away */
-.minibar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-  padding-top: env(safe-area-inset-top);
+/* Header: sticky */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
   background: var(--bg); border-bottom: 1px solid var(--line);
-  transform: translateY(-100%); visibility: hidden;
-  transition: transform .22s cubic-bezier(.2,.7,.2,1), visibility 0s linear .22s;
 }
-.minibar.is-shown { transform: none; visibility: visible; transition: transform .22s cubic-bezier(.2,.7,.2,1); }
-.minibar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
-.mini-mark { display: block; flex: none; border-radius: 999px; }
-.mini-mark img { width: 36px; height: 36px; }
-.mini-nav { min-width: 0; }
-.mini-nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; list-style: none; margin: 0; padding: 0; }
-.mini-nav a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
-  color: var(--text); text-decoration: none; font-weight: 500; font-size: .9375rem;
-}
-.minibar .mode-toggle { width: 40px; height: 40px; }
-@media (max-width: 719px) { .minibar .mode-toggle { display: none; } .mini-nav a { padding: 0 7px; font-size: .875rem; } }
-@media (max-width: 359px) { .mini-nav a { padding: 0 5px; } }
-
-.header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
-.brand-link { display: block; border-radius: 6px; }
-.brand-link img { height: clamp(67px, 12.6vw, 90px); width: auto; } /* 40% larger than the first build (48 to 64px) */
-@media (max-width: 359px) { .brand-link img { height: 58px; } } /* keeps the mode toggle on the same row on 320px phones */
-.nav { display: flex; align-items: center; gap: clamp(4px, 2vw, 28px); }
-.nav ul { display: flex; flex-wrap: wrap; gap: clamp(2px, 2vw, 24px); list-style: none; margin: 0; padding: 0; }
-.nav a {
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
+.brand-link { display: block; flex: none; border-radius: 8px; }
+.brand-link img { height: clamp(67px, 12.6vw, 90px); width: auto; }
+@media (max-width: 359px) { .brand-link img { height: 54px; } }
+.nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 4px clamp(4px, 1.6vw, 20px); list-style: none; margin: 0; padding: 0; }
+.nav a:not(.btn) {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px;
   color: var(--text); text-decoration: none; font-weight: 500; font-size: .9375rem;
 }
-.mode-toggle {
-  flex: none;
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; padding: 0;
-  border: 1px solid var(--muted); border-radius: 999px;
-  background: transparent; color: var(--text); cursor: pointer;
-  touch-action: manipulation;
+.nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .45em; }
+.nav .btn { min-height: 46px; padding: 0 22px; margin-left: 8px; font-size: .9375rem; }
+.menu-btn { display: none; }
+@media (max-width: 479px) {
+  html.js .site-header .menu-btn { width: 44px; padding: 0; justify-content: center; }
+  .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-.mode-toggle svg { width: 20px; height: 20px; }
-.mode-toggle .icon-sun { display: none; }
-html[data-mode="dark"] .mode-toggle .icon-sun { display: block; }
-html[data-mode="dark"] .mode-toggle .icon-moon { display: none; }
-@media (max-width: 719px) {
+@media (max-width: 959px) {
+  html.js .menu-btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--beige); border-radius: 999px; background: transparent; color: var(--text);
+    font: 500 .9375rem/1 var(--font-body); cursor: pointer;
+  }
+  .menu-btn svg { width: 18px; height: 18px; }
   .header-row { flex-wrap: wrap; }
-  .nav { width: 100%; order: 3; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 4px; }
-  .nav ul { gap: 0; margin-left: -8px; }
-  .nav .mode-toggle { display: none; }
-  .header-row > .mode-toggle { display: inline-flex; }
+  .nav { width: 100%; }
+  html.js .nav { display: none; }
+  html.js .nav.is-open { display: block; padding: 8px 0 16px; }
+  .nav ul { flex-direction: column; align-items: stretch; }
+  .nav a:not(.btn) { font-size: 1.0625rem; }
+  .nav .btn { margin: 8px 0 0; width: 100%; }
 }
-@media (min-width: 720px) { .header-row > .mode-toggle { display: none; } }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 28px;
+  border: 0; border-radius: 999px;
+  background: var(--button); color: var(--on-button);
+  font: 600 1rem/1 var(--font-body); text-decoration: none;
+  cursor: pointer; -webkit-user-select: none; user-select: none;
+  transition: transform .12s cubic-bezier(.2,.7,.2,1);
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.arrow-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 52px; height: 52px; border-radius: 999px;
+  border: 1px solid var(--beige); color: var(--beige);
+  transition: transform .12s cubic-bezier(.2,.7,.2,1);
+}
+.arrow-btn svg { width: 20px; height: 20px; }
+.arrow-btn:active, .chip:active span { transform: scale(.96); }
+
+/* Hover only where there is a real mouse, so a tap on a phone never leaves a stuck hover */
+@media (hover: hover) and (pointer: fine) {
+  a:hover { text-decoration-color: var(--beige); }
+  .nav a:not(.btn):hover { text-decoration: underline; text-decoration-color: var(--beige); text-decoration-thickness: 1px; text-underline-offset: .45em; }
+  .btn:hover { text-decoration: none; filter: brightness(1.12); }
+  .arrow-btn:hover { background: var(--line); }
+}
 
 /* Hero */
-.hero { padding: clamp(64px, 14vw, 160px) 0 clamp(72px, 12vw, 144px); }
-.hero h1 { font-size: clamp(3.5rem, 13vw, 8.5rem); line-height: .95; letter-spacing: -0.02em; }
-.hero h1 em { font-style: italic; }
-.hero .lede { margin-top: clamp(20px, 3vw, 32px); max-width: 34ch; font-size: clamp(1.1875rem, 2.4vw, 1.5rem); line-height: 1.45; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 16px; }
-.hero { overflow: hidden; } /* drafting lines overshoot past the edge */
-/* Under 300px (a small phone at 200% zoom) the headline scales with the screen so no word is clipped */
-@media (max-width: 299px) {
-  .hero h1 { font-size: calc((100vw - 40px) / 3.6); }
-  body { overflow-wrap: anywhere; }
-  .grid > *, .contact > *, .founder > * { min-width: 0; }
-  .minibar { display: none; } /* would stack four rows deep; the header menu is still at the top */
-}
+.hero { position: relative; overflow: hidden; padding: clamp(56px, 11vw, 128px) 0 clamp(64px, 10vw, 128px); }
 .hero-inner { position: relative; }
-.hero h1, .hero .lede, .idea, .actions { position: relative; z-index: 1; }
-
-.idea { margin-top: clamp(28px, 4.5vw, 44px); max-width: 600px; }
-.idea-label { display: block; font-weight: 500; margin-bottom: 10px; }
-.idea-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.idea-input {
-  flex: 1 1 240px; min-width: 0;
-  background: var(--surface); border-color: var(--muted);
-}
-.idea-input::placeholder { color: var(--surface-muted); opacity: 1; }
-.idea-input:focus-visible { outline-color: var(--surface-pop); }
-.idea .btn { flex: none; }
-@media (max-width: 479px) { .idea .btn { flex: 1 1 100%; } }
+.hero h1 { position: relative; z-index: 1; font-size: clamp(3.5rem, 12vw, 8rem); line-height: .95; letter-spacing: -0.02em; }
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-body { position: relative; z-index: 1; margin-top: clamp(28px, 4vw, 40px); }
+.lede { max-width: 36ch; font-size: clamp(1.1875rem, 2.3vw, 1.5rem); line-height: 1.45; }
+.lede .then { display: block; margin-top: .5em; color: var(--muted); text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: clamp(28px, 4vw, 40px); }
+@media (max-width: 299px) { .hero h1 { font-size: calc((100vw - 40px) / 3.6); } }
 
 /* Drafting lines: thin construction lines that overshoot where they cross */
 .draft { position: absolute; z-index: 0; background: var(--line); pointer-events: none; }
 .draft-v { left: calc(clamp(20px, 5vw, 48px) - 14px); top: -40px; bottom: -28px; width: 1px; transform-origin: top; }
-.hero h1 { position: relative; }
 .hero h1::after {
   content: ""; position: absolute; left: -28px; right: -40px; bottom: -.12em; height: 1px;
   background: var(--line); transform-origin: left; z-index: -1;
@@ -293,22 +214,19 @@ html[data-mode="dark"] .mode-toggle .icon-moon { display: none; }
 .draft-v { animation: draw-y 1.1s cubic-bezier(.2,.7,.2,1) both; }
 .hero h1::after { animation: draw-x 1.1s .15s cubic-bezier(.2,.7,.2,1) both; }
 
-/* The seal stamp: pressed onto the hero on load, and onto the thank-you card */
-.stamp { position: absolute; z-index: 2; pointer-events: none; transform: rotate(-8deg); }
-.stamp img { width: 100%; height: auto; }
-@keyframes stamp {
-  0% { opacity: 0; transform: rotate(-8deg) scale(1.7); }
-  55% { opacity: 1; transform: rotate(-8deg) scale(.93); }
-  78% { transform: rotate(-8deg) scale(1.02); }
-  100% { opacity: 1; transform: rotate(-8deg) scale(1); }
-}
-.stamp { animation: stamp .55s .45s cubic-bezier(.3,.7,.3,1) both; }
-.hero-stamp { right: clamp(20px, 5vw, 48px); width: 76px; top: -60px; }
-@media (max-width: 389px) { .hero-stamp { width: 64px; top: -56px; } }
-@media (min-width: 640px) { .hero-stamp { width: 92px; top: -84px; } }
-@media (min-width: 960px) { .hero-stamp { top: auto; bottom: 4px; width: clamp(136px, 14vw, 176px); } }
-.thanks { position: relative; }
-.thanks-stamp { right: -4px; top: -8px; width: 92px; animation-delay: .1s; }
+/* The coin: solid stamp on the front, logo seal on the back, one even turn every 6 s.
+   Placed by script (centered between the end of the hero paragraph and the viewport edge);
+   without the script, or when there is no room beside the text, it sits below the text. */
+.coin { width: 168px; height: 168px; margin: 48px auto 0; perspective: 900px; }
+.coin.is-beside { position: absolute; margin: 0; }
+/* On wider screens the coin nearly always sits beside the text: keep it out of the flow until the script
+   places it, so the sections below do not jump when it moves. */
+@media (min-width: 700px) { html.js .coin:not(.is-placed) { position: absolute; visibility: hidden; } }
+.coin-spin { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: coin-spin 6s linear infinite; }
+.coin-face { position: absolute; inset: 0; border-radius: 50%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.coin-face img { width: 100%; height: 100%; }
+.coin-back { transform: rotateY(180deg); background: var(--bg); }
+@keyframes coin-spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
 
 /* Section dividers as dimension lines: a hairline with end ticks that draws in */
 .draft-rule { position: relative; height: 11px; }
@@ -319,83 +237,37 @@ html[data-mode="dark"] .mode-toggle .icon-moon { display: none; }
 }
 .draft-rule::after {
   content: ""; position: absolute; inset: 0;
-  border-left: 1px solid var(--muted); border-right: 1px solid var(--muted);
-  opacity: .55; transition: opacity .4s .9s;
+  border-left: 1px solid var(--card-line); border-right: 1px solid var(--card-line);
+  transition: opacity .4s .9s;
 }
 html.js .draft-rule:not(.is-drawn)::before { transform: scaleX(0); }
 html.js .draft-rule:not(.is-drawn)::after { opacity: 0; }
 
-.service .start-with { margin-top: 16px; }
-.start-with a {
-  display: inline-flex; align-items: center; min-height: 44px;
-  color: var(--surface-pop); font-weight: 600; text-underline-offset: .3em;
-}
-.start-with svg { width: 1em; height: 1em; margin-left: .4em; flex: none; }
-
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 52px; padding: 0 28px;
-  border: 0; border-radius: 999px;
-  background: var(--accent); color: var(--on-accent);
-  font: 600 1rem/1 var(--font-body); text-decoration: none;
-  cursor: pointer; touch-action: manipulation;
-  -webkit-user-select: none; user-select: none;
-}
-.btn:active { transform: translateY(1px); }
-.mode-toggle:active, .chip:active span { transform: scale(.96); }
-.mode-toggle, .chip span { transition: transform .12s cubic-bezier(.2,.7,.2,1); }
-
-/* Hover only where there is a real mouse, so a tap on a phone never leaves a stuck hover */
-@media (hover: hover) and (pointer: fine) {
-  a:hover { text-decoration-color: var(--pop); }
-  .nav a:hover, .mini-nav a:hover { text-decoration: underline; text-decoration-color: var(--pop); }
-  .btn:hover { text-decoration: none; filter: brightness(1.06); }
-}
-.text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--accent); }
-
 /* Sections */
-html { scroll-padding-top: 72px; } /* anchors and tabbed-to fields clear the compact bar */
 .section { padding: clamp(64px, 10vw, 120px) 0; }
-.section-head { display: grid; gap: 14px; margin-bottom: clamp(32px, 5vw, 56px); }
-.section-head h2 { font-size: clamp(2.5rem, 6.5vw, 4.25rem); }
-.section-head p { color: var(--muted); max-width: 52ch; }
+.section-head { display: grid; gap: 14px; margin-bottom: clamp(36px, 5vw, 56px); }
+.section-head h2 { font-size: clamp(2.5rem, 6.5vw, 4.25rem); max-width: 18ch; }
+.section-head p:not(.label) { color: var(--muted); font-size: 1.125rem; max-width: 52ch; }
 
+/* Our Approach: four pillars, each under a beige rule */
+.pillars, .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(28px, 4vw, 40px) clamp(20px, 3vw, 32px); }
+@media (min-width: 640px) { .pillars, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .pillars, .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pillars li, .steps li { border-top: 1px solid var(--beige); padding-top: 20px; }
+.pillars h3, .steps h3 { font-size: 1.75rem; margin-bottom: 10px; }
+.pillars p, .steps p { color: var(--muted); }
+.steps .num { display: block; font: 500 .8125rem/1 var(--font-mono); letter-spacing: .1em; color: var(--accent); margin-bottom: 14px; }
+
+/* What We Do: outlined cards, no fill */
 .card {
-  background: var(--surface);
-  border: 1px solid var(--surface-line);
+  border: 1px solid var(--card-line);
   border-radius: 16px;
   padding: clamp(24px, 4vw, 36px);
 }
-
-/* Founder */
-.founder { display: grid; gap: clamp(28px, 5vw, 64px); align-items: start; }
-@media (min-width: 800px) { .founder { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
-.photo-slot {
-  aspect-ratio: 4 / 5;
-  display: grid; place-items: center; gap: 12px; text-align: center;
-  border: 1px dashed var(--muted); border-radius: 16px;
-  color: var(--muted);
-  padding: 24px;
-}
-@media (max-width: 799px) { .photo-slot { max-width: 280px; } }
-.founder-text h2 { font-size: clamp(2.5rem, 6.5vw, 4.25rem); margin: 14px 0 24px; }
-.founder-text p { font-size: 1.125rem; max-width: 56ch; }
-.founder-text p + p { margin-top: 1em; }
-.founder-text .tbd { margin-bottom: 16px; }
-
-/* Work */
 .grid { display: grid; gap: clamp(16px, 2.5vw, 24px); }
-@media (min-width: 720px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.case h3 { font-size: 2rem; margin: 12px 0 20px; color: var(--surface-muted); }
-.case dl { margin: 0; display: grid; gap: 14px; }
-.case dt { font: 500 .6875rem/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--surface-pop); }
-.case dd { margin: 2px 0 0; color: var(--surface-muted); }
-
-/* Services */
-.service h3 { font-size: clamp(1.875rem, 3.5vw, 2.375rem); margin: 12px 0 16px; }
-.service p { color: var(--surface-muted); }
-.service-v { display: grid; gap: 24px; }
+.service h3 { font-size: clamp(1.875rem, 3.5vw, 2.5rem); margin: 12px 0 14px; }
+.service p { color: var(--muted); }
+.service-v { display: grid; gap: 24px; border-top: 3px solid var(--beige); }
 @media (min-width: 900px) {
   .service-v { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
   .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -404,63 +276,98 @@ html { scroll-padding-top: 72px; } /* anchors and tabbed-to fields clear the com
 .signoff {
   font: italic 400 clamp(1.75rem, 3.6vw, 2.5rem)/1.15 var(--font-display);
   color: var(--text);
-  border-left: 1px solid var(--surface-line);
+  border-left: 1px solid var(--card-line);
   padding-left: 20px;
 }
-@media (max-width: 899px) { .signoff { border-left: 0; padding-left: 0; border-top: 1px solid var(--surface-line); padding-top: 20px; } }
+@media (max-width: 899px) { .signoff { border-left: 0; padding-left: 0; border-top: 1px solid var(--card-line); padding-top: 20px; } }
+.start-with { margin-top: 16px; }
+.start-with a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.start-with svg { width: 1em; height: 1em; margin-left: .4em; flex: none; }
+.closing { margin-top: clamp(40px, 6vw, 64px); font: italic 400 clamp(1.75rem, 4vw, 2.75rem)/1.15 var(--font-display); }
 
-/* Contact */
+/* How We Work: dashboard block */
+.dash { margin-top: clamp(48px, 7vw, 80px); display: grid; gap: clamp(24px, 4vw, 48px); align-items: center; }
+@media (min-width: 900px) { .dash { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.dash h3 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 12px 0 14px; }
+.dash-text p:not(.label) { color: var(--muted); max-width: 44ch; }
+.dash-text .text-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-weight: 600; }
+.dash-text .text-link svg { width: 1em; height: 1em; margin-left: .4em; }
+.preview { position: relative; border: 1px solid var(--card-line); border-radius: 14px; padding: 18px; display: grid; gap: 10px; }
+.tag { justify-self: start; font: 500 .6875rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--beige); border: 1px solid var(--beige); border-radius: 999px; padding: 6px 10px; }
+.preview-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 10px; font-size: .9375rem; }
+.preview-row span:last-child { font: 500 .6875rem/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); text-align: right; }
+
+/* About */
+.about h2 { font-size: clamp(2.5rem, 6.5vw, 4.25rem); margin: 14px 0 24px; }
+.about p:not(.label) { font-size: 1.1875rem; max-width: 56ch; }
+.about .tbd { margin-bottom: 16px; }
+
+/* What's Your Idea (contact) */
 .contact { display: grid; gap: clamp(32px, 5vw, 64px); }
 @media (min-width: 900px) { .contact { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
-.contact-aside h2 { font-size: clamp(2.5rem, 6.5vw, 4.25rem); margin: 14px 0 20px; }
-.contact-aside p { color: var(--muted); max-width: 40ch; }
-.contact-aside p + p { margin-top: 1em; }
+.contact-aside h2 { font-size: clamp(2.25rem, 5.5vw, 3.75rem); margin: 14px 0 20px; }
+.contact-aside p:not(.label) { color: var(--muted); }
 .form { display: grid; gap: 20px; }
 .field { display: grid; gap: 8px; }
 .field label, .field legend { font-weight: 500; color: var(--text); padding: 0; }
-.field .hint { font-size: .875rem; color: var(--surface-muted); font-weight: 400; }
+.field .hint { font-size: .875rem; color: var(--muted); font-weight: 400; }
 .input {
-  width: 100%;
-  min-height: 52px;
-  padding: 12px 14px;
+  width: 100%; min-height: 52px; padding: 12px 14px;
   font: 400 1rem/1.4 var(--font-body); /* 16px or more: iOS will not zoom on focus */
-  color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--surface-muted);
-  border-radius: 10px;
+  color: var(--text); background: var(--bg);
+  border: 1px solid var(--field-line); border-radius: 10px;
+  caret-color: var(--accent);
   -webkit-appearance: none; appearance: none;
 }
 textarea.input { min-height: 132px; resize: vertical; }
-.input:focus-visible { outline: 2px solid var(--surface-pop); outline-offset: 1px; }
+.input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .chip { position: relative; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .chip span {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
-  border: 1px solid var(--surface-muted); border-radius: 999px;
-  color: var(--text); background: var(--bg);
-  font-size: .9375rem;
+  border: 1px solid var(--field-line); border-radius: 999px;
+  color: var(--text); font-size: .9375rem;
   -webkit-user-select: none; user-select: none;
+  transition: transform .12s cubic-bezier(.2,.7,.2,1);
 }
-.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.chip input:focus-visible + span { outline: 2px solid var(--surface-pop); outline-offset: 2px; }
+.chip input:checked + span { background: var(--button); border-color: var(--beige); color: var(--on-button); }
+.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .ts:empty { display: none; }
-.btn[disabled] { opacity: .6; cursor: progress; }
-.form-note { font-size: .9375rem; color: var(--surface-muted); min-height: 1.5em; }
+.form-note { font-size: .9375rem; color: var(--muted); min-height: 1.5em; }
 .form-note:empty { display: none; }
+.thanks { position: relative; }
 .thanks h3 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 0 0 12px; }
-.thanks p { color: var(--surface-muted); }
+.thanks p { color: var(--muted); }
+
+/* The seal stamp on the thank-you card */
+.stamp { position: absolute; z-index: 2; pointer-events: none; transform: rotate(-8deg); right: -4px; top: -8px; width: 92px; }
+.stamp img { width: 100%; height: auto; }
+@keyframes stamp {
+  0% { opacity: 0; transform: rotate(-8deg) scale(1.7); }
+  55% { opacity: 1; transform: rotate(-8deg) scale(.93); }
+  78% { transform: rotate(-8deg) scale(1.02); }
+  100% { opacity: 1; transform: rotate(-8deg) scale(1); }
+}
+.stamp { animation: stamp .55s .1s cubic-bezier(.3,.7,.3,1) both; }
 
 /* Footer */
 .site-footer { padding: 48px 0 max(48px, env(safe-area-inset-bottom)); }
-.footer-rule { margin-bottom: 40px; }
-.footer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
-.footer-row img { width: 56px; height: 56px; }
-.footer-row .place { font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .2em; color: var(--accent); }
+.footer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-top: 40px; }
+.footer-row img { width: 72px; height: 72px; }
 .footer-row .meta { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--muted); font-size: .9375rem; }
 @media (max-width: 719px) { .footer-row .meta { margin-left: 0; width: 100%; } }
+
+/* A small phone at 200% zoom: long words wrap and grids may shrink */
+@media (max-width: 299px) {
+  body { overflow-wrap: anywhere; }
+  .grid > *, .contact > *, .dash > * { min-width: 0; }
+  .brand-link { flex: 0 1 auto; min-width: 0; }
+  .brand-link img { height: auto; max-height: 54px; max-width: 100%; }
+  .coin:not(.is-beside) { width: min(168px, 100%); height: auto; aspect-ratio: 1; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -474,95 +381,74 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="timebar" id="top">
+<aside class="timebar" id="top" aria-label="Local time in our two cities">
   <p class="wrap timebar-row">
-    <span><span class="city-long">New York City</span><span class="city-short">NYC</span> <time id="t-ny"></time></span>
-    <span aria-hidden="true">·</span>
-    <span><span class="city-long">Chicago</span><span class="city-short">CHI</span> <time id="t-chi"></time></span>
+    <span><span class="place">Chicago</span><time id="t-chi"></time></span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span><span class="place">New York City</span><time id="t-ny"></time></span>
   </p>
-</div>
+</aside>
 
-<header class="site-header">
+<header class="site-header" id="site-header">
   <div class="wrap header-row">
     <a class="brand-link" href="/" aria-label="Built by Vega, home">
-      <img class="logo-light" src="/brand/bbv-lockup-light.svg" alt="Built by Vega, New York City and Chicago" width="376" height="104">
-      <img class="logo-dark" src="/brand/bbv-lockup-dark.svg" alt="Built by Vega, New York City and Chicago" width="376" height="104">
+      <img src="/brand/bbv-lockup-dark.svg" alt="Built by Vega, Chicago and New York City" width="376" height="104">
     </a>
-    <button class="mode-toggle" type="button" data-mode-toggle aria-label="Switch to dark mode">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="menu-label">Menu</span>
     </button>
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" id="menu" aria-label="Main">
       <ul>
+        <li><a href="#approach">Our Approach</a></li>
+        <li><a href="#services">What We Do</a></li>
+        <li><a href="#process">How We Work</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn" href="#idea">What's Your Idea</a></li>
       </ul>
-      <button class="mode-toggle" type="button" data-mode-toggle aria-label="Switch to dark mode">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
-      </button>
     </nav>
   </div>
 </header>
-
-<div class="minibar" id="minibar">
-  <div class="wrap minibar-row">
-    <a class="mini-mark" href="#top" aria-label="Back to top">
-      <img class="logo-light" src="/brand/bbv-mark-light.svg" alt="" width="36" height="36">
-      <img class="logo-dark" src="/brand/bbv-mark-dark.svg" alt="" width="36" height="36">
-    </a>
-    <nav class="mini-nav" aria-label="Sections">
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <button class="mode-toggle" type="button" data-mode-toggle aria-label="Switch to dark mode">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
-    </button>
-  </div>
-</div>
 
 <main id="main" tabindex="-1">
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
       <span class="draft draft-v" aria-hidden="true"></span>
-      <div class="stamp hero-stamp" aria-hidden="true"><img class="logo-light" src="/brand/bbv-seal-solid-light.svg" alt="" width="120" height="120"><img class="logo-dark" src="/brand/bbv-seal-solid-dark.svg" alt="" width="120" height="120"></div>
       <h1 id="hero-title">Ideas, <em>activated.</em></h1>
-      <p class="lede">We build and run your brand, marketing and customer experience.</p>
-      <form class="idea" id="idea-form" action="#contact">
-        <label class="idea-label" for="idea">What's your idea?</label>
-        <div class="idea-row">
-          <input class="input idea-input" id="idea" name="idea" type="text" maxlength="2000" autocomplete="off" enterkeyhint="go" placeholder="A few words is plenty">
-          <button class="btn" type="submit">Start a project</button>
+      <div class="hero-body" id="hero-body">
+        <p class="lede" id="hero-lede">You have the idea, we bring it to life. <span class="then">Whether it's a new product or service, a community project or the next chapter of a business you already run.</span></p>
+        <div class="actions">
+          <a class="btn" href="#idea">What's Your Idea</a>
+          <a class="arrow-btn" href="#approach" aria-label="Go to Our Approach">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5"/></svg>
+          </a>
         </div>
-      </form>
-      <div class="actions">
-        <a class="text-link" href="#work">See the work</a>
+      </div>
+    </div>
+    <div class="coin" id="coin" aria-hidden="true">
+      <div class="coin-spin">
+        <div class="coin-face coin-front"><img src="/brand/bbv-seal-solid-dark.svg" alt="" width="120" height="120"></div>
+        <div class="coin-face coin-back"><img src="/brand/bbv-seal-dark.svg" alt="" width="120" height="120"></div>
       </div>
     </div>
   </section>
 
   <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
 
-  <section class="section" id="about" aria-labelledby="about-title">
-    <div class="wrap founder">
-      <div class="photo-slot" role="img" aria-label="Photo of Daniel Vega, to come">
-        <span class="tbd">Photo slot</span>
+  <section class="section" id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Our Approach</p>
+        <h2 id="approach-title">You run your business. We run the rest.</h2>
+        <p>We use technology to build your behind-the-scenes team, so you can grow at your own pace.</p>
       </div>
-      <div class="founder-text">
-        <p class="label">About</p>
-        <h2 id="about-title">Daniel Vega</h2>
-        <p class="tbd">Draft: Daniel to write or approve</p>
-        <p>Daniel Vega ran partnerships and sponsorships at Metro. Today he builds real products with AI.</p>
-        <p>His roots are in Chicago and New York.</p>
-      </div>
+      <ul class="pillars">
+        <li><h3>Partners, not vendors</h3><p>We learn how your business runs before we recommend anything. Your goals set the plan, not our tool list.</p></li>
+        <li><h3>Results you can see</h3><p>Every project starts with your definition of success: more leads, faster replies, hours back in your week. Then we measure against it.</p></li>
+        <li><h3>Technology as a tool</h3><p>We use AI where it saves time or reaches more customers, and skip it where it doesn't.</p></li>
+        <li><h3>People first</h3><p>Your customers get a human touch, and nothing goes out in your name without your OK.</p></li>
+      </ul>
     </div>
   </section>
 
@@ -571,92 +457,87 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   <section class="section" id="services" aria-labelledby="services-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">Services</p>
-        <h2 id="services-title">What we do.</h2>
-        <p><span class="tbd">Draft: Daniel to approve</span></p>
+        <p class="label">What We Do</p>
+        <h2 id="services-title">Three ways we take work off your plate.</h2>
       </div>
       <div class="grid services-grid">
         <article class="card service service-v">
           <div>
-            <p class="label">01 · V</p>
-            <h3 id="svc-v">An AI front desk and a marketing engine, as one offer.</h3>
-            <p>V is the AI we build and run for your business. It answers your clients at the front desk and runs your marketing behind it.</p>
-            <p class="start-with"><a href="#contact" data-need="ai-front-desk" aria-describedby="svc-v">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
+            <p class="label">01 · Customer experience and marketing</p>
+            <h3 id="svc-v">Meet <span class="v">V</span></h3>
+            <p><span class="v">V</span> is the assistant we build into your business. It answers customers, follows up on leads and keeps your marketing on schedule, even when you're busy.</p>
+            <p class="start-with"><a href="#idea" data-need="customer-experience" aria-describedby="svc-v">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
           </div>
-          <p class="signoff">Built by Vega. Run by V.</p>
+          <p class="signoff">Built by Vega. Run by <span class="v">V</span>.</p>
         </article>
         <article class="card service">
-          <p class="label">02</p>
-          <h3 id="svc-web">Website and brand builds</h3>
-          <p>Sites and brand identities, designed and built end to end.</p>
-          <p class="start-with"><a href="#contact" data-need="website" aria-describedby="svc-web">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
+          <p class="label">02 · Brand</p>
+          <h3 id="svc-brand">Brand builds</h3>
+          <p>We design your brand identity, online and offline, and make sure customers can find you.</p>
+          <p class="start-with"><a href="#idea" data-need="brand" aria-describedby="svc-brand">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
         </article>
         <article class="card service">
-          <p class="label">03</p>
-          <h3 id="svc-mkt">Marketing and partnership strategy</h3>
-          <p>Plans for how you reach people and who you partner with, drawing on Daniel's partnership and sponsorship work at Metro.</p>
-          <p class="start-with"><a href="#contact" data-need="marketing" aria-describedby="svc-mkt">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
+          <p class="label">03 · Growth</p>
+          <h3 id="svc-growth">Marketing and partnership strategy</h3>
+          <p>For a growing business or a community project, we find where your people are, then build the campaigns and partnerships that bring them to you.</p>
+          <p class="start-with"><a href="#idea" data-need="marketing" aria-describedby="svc-growth">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
         </article>
       </div>
+      <p class="closing">You make the calls. We do the work.</p>
     </div>
   </section>
 
   <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
 
-  <section class="section" id="work" aria-labelledby="work-title">
+  <section class="section" id="process" aria-labelledby="process-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">Work</p>
-        <h2 id="work-title">Proof first.</h2>
-        <p><span class="tbd">Placeholder</span> Case studies go here once the projects are finished and Daniel supplies real results.</p>
+        <p class="label">How We Work</p>
+        <h2 id="process-title">Four steps, no surprises.</h2>
       </div>
-      <div class="grid grid-3">
-        <article class="card case" aria-label="Case study 1, placeholder">
-          <p class="label">Case study 01</p>
-          <h3>Project to come</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>To come</dd></div>
-            <div><dt>What we built</dt><dd>To come</dd></div>
-            <div><dt>Result</dt><dd>To come</dd></div>
-            <div><dt>Tools</dt><dd>To come</dd></div>
-            <div><dt>Live link</dt><dd>To come</dd></div>
-          </dl>
-        </article>
-        <article class="card case" aria-label="Case study 2, placeholder">
-          <p class="label">Case study 02</p>
-          <h3>Project to come</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>To come</dd></div>
-            <div><dt>What we built</dt><dd>To come</dd></div>
-            <div><dt>Result</dt><dd>To come</dd></div>
-            <div><dt>Tools</dt><dd>To come</dd></div>
-            <div><dt>Live link</dt><dd>To come</dd></div>
-          </dl>
-        </article>
-        <article class="card case" aria-label="Case study 3, placeholder">
-          <p class="label">Case study 03</p>
-          <h3>Project to come</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>To come</dd></div>
-            <div><dt>What we built</dt><dd>To come</dd></div>
-            <div><dt>Result</dt><dd>To come</dd></div>
-            <div><dt>Tools</dt><dd>To come</dd></div>
-            <div><dt>Live link</dt><dd>To come</dd></div>
-          </dl>
-        </article>
+      <ol class="steps">
+        <li><span class="num">01</span><h3>A conversation</h3><p>We learn your business and where the work piles up.</p></li>
+        <li><span class="num">02</span><h3>A plan in writing</h3><p>Scope and timeline, agreed before any work starts.</p></li>
+        <li><span class="num">03</span><h3>The build</h3><p>Tested on real situations before it goes live.</p></li>
+        <li><span class="num">04</span><h3>The relationship</h3><p>We keep improving it as your business grows.</p></li>
+      </ol>
+
+      <div class="dash">
+        <div class="dash-text">
+          <p class="label">Your dashboard</p>
+          <h3>You see every step.</h3>
+          <p>Every client gets a private dashboard that shows where each project stands, what's next and what needs your OK.</p>
+          <a class="text-link" href="/sample-dashboard">See a sample dashboard<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <figure class="preview" aria-label="Preview of a sample dashboard for a made-up business" role="img" style="margin:0">
+          <span class="tag">Sample</span>
+          <div class="preview-row" aria-hidden="true"><span>Brand refresh</span><span>The build</span></div>
+          <div class="preview-row" aria-hidden="true"><span>Online orders and replies</span><span>The plan</span></div>
+          <div class="preview-row" aria-hidden="true"><span>Holiday email campaign</span><span>Live</span></div>
+        </figure>
       </div>
     </div>
   </section>
 
   <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
 
-  <section class="section" id="contact" aria-labelledby="contact-title">
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <p class="label">About</p>
+      <h2 id="about-title">The person behind the work</h2>
+      <p class="tbd">Draft: Daniel to write or approve</p>
+      <p>Daniel Vega ran partnerships and sponsorships at Metro. Today he builds AI products for businesses, from Chicago to New York City.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
+
+  <section class="section" id="idea" aria-labelledby="idea-title">
     <div class="wrap contact">
       <div class="contact-aside">
-        <p class="label">Contact</p>
-        <h2 id="contact-title">Start a project.</h2>
-        <p>Tell us what you need.</p>
-        <p>Prefer email? <a href="mailto:dan@builtbyvega.com">dan@builtbyvega.com</a></p>
+        <p class="label">What's Your Idea</p>
+        <h2 id="idea-title">Let's find the work you shouldn't be doing yourself.</h2>
+        <p>Or write to <a class="email" href="mailto:dan@builtbyvega.com">dan@builtbyvega.com</a></p>
       </div>
 
       <div class="card">
@@ -676,11 +557,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <fieldset class="field">
             <legend>What do you need?</legend>
             <div class="chips">
-              <label class="chip"><input type="radio" name="need" value="ai-front-desk" required><span>AI front desk</span></label>
-              <label class="chip"><input type="radio" name="need" value="website"><span>Website</span></label>
+              <label class="chip"><input type="radio" name="need" value="customer-experience" required><span>Customer experience</span></label>
               <label class="chip"><input type="radio" name="need" value="brand"><span>Brand</span></label>
               <label class="chip"><input type="radio" name="need" value="marketing"><span>Marketing</span></label>
+              <label class="chip"><input type="radio" name="need" value="community"><span>Community project</span></label>
               <label class="chip"><input type="radio" name="need" value="other"><span>Something else</span></label>
+              <label class="chip"><input type="radio" name="need" value="not-sure"><span>Not sure yet</span></label>
             </div>
           </fieldset>
           <div class="field">
@@ -696,7 +578,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
         </form>
         <div class="thanks" id="thanks" hidden tabindex="-1">
-          <div class="stamp thanks-stamp" aria-hidden="true"><img class="logo-light" src="/brand/bbv-seal-solid-light.svg" alt="" width="120" height="120"><img class="logo-dark" src="/brand/bbv-seal-solid-dark.svg" alt="" width="120" height="120"></div>
+          <div class="stamp" aria-hidden="true"><img src="/brand/bbv-seal-solid-dark.svg" alt="" width="120" height="120"></div>
           <h3>Thank you.</h3>
           <p>We have your message.</p>
         </div>
@@ -707,13 +589,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 </main>
 
 <footer class="site-footer">
-  <div class="wrap"><hr class="rule footer-rule"></div>
+  <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
   <div class="wrap footer-row">
-    <img class="logo-light" src="/brand/bbv-mark-light.svg" alt="Built by Vega seal" width="120" height="120">
-    <img class="logo-dark" src="/brand/bbv-mark-dark.svg" alt="Built by Vega seal" width="120" height="120">
-    <p class="place">NEW YORK CITY · CHICAGO</p>
+    <img src="/brand/bbv-seal-dark.svg" alt="Built by Vega seal" width="120" height="120">
+    <p class="place">Chicago · New York City</p>
     <div class="meta">
-      <a href="mailto:dan@builtbyvega.com">dan@builtbyvega.com</a>
+      <a class="email" href="mailto:dan@builtbyvega.com">dan@builtbyvega.com</a>
       <span>© <span id="year">2026</span> Built by Vega</span>
     </div>
   </div>
@@ -721,17 +602,97 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 <script>
 (function () {
-  // Mode toggle buttons
-  var buttons = document.querySelectorAll('[data-mode-toggle]');
-  function label() {
-    var dark = document.documentElement.getAttribute('data-mode') === 'dark';
-    buttons.forEach(function (b) { b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); });
-  }
-  buttons.forEach(function (b) { b.addEventListener('click', function () { window.bbvMode.toggle(); label(); }); });
-  label();
-  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
-
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Live local time, Chicago first, updated on the minute.
+  var clocks = [['t-chi', 'America/Chicago'], ['t-ny', 'America/New_York']].map(function (c) {
+    return { el: document.getElementById(c[0]), fmt: new Intl.DateTimeFormat('en-US', { timeZone: c[1], hour: 'numeric', minute: '2-digit' }) };
+  });
+  function tick() {
+    var now = new Date();
+    clocks.forEach(function (c) { c.el.textContent = c.fmt.format(now); c.el.dateTime = now.toISOString(); });
+    setTimeout(tick, 60000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50);
+  }
+  tick();
+
+  // Sticky header height, so anchors land below it.
+  var header = document.getElementById('site-header');
+  function headerHeight() { root.style.setProperty('--header-h', header.offsetHeight + 'px'); }
+  headerHeight();
+
+  // Phone menu: opens under the header; closes on a link, Escape or a tap outside.
+  var menuBtn = header.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  function setMenu(open) {
+    menu.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); }
+  });
+  document.addEventListener('click', function (e) { if (!header.contains(e.target)) setMenu(false); });
+
+  // Reloads start at the top: the browser does not restore the old scroll spot, and
+  // in-page links jump without leaving #section in the address bar.
+  // A shared link like /#idea still opens on that section.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    setTimeout(function () { history.replaceState(null, '', location.pathname + location.search); }, 0);
+  });
+
+  // The coin: centered horizontally between the end of the hero paragraph's last line and the
+  // viewport edge, vertically on the paragraph plus buttons, sized so it never touches text.
+  // When there is no room, it stays below the text (the CSS default).
+  var hero = document.querySelector('.hero'), coin = document.getElementById('coin');
+  var body = document.getElementById('hero-body'), lede = document.getElementById('hero-lede');
+  var GAP = 28, MIN_D = 132, MAX_D = 300;
+  function lineRects(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    return Array.prototype.slice.call(r.getClientRects()).filter(function (x) { return x.width > 1; });
+  }
+  function placeCoin() {
+    var hb = hero.getBoundingClientRect(), W = hero.clientWidth;
+    var lines = lineRects(lede);
+    if (!lines.length) return;
+    // The paragraph's lines are balanced, so its last line ends close to its widest. Centering on
+    // the widest line keeps the coin clear of every line above the last one.
+    var end = Math.max.apply(null, lines.map(function (l) { return l.right; }));
+    var bb = body.getBoundingClientRect();
+    var cx = (end - hb.left + W) / 2;
+    var cy = (bb.top + bb.bottom) / 2 - hb.top;
+    var texts = lines.concat(lineRects(document.getElementById('hero-title')),
+      Array.prototype.slice.call(body.querySelectorAll('.actions > *')).map(function (e) { return e.getBoundingClientRect(); }));
+    var r = Math.min(MAX_D / 2, W - cx - 16);
+    for (var pass = 0; pass < 3; pass++) {
+      texts.forEach(function (t) {
+        var top = t.top - hb.top, bottom = t.bottom - hb.top, right = t.right - hb.left;
+        if (bottom > cy - r - GAP && top < cy + r + GAP && right + GAP > cx - r) r = Math.min(r, cx - right - GAP);
+      });
+    }
+    // Before the web fonts arrive the fallback text is wider, so a "below" decision waits for them.
+    if (r * 2 >= MIN_D || fontsDone) coin.classList.add('is-placed');
+    if (r * 2 >= MIN_D) {
+      coin.classList.add('is-beside');
+      coin.style.width = coin.style.height = Math.round(r * 2) + 'px';
+      coin.style.left = Math.round(cx - r) + 'px';
+      coin.style.top = Math.round(cy - r) + 'px';
+    } else {
+      coin.classList.remove('is-beside');
+      coin.style.width = coin.style.height = coin.style.left = coin.style.top = '';
+    }
+  }
+  var fontsDone = !(document.fonts && document.fonts.ready);
+  function relayout() { headerHeight(); placeCoin(); }
+  function fontsIn() { fontsDone = true; relayout(); }
+  placeCoin();
+  if (!fontsDone) { document.fonts.ready.then(fontsIn); setTimeout(fontsIn, 3000); }
+  if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(hero);
+  else window.addEventListener('resize', relayout);
 
   // Lead form: browser checks, Cloudflare Turnstile, then POST to /api/lead (src/worker.js).
   // Turnstile site key for the "builtbyvega.com contact form" widget (hostnames builtbyvega.com
@@ -749,7 +710,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       sitekey: TURNSTILE_SITEKEY,
       action: 'lead',
       appearance: 'interaction-only',
-      theme: document.documentElement.getAttribute('data-mode') === 'dark' ? 'dark' : 'light',
+      theme: 'dark',
       'response-field-name': 'cf-turnstile-response',
       'error-callback': function () { note.textContent = 'The spam check could not load. Refresh the page or email us.'; }
     });
@@ -761,56 +722,15 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     sc.async = true; sc.defer = true;
     document.head.appendChild(sc);
   }
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      if (entries.some(function (en) { return en.isIntersecting; })) { loadTurnstile(); io.disconnect(); }
-    }, { rootMargin: '600px 0px' });
-    io.observe(form);
-  } else { loadTurnstile(); }
-  form.addEventListener('focusin', loadTurnstile);
-  form.addEventListener('input', function () { if (!send.disabled) note.textContent = ''; });
-
-
-  // Live local time in New York City and Chicago, updated on the minute.
-  var clocks = [['t-ny', 'America/New_York'], ['t-chi', 'America/Chicago']].map(function (c) {
-    return { el: document.getElementById(c[0]), fmt: new Intl.DateTimeFormat('en-US', { timeZone: c[1], hour: 'numeric', minute: '2-digit' }) };
-  });
-  function tick() {
-    var now = new Date();
-    clocks.forEach(function (c) { c.el.textContent = c.fmt.format(now); c.el.dateTime = now.toISOString(); });
-    setTimeout(tick, 60000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50);
-  }
-  tick();
-
-  // Reloads start at the top: the browser does not restore the old scroll spot, and
-  // in-page links (menu, buttons) jump without leaving #section in the address bar.
-  // A shared link like /#contact still opens on that section.
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a || e.defaultPrevented) return;
-    setTimeout(function () { history.replaceState(null, '', location.pathname + location.search); }, 0);
-  });
-
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Go to the form, then focus the first field still empty.
   function toForm() {
-    document.getElementById('contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    document.getElementById('idea').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     var first = ['f-name', 'f-email', 'f-message'].map(function (id) { return document.getElementById(id); })
       .filter(function (el) { return el && !el.value; })[0] || document.getElementById('f-name');
     if (first) first.focus({ preventScroll: true });
     loadTurnstile();
   }
-
-  // Hero idea box: carry the idea into the message field.
-  document.getElementById('idea-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var idea = document.getElementById('idea').value.trim();
-    var msg = document.getElementById('f-message');
-    if (idea && msg.value.indexOf(idea) === -1) msg.value = (msg.value ? msg.value + '\n\n' + idea : idea).slice(0, msg.maxLength);
-    toForm();
-  });
 
   // "Start with this" on each service: preselect what they need.
   document.querySelectorAll('[data-need]').forEach(function (a) {
@@ -823,15 +743,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   });
 
   if ('IntersectionObserver' in window) {
-    // Compact bar once the header has scrolled away.
-    var mini = document.getElementById('minibar');
-    new IntersectionObserver(function (entries) {
-      var en = entries[0];
-      mini.classList.toggle('is-shown', !en.isIntersecting && en.boundingClientRect.top < 0);
-    }).observe(document.querySelector('.site-header'));
-
-    // Mark the section in view in both menus.
-    var links = document.querySelectorAll('.nav a[href^="#"], .mini-nav a[href^="#"]');
+    // Mark the section in view in the menu.
+    var links = document.querySelectorAll('.nav a[href^="#"]:not(.btn)');
     var current = null;
     function mark(id) {
       if (id === current) return; current = id;
@@ -850,9 +763,17 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-drawn'); drawer.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -12% 0px' });
     document.querySelectorAll('.draft-rule').forEach(function (r) { drawer.observe(r); });
+
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (en) { return en.isIntersecting; })) { loadTurnstile(); io.disconnect(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(form);
   } else {
     document.querySelectorAll('.draft-rule').forEach(function (r) { r.classList.add('is-drawn'); });
+    loadTurnstile();
   }
+  form.addEventListener('focusin', loadTurnstile);
+  form.addEventListener('input', function () { if (!send.disabled) note.textContent = ''; });
 
   var MESSAGES = {
     invalid: 'Please check the highlighted fields.',

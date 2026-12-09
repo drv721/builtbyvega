@@ -1,39 +1,35 @@
 # DESIGN.md: builtbyvega.com
-> Updated 2026-12-09 for the rebuild. Brand: Ledger in brick with periwinkle (chosen Dec 8, 2026; logo version 2 chosen Dec 9, 2026).
-> Read with `brand/README.md`, `brand/tokens.css`, `brand/bbv-brand-one-pager.png` and `docs/rebuild-spec.md`. If this file and those disagree, those win.
+> Updated 2026-12-09 for the Dec 9 design update: one blue theme, Chicago first, new sections.
+> Read with `brand/README.md`, `brand/tokens.css`, `brand/bbv-brand-one-pager.png` and `docs/rebuild-spec.md` (section "Design rules"). If this file and those disagree, those win.
 
 ## Principles
 - Proof first, sales second. The page exists to verify a reputation, then to collect leads.
-- Modern with a heritage look: generous space, thin rules, cream cards on oat paper.
-- No gradients, no glows. Motion is limited to the few moves listed under "Signature details", each tied to the brand.
+- Modern with a heritage look: generous space, thin rules, outlined cards on lake blue.
+- No gradients, no glows. Motion is limited to the few moves listed under "Signature details".
 - Brand, copy and voice are locked by the spec. Audits and skills may suggest changes to colors, fonts, logo or copy; those go into REBUILD.md as notes and are not applied.
 
 ## Color
-Use only the CSS variables from `brand/tokens.css`. Never hard-code a hex value in the page.
+One theme. There is no light mode, no dark mode and no toggle (Daniel: "blue will be the default"). Use only the CSS variables from `brand/tokens.css`; never hard-code a hex value in a page.
 
-| Variable | Light | Dark | Use |
-|---|---|---|---|
-| `--bg` | #F1EADF oat | #111A2B lake night | page |
-| `--surface` | #FAF6EF cream | #34476A lake card | cards |
-| `--text` | #2B211C espresso | #F1EADF | body and headings |
-| `--muted` | #66594F | #AEB4C2 | secondary text on the page |
-| `--surface-muted` | = muted | #C3C8D4 | secondary text inside cards |
-| `--line` | #DDD2C2 | #2A3650 | rules and borders on the page |
-| `--surface-line` | = line | #566B93 | borders inside cards |
-| `--accent` | #973421 brick | #E48A6E | buttons, links, seal |
-| `--on-accent` | #FAF6EF | #111A2B | text on buttons |
-| `--pop` | #4F58B0 periwinkle | #A9B0F2 | labels, dots, link underline |
-| `--surface-pop` | = pop | #C4C9F7 | periwinkle inside cards |
+| Variable | Value | Use |
+|---|---|---|
+| `--bg` | #111A2B | page |
+| `--text` | #F1EADF | body and headings |
+| `--muted` | #A9B4C6 | secondary text |
+| `--accent` | #E48A6E | labels, italic words, step numbers, links, place line, focus ring |
+| `--beige` | #DAC9A6 | rules above pillars and steps, tag outlines, arrow button ring, V card top rule |
+| `--button` | #994639 | button fill |
+| `--on-button` | #F1EADF | button text |
+| `--email` | #8AB4F8 | email links |
+| `--line` | #26344F | hairlines |
+| `--card-line` | #3A4C6E | card borders |
+| `--field-line` | #64789C | form field borders |
 
-Rule of thumb: inside a card use the `--surface-*` variables, on the page use the plain ones. Every pair in tokens.css passes 4.5:1, so stick to these pairs.
+Cards have no fill. No periwinkle anywhere.
 
-## Modes
-- Default follows the device (`prefers-color-scheme`), which is the only rule tokens.css has.
-- A toggle in the header overrides it and is saved in `localStorage` under `bbv_mode` (`light` or `dark`; no key means follow the device).
-- `public/brand/tokens.css` is an unchanged copy of `brand/tokens.css`, linked from the page. Color values live only there; the page never repeats them.
-- To force a mode, a small inline script in `<head>` (right after the tokens link, so it runs before first paint) switches the media condition of the tokens' dark rule: `all` forces dark, `not all` forces light, the original `(prefers-color-scheme: dark)` follows the device. It also sets `html[data-mode]` to the mode in effect, which the page CSS uses for logo swaps and the toggle icon.
-- If brand/tokens.css changes, re-copy it to public/brand/. Never edit the copy.
-- Logo files swap with the mode: "light" files on light backgrounds, "dark" files on dark.
+Contrast on #111A2B: text 14.6:1, muted 8.3:1, accent 6.8:1, beige 10.7:1, email 8.3:1, field borders 3.9:1, button text on rust 5.3:1. The rust fill against the page is 2.7:1. Decision from the Dec 9 audit: keep the fill, no ring. WCAG 1.4.11 asks 3:1 for what is needed to identify a control; a button that carries its own text label is identified by that text, so its edge does not need 3:1. The accent focus ring (6.8:1) covers keyboard users.
+
+`public/brand/tokens.css` is an unchanged copy of `brand/tokens.css`. If one changes, copy it again; never edit the copy.
 
 ## Type
 Google Fonts, SIL OFL 1.1.
@@ -42,59 +38,75 @@ Google Fonts, SIL OFL 1.1.
 |---|---|---|
 | Headings, logo | Instrument Serif | regular and italic; there is no bold, never fake one |
 | Body, buttons | Instrument Sans | |
-| Small labels, data | JetBrains Mono | uppercase, letter-spaced |
+| Small labels, data | JetBrains Mono | uppercase, letter-spaced, accent color |
+| Place line | Instrument Sans 600 | uppercase, wide tracking, accent; matches the lockup's line |
 
-Syne, EB Garamond and Inter are out everywhere. Exactly one h1 (the hero).
+Every "V" is upright Instrument Serif, even inside sans text (class `.v`). Syne, EB Garamond and Inter are out. Exactly one h1 (the hero).
+
+While the brand fonts load, Georgia and Arial resized to the Instrument metrics stand in (`@font-face` rules at the top of the page styles), so text barely moves when the fonts arrive.
 
 ## Logo
-Master files in `brand/logo/`. The page uses copies in `public/brand/` (only files actually used).
+Master files in `brand/logo/`, all Chicago first. The site uses copies in `public/brand/`, dark-background versions only.
 
 | Place | File |
 |---|---|
-| Header | `bbv-lockup-light.svg` / `bbv-lockup-dark.svg` (seal plus wordmark) |
-| Below about 64 px | `bbv-mark-*.svg` (small seal, no ring text) |
-| Alternate | `bbv-seal-solid-*.svg` (solid stamp) |
-| Footer | seal mark |
-| Favicon | `favicon.svg` plus `png/favicon-32.png`, `-180.png`, `-512.png` |
-| Open Graph image | made from the lockup PNG |
+| Header | `bbv-lockup-dark.svg` (seal plus wordmark) |
+| Below about 64 px | `bbv-mark-dark.svg` (sample dashboard top bar) |
+| Hero coin | front `bbv-seal-solid-dark.svg`, back `bbv-seal-dark.svg` |
+| Thank-you stamp | `bbv-seal-solid-dark.svg` |
+| Footer | `bbv-seal-dark.svg` |
+| Favicon | `favicon.svg` plus `favicon-32.png`, `-180.png`, `-512.png` |
+| Open Graph image | `public/og.png`, 1200 x 630, lockup and hero line on #111A2B |
 
-Never redraw, recolor or rebuild the logo in CSS or text. The old CSS split V is retired.
+Never redraw, recolor or rebuild the logo in CSS or text.
 
-## Components (from the brand one-pager)
-- Cards: `--surface` background, thin `--surface-line` border, rounded corners, generous padding.
-- Primary button: pill shape, `--accent` fill, `--on-accent` text, Instrument Sans. Example label: "Start a project".
-- Links: `--pop` or `--accent`, underline offset, never color alone to signal a link.
-- Labels: JetBrains Mono, small, uppercase, letter-spaced.
+## Components
+- Buttons: pill, `--button` fill, `--on-button` text, Instrument Sans. Main label everywhere: "What's Your Idea".
+- Arrow button: 52 px circle, `--beige` ring, down arrow, goes to Our Approach.
+- Cards: outline only, `--card-line` border, rounded corners; the V card adds a 3 px `--beige` top rule.
+- Pillars and steps: a `--beige` rule on top, mono accent number or label.
+- Tags ("Sample"): mono, `--beige` outline.
+- Links: accent with underline; email links in `--email`. Never color alone.
 - Rules: 1 px `--line`. Section dividers are drafting dimension lines (a hairline with end ticks).
 
-## Signature details (approved by Daniel Dec 9, 2026)
-- Time bar: a thin JetBrains Mono strip above the header with live local time, "NEW YORK CITY 2:14 PM · CHICAGO 1:14 PM" (NYC and CHI under 380 px). The footer keeps the locked "NEW YORK CITY · CHICAGO" unchanged.
-- Idea box: the hero asks "What's your idea?" with a text field beside the "Start a project" button. Submitting carries the text into the form's message, jumps to the form and focuses the first empty field.
-- Seal stamp: the solid seal (`bbv-seal-solid-*.svg`) presses onto the hero on load, rotated -8 degrees, set where it never covers type (above the headline on phones and tablets, beside the idea box from 960 px). The same press marks the thank-you card after a lead is sent.
-- Drafting lines: on load, a vertical guide at the text edge and a horizontal guide under the headline draw in and cross like construction lines. Section dividers draw left to right as they come into view. Without JavaScript they are simply shown.
-- "Start with this": a link on each service card that jumps to the form with the matching need already picked.
-- Compact bar: once the header scrolls away, a slim bar with the small seal, the four section links and (on desktop) the mode toggle slides in. The section in view is underlined in `--pop` in both menus (`aria-current="location"`).
-- With reduced motion on, every one of these appears in its final state with no movement.
-
 ## Page structure (locked by the spec)
-1. Header: lockup, links About, Services, Work, Contact (order changed by Daniel Dec 9, 2026, to match the page), mode toggle.
-2. Hero: "Ideas, activated." then, word for word, "We build and run your brand, marketing and customer experience." Button "Start a project" (to the form), second link "See the work".
-3. Founder (About): Daniel's path, written about him by name. Daniel writes or approves every line.
-4. Services: three blocks, no prices. V first (AI front desk plus marketing engine, one offer) with "Built by Vega. Run by V." beside it; then website and brand builds; then marketing and partnership strategy.
-5. Work: three or four case studies (problem, what was built, result, tools, live link). Placeholder cards until Daniel supplies real results.
-6. Contact: lead form plus a plain email link to the lead address.
-7. Footer: seal mark, "NEW YORK CITY · CHICAGO", email, year.
+1. Time bar, then sticky header: lockup, Our Approach, What We Do, How We Work, About, "What's Your Idea" button. Below 960 px the links fold into a Menu button.
+2. Hero: "Ideas, *activated.*", the two lines of copy, "What's Your Idea" and the arrow button, the coin.
+3. Our Approach: four pillars.
+4. What We Do: three cards (V card first), "Start with this" links, closing line.
+5. How We Work: four steps, then the dashboard block linking to /sample-dashboard.
+6. About: Daniel by name; draft text marked for Daniel to write or approve.
+7. What's Your Idea: lead form plus "Or write to" email link.
+8. Footer: seal, "Chicago · New York City" place line, email, year.
+
+`/sample-dashboard` (file `public/sample-dashboard.html`) is a separate read-only page for the made-up Harbor Street Bakery, marked "Sample" throughout and set to noindex.
+
+## The coin
+- Two sides: the solid stamp in front, the seal on the back. It turns once every 6 s at an even speed, without pauses. With reduced motion it stands still, front facing.
+- A small script places it: centered between the end of the hero paragraph and the right edge, and vertically on the paragraph plus buttons, up to 300 px wide and shrunk until it is at least 28 px from every line of text. If it would be smaller than 132 px, it drops below the text at 168 px.
+- The paragraph's second sentence is balanced (`text-wrap: balance`), so its last line ends close to its widest. The coin centers on the widest line's end, a small deviation from "end of the last line" that keeps it clear of the lines above.
+- On screens 700 px and wider it stays hidden until placed, so nothing below jumps.
+- The spec says copper foil. The brand bans gradients and glows, so the coin uses the seal files' flat colors with no foil sheen.
+
+## Signature details (approved by Daniel Dec 9, 2026; restyled in blue)
+- Time bar: a thin strip above the header with live local time, Chicago first, place names in the place-line style.
+- Drafting lines: on load a vertical guide at the text edge and a horizontal guide under the headline draw in; section dividers draw left to right as they come into view. Without JavaScript they are simply shown.
+- "Start with this": a link on each service card that jumps to the form with the matching need already picked.
+- Stamp: the solid seal presses onto the thank-you card after a lead is sent.
+- Current section: the header link for the section in view is underlined in accent (`aria-current="location"`).
+- With reduced motion, each appears in its final state with no movement.
+- Dropped in the update: the hero idea box and the slide-in compact bar.
 
 ## Voice
 - "We", not "I". Daniel's bio is in third person by name.
 - No em dashes.
 - Never invent results, quotes, numbers or logos.
-- V is named only in the services block.
+- V is named only in the What We Do block.
 
 ## Motion and access
 - Respect `prefers-reduced-motion`.
-- Hover styles live inside `@media (hover: hover) and (pointer: fine)` so a tap never leaves a stuck hover. Press feedback comes from `:active`.
-- While the brand fonts load, the page shows Georgia and Arial resized to the Instrument metrics (`@font-face` rules at the top of the page styles), so text does not jump. tokens.css stays unchanged.
-- A skip link leads to the content for keyboard users.
+- Hover styles live inside `@media (hover: hover) and (pointer: fine)` so a tap never leaves a stuck hover.
+- Skip link, visible accent focus ring, sticky header accounted for with `scroll-padding-top`.
+- Landmarks: the time bar is an `aside`, then header, main, footer. Every piece of content sits in one.
 - Touch first; tap targets at least 44 px.
-- Alt text on every image. Visible focus states.
+- Alt text on every image; decorative ones empty.

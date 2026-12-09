@@ -1,5 +1,7 @@
 # Phase 4 audit notes (Dec 9, 2026)
 
+> Written for the earlier light and dark design. The Dec 9 update replaced it with one blue theme and new sections, so notes about the toggle, cream cards, Work and the hero idea box no longer apply. The update's own checks are logged in REBUILD.md. The iPhone checklist below still applies.
+
 Checks run on the `rebuild` branch, served locally. Fixes that touch no brand, copy or structure were applied and are listed in REBUILD.md. Everything below is a note for Daniel: nothing here has been changed in the page.
 
 ## Scores (Lighthouse 13.7, run locally)

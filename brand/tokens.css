@@ -1,35 +1,21 @@
-/* Built by Vega brand tokens: Ledger, brick with periwinkle (chosen Dec 8, 2026) */
-/* Fonts (Google Fonts, SIL OFL 1.1): Instrument Serif (display), Instrument Sans (body, labels), JetBrains Mono (code) */
+/* Built by Vega brand tokens: one blue theme (Dec 9, 2026). Replaces the Ledger light and dark modes. */
+/* Fonts (Google Fonts, SIL OFL 1.1): Instrument Serif (headings), Instrument Sans (body, buttons), JetBrains Mono (small labels) */
+/* Contrast measured on --bg: text 14.6:1, muted 8.3:1, accent 6.8:1, beige 10.7:1, email 8.3:1, field borders 3.9:1. Button text on --button 5.3:1. */
 :root {
+  color-scheme: dark;
   --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Instrument Sans", Arial, sans-serif;
   --font-mono: "JetBrains Mono", Menlo, monospace;
 
-  /* Light mode */
-  --bg: #F1EADF;          /* oat paper */
-  --surface: #FAF6EF;     /* cards */
-  --text: #2B211C;        /* espresso ink, 13.1:1 on bg */
-  --muted: #66594F;       /* 5.7:1 on bg */
-  --line: #DDD2C2;
-  --accent: #973421;      /* Pilsen brick: buttons, seal, links. 6.2:1 on bg */
-  --on-accent: #FAF6EF;   /* button text, 6.9:1 */
-  --pop: #4F58B0;         /* periwinkle: labels, dots, link underline. 5.2:1 on bg */
-  --surface-muted: var(--muted);
-  --surface-pop: var(--pop);
-  --surface-line: var(--line);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111A2B;          /* deep lake blue */
-    --surface: #34476A;     /* cards, step 2 */
-    --surface-line: #566B93;
-    --text: #F1EADF;        /* 14.6:1 on bg, 7.8:1 on surface */
-    --muted: #AEB4C2;       /* 8.4:1 on bg */
-    --surface-muted: #C3C8D4; /* muted text inside cards, 5.6:1 */
-    --line: #2A3650;
-    --accent: #E48A6E;      /* brick, lifted for dark. 6.8:1 on bg */
-    --on-accent: #111A2B;   /* button text, 6.8:1 */
-    --pop: #A9B0F2;         /* 8.4:1 on bg */
-    --surface-pop: #C4C9F7; /* periwinkle inside cards, 5.8:1 */
-  }
+  --bg: #111A2B;          /* page, deep lake blue */
+  --text: #F1EADF;        /* oat text */
+  --muted: #A9B4C6;       /* secondary text */
+  --accent: #E48A6E;      /* labels, italic words, step numbers, links, place line */
+  --beige: #DAC9A6;       /* rules above pillars and steps, tag outlines, arrow button ring */
+  --button: #994639;      /* button fill */
+  --on-button: #F1EADF;   /* button text */
+  --email: #8AB4F8;       /* email links */
+  --line: #26344F;        /* hairlines */
+  --card-line: #3A4C6E;   /* card borders (cards have no fill) */
+  --field-line: #64789C;  /* form field borders */
 }

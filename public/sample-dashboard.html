@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sample dashboard | Built by Vega</title>
+<meta name="description" content="A read-only sample of the private dashboard every Built by Vega client gets. The business and data are made up.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111A2B">
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/brand/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<!-- Brand tokens: an unchanged copy of brand/tokens.css. -->
+<link rel="stylesheet" href="/brand/tokens.css">
+<style>
+@font-face { font-family: "Georgia"; src: local("Georgia"); size-adjust: 76.49%; ascent-override: 129.43%; descent-override: 40.53%; line-gap-override: 0%; }
+@font-face { font-family: "Arial"; src: local("Arial"), local("ArialMT"); size-adjust: 102.74%; ascent-override: 94.42%; descent-override: 24.33%; line-gap-override: 0%; }
+@font-face { font-family: "Arial"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 102.74%; ascent-override: 94.42%; descent-override: 24.33%; line-gap-override: 0%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.55 var(--font-body); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; line-height: 1.05; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+.label { font: 500 .6875rem/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.tag { display: inline-flex; align-items: center; min-height: 28px; font: 500 .6875rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--beige); border: 1px solid var(--beige); border-radius: 999px; padding: 0 10px; }
+
+/* Site bar: back to the site, and the two sample badges */
+.topbar { padding-top: env(safe-area-inset-top); border-bottom: 1px solid var(--line); }
+.topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; max-width: 1200px; margin: 0 auto; padding: 12px clamp(16px, 4vw, 32px); }
+.back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 500; }
+.back img { width: 36px; height: 36px; }
+.back svg { width: 16px; height: 16px; color: var(--accent); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* App frame: icon rail plus content */
+.app { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px) 64px; display: grid; gap: 24px; }
+@media (min-width: 860px) { .app { grid-template-columns: 72px minmax(0, 1fr); gap: 40px; } }
+.rail { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.rail ul { display: flex; gap: 6px; }
+@media (min-width: 860px) {
+  .rail { border-bottom: 0; border-right: 1px solid var(--line); padding: 28px 16px 0 0; position: sticky; top: 0; align-self: start; min-height: 60vh; }
+  .rail ul { flex-direction: column; align-items: center; }
+}
+.rail li { display: grid; justify-items: center; gap: 4px; width: 64px; padding: 8px 0; border-radius: 12px; color: var(--muted); font-size: .6875rem; }
+.rail li[aria-current] { color: var(--text); background: var(--line); }
+.rail svg { width: 22px; height: 22px; }
+
+.content { padding-top: clamp(20px, 4vw, 36px); display: grid; gap: clamp(28px, 4vw, 44px); min-width: 0; }
+.client h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); margin-top: 8px; }
+.client p:not(.label) { color: var(--muted); margin-top: 8px; }
+
+/* Needs your OK */
+.needs { border: 1px solid var(--beige); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.needs h2 { font-size: 1.625rem; }
+.needs li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.needs li span:last-child { font: 500 .6875rem/1.6 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+
+/* Project cards on the four How We Work stages */
+.section-title { font-size: 1.75rem; margin-bottom: 14px; }
+.projects { display: grid; gap: 16px; }
+@media (min-width: 700px) { .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.project { border: 1px solid var(--card-line); border-radius: 14px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+.project.is-open { border-color: var(--beige); }
+.project h3 { font-size: 1.5rem; }
+.project p { color: var(--muted); font-size: .9375rem; }
+.stage { display: flex; align-items: center; gap: 10px; font: 500 .6875rem/1.3 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.dots { display: inline-flex; gap: 4px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--beige); }
+.dots i.on { background: var(--beige); }
+
+/* Project view */
+.view { border: 1px solid var(--card-line); border-radius: 16px; padding: clamp(18px, 3vw, 28px); display: grid; gap: 28px; }
+.view-head h2 { font-size: clamp(1.875rem, 4vw, 2.5rem); margin-top: 6px; }
+.timeline { display: grid; gap: 12px; }
+@media (min-width: 700px) { .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.timeline li { border-top: 1px solid var(--card-line); padding-top: 12px; }
+.timeline li.done, .timeline li.now { border-top-color: var(--beige); }
+.timeline .num { font: 500 .75rem/1 var(--font-mono); color: var(--accent); }
+.timeline h3 { font-size: 1.25rem; margin: 8px 0 4px; }
+.timeline .state { font: 500 .6875rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.timeline li.now .state { color: var(--text); }
+.two { display: grid; gap: 28px; }
+@media (min-width: 860px) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.two h3 { font-size: 1.375rem; margin-bottom: 10px; }
+.items li, .log li { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding: 10px 0; }
+.items li span:last-child { flex: none; font: 500 .6875rem/1.7 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.items li.waiting span:last-child { color: var(--accent); }
+.log li { display: grid; gap: 2px; }
+.log time { font: 500 .6875rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.log p { color: var(--muted); }
+
+.foot { color: var(--muted); font-size: .9375rem; }
+.foot a { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <a class="back" href="/#process">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4"/></svg>
+      <img src="/brand/bbv-mark-dark.svg" alt="" width="36" height="36">
+      Back to Built by Vega
+    </a>
+    <div class="badges">
+      <span class="tag">Sample: made-up business and data</span>
+      <span class="tag">Read-only view</span>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="rail" aria-label="Dashboard sections (sample, not clickable)">
+  <ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</li>
+    <li aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Projects</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Files</li>
+  </ul>
+  </aside>
+
+  <main class="content">
+    <div class="client">
+      <p class="label">Sample client dashboard</p>
+      <h1>Harbor Street Bakery</h1>
+      <p>A made-up business, to show what you would see. Every name, date and task below is sample data.</p>
+    </div>
+
+    <section class="needs" aria-labelledby="needs-title">
+      <h2 id="needs-title">Needs your OK</h2>
+      <ul>
+        <li><span>Brand refresh: pick one of two logo colors</span><span>Waiting on you</span></li>
+        <li><span>Online orders and replies: approve the written plan</span><span>Waiting on you</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">Projects</h2>
+      <ul class="projects">
+        <li class="project is-open">
+          <span class="stage"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>03 · The build</span>
+          <h3>Brand refresh</h3>
+          <p>Next: your pick of logo color, then the menu board.</p>
+        </li>
+        <li class="project">
+          <span class="stage"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span>02 · The plan</span>
+          <h3>Online orders and replies</h3>
+          <p>Next: your OK on the written plan, then the build starts.</p>
+        </li>
+        <li class="project">
+          <span class="stage"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>04 · Live</span>
+          <h3>Holiday email campaign</h3>
+          <p>Next: weekly look at who opened and ordered.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="view" aria-labelledby="view-title">
+      <div class="view-head">
+        <p class="label">Project</p>
+        <h2 id="view-title">Brand refresh</h2>
+      </div>
+
+      <ol class="timeline" aria-label="Stages">
+        <li class="done"><span class="num">01</span><h3>A conversation</h3><span class="state">Done</span></li>
+        <li class="done"><span class="num">02</span><h3>A plan in writing</h3><span class="state">Done</span></li>
+        <li class="now"><span class="num">03</span><h3>The build</h3><span class="state">In progress</span></li>
+        <li><span class="num">04</span><h3>The relationship</h3><span class="state">Next</span></li>
+      </ol>
+
+      <div class="two">
+        <div>
+          <h3>Items</h3>
+          <ul class="items">
+            <li><span>Logo redraw</span><span>Done</span></li>
+            <li class="waiting"><span>Logo color</span><span>Waiting on you</span></li>
+            <li><span>Menu board template</span><span>In progress</span></li>
+            <li><span>Storefront sign file</span><span>Next</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Change log</h3>
+          <ol class="log">
+            <li><time>Sample week 3</time><p>Two logo color options added for your review.</p></li>
+            <li><time>Sample week 2</time><p>Logo redraw finished and checked on cups and bags.</p></li>
+            <li><time>Sample week 1</time><p>Plan agreed: scope, timeline and what needs your OK.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot">This is a sample. Want one for your business? <a href="/#idea">What's Your Idea</a></p>
+  </main>
+</div>
+
+</body>
+</html>

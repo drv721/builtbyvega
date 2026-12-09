@@ -16,11 +16,12 @@
 //   LEAD_TO           address that receives leads (dan@builtbyvega.com)
 
 const NEEDS = {
-  "ai-front-desk": "AI front desk",
-  website: "Website",
+  "customer-experience": "Customer experience",
   brand: "Brand",
   marketing: "Marketing",
+  community: "Community project",
   other: "Something else",
+  "not-sure": "Not sure yet",
 };
 const LIMITS = { name: 120, email: 200, business: 160, message: 2000 };
 const MAX_BODY_BYTES = 16 * 1024;

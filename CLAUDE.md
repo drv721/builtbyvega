@@ -1,5 +1,5 @@
 # CLAUDE.md: builtbyvega.com build conventions
-> Updated 2026-12-09 for the rebuild (Ledger brand in brick). Source of truth for scope and copy: `docs/rebuild-spec.md`. Source of truth for look: `brand/` and `DESIGN.md`.
+> Updated 2026-12-09 for the Dec 9 design update (one blue theme, Chicago first). Source of truth for scope and copy: `docs/rebuild-spec.md`. Source of truth for look: `brand/` and `DESIGN.md`.
 
 ## What this is
 Built by Vega (builtbyvega.com). The site's job: a reputation builder and verifier first, a lead generator second. Proof first, sales second.
@@ -14,6 +14,8 @@ Built by Vega (builtbyvega.com). The site's job: a reputation builder and verifi
 ```
 public/            everything the Worker serves (and nothing else)
   index.html       the whole page: HTML, CSS and JS inline, no build step
+  sample-dashboard.html  the read-only sample client dashboard, served at /sample-dashboard (noindex)
+  og.png           social share image
   brand/           copies of only the brand files the page uses
 src/worker.js      Worker code; runs only for /api/* (the lead form route /api/lead)
 migrations/        D1 table definitions (leads)
@@ -25,20 +27,22 @@ Docs (CLAUDE.md, DESIGN.md, REBUILD.md, README.md, docs/, brand/) live at the re
 
 ## Brand in one screen (details in DESIGN.md)
 - Fonts: Instrument Serif (headings), Instrument Sans (body, buttons), JetBrains Mono (small labels). Syne, EB Garamond and Inter are out.
-- Colors: only the variables in `brand/tokens.css`. Never hard-code a hex value in the page.
-- Logo: seal lockup in the header, small mark under about 64 px, seal in the footer, favicon set. Light files on light backgrounds, dark files on dark.
-- Feel: modern with a heritage look. Generous space, thin rules, cream cards. No gradients, no glows.
+- Colors: one blue theme (page #111A2B), only the variables in `brand/tokens.css`. Never hard-code a hex value in the page. No light or dark mode, no periwinkle.
+- Type: every "V" is upright Instrument Serif, even inside sans text.
+- Place order: Chicago first, then New York City, everywhere. The place line matches the lockup's line (Instrument Sans 600, wide tracking, accent).
+- Logo: dark-background files only. Seal lockup in the header, small mark under about 64 px, seal in the footer, favicon set.
+- Feel: modern with a heritage look. Generous space, thin rules, outlined cards with no fill. No gradients, no glows.
 
 ## Copy and voice rules
 - Write as "we". Avoid "I" wherever possible. Daniel's bio is written about him by name.
 - No em dashes anywhere in site copy or docs.
 - Never invent results, quotes, numbers, logos or testimonials. Missing words or results get a clearly marked placeholder for Daniel.
-- Name V only where the page explains what V is (the services block). Never in the hero, header or footer.
+- Name V only where the page explains what V is (the What We Do block). Never in the hero, header or footer.
 - "Ideas, activated." stays in the hero. "Built by Vega. Run by V." appears only beside V in services.
 - Every project link is checked live before it is added or changed.
 
-## Modes
-Follow the device setting by default. A toggle overrides it and is saved in the browser. The page links an unchanged copy of tokens.css and switches its dark rule on or off from a small script; color values are never repeated in the page (see DESIGN.md).
+## Theme
+One blue theme since Dec 9, 2026. No light mode, no device-based switch, no toggle. Both pages link an unchanged copy of tokens.css (`public/brand/tokens.css`); color values are never repeated in a page (see DESIGN.md).
 
 ## Running locally
 Page only:
@@ -54,7 +58,7 @@ npx wrangler dev
 Then open http://127.0.0.1:8787/
 
 ## Lead form
-`/api/lead` in `src/worker.js`: same-origin check, honeypot field `website`, field checks, Turnstile check, save to D1 (`DB`), email through the `send_email` binding `LEAD_EMAIL` (sender locked to forms@builtbyvega.com). Recipient `LEAD_TO` = dan@builtbyvega.com, set in wrangler.jsonc and locked in the binding. The one secret, `TURNSTILE_SECRET`, lives in Cloudflare, never in the repo (the repo is public). Setup steps: `docs/cloudflare-setup.md`.
+`/api/lead` in `src/worker.js`: same-origin check, honeypot field `website`, field checks (need is one of customer-experience, brand, marketing, community, other, not-sure), Turnstile check, save to D1 (`DB`), email through the `send_email` binding `LEAD_EMAIL` (sender locked to forms@builtbyvega.com). Recipient `LEAD_TO` = dan@builtbyvega.com, set in wrangler.jsonc and locked in the binding. The one secret, `TURNSTILE_SECRET`, lives in Cloudflare, never in the repo (the repo is public). Setup steps: `docs/cloudflare-setup.md`.
 
 ## Deployment
 Cloudflare Worker `builtbyvega`, static assets from `./public`. Domain builtbyvega.com.
