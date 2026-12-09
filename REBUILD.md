@@ -96,6 +96,10 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Services unchanged:** Daniel says what he sells fits under brand, marketing and customer experience, so the three service blocks and form options stay as built.
 - **Setup done:** Turnstile widget created (site key in the page), D1 `builtbyvega-leads` created by Daniel, `leads` table created with his go, lead recipient locked to dan@builtbyvega.com (now a Google Workspace inbox, verified as an Email Routing destination). Preview built from the branch: https://rebuild-builtbyvega.vegajunkmail.workers.dev. Live site unchanged.
 
+### 2026-12-09 (Daniel's layout review)
+- **Order changed by Daniel:** menu and page are now About, Services, Work, Contact (was About, Work, Services on the page and Work, Services, About in the menu). Spec and DESIGN.md updated.
+- **Header logo 40% larger:** 67px tall on phones, 90px on desktop (was 48 to 64px). Below 360px wide it is 58px so the mode toggle stays on the same row.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle

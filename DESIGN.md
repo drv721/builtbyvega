@@ -68,11 +68,11 @@ Never redraw, recolor or rebuild the logo in CSS or text. The old CSS split V is
 - Rules: 1 px `--line`.
 
 ## Page structure (locked by the spec)
-1. Header: lockup, links Work, Services, About, Contact, mode toggle.
+1. Header: lockup, links About, Services, Work, Contact (order changed by Daniel Dec 9, 2026, to match the page), mode toggle.
 2. Hero: "Ideas, activated." then, word for word, "We build and run your brand, marketing and customer experience." Button "Start a project" (to the form), second link "See the work".
 3. Founder (About): Daniel's path, written about him by name. Daniel writes or approves every line.
-4. Work: three or four case studies (problem, what was built, result, tools, live link). Placeholder cards until Daniel supplies real results.
-5. Services: three blocks, no prices. V first (AI front desk plus marketing engine, one offer) with "Built by Vega. Run by V." beside it; then website and brand builds; then marketing and partnership strategy.
+4. Services: three blocks, no prices. V first (AI front desk plus marketing engine, one offer) with "Built by Vega. Run by V." beside it; then website and brand builds; then marketing and partnership strategy.
+5. Work: three or four case studies (problem, what was built, result, tools, live link). Placeholder cards until Daniel supplies real results.
 6. Contact: lead form plus a plain email link to the lead address.
 7. Footer: seal mark, "NEW YORK CITY · CHICAGO", email, year.
 

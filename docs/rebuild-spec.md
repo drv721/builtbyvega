@@ -18,11 +18,11 @@ The site's job, in Daniel's words: "a reputation builder / verifier and as a lea
 
 ## Page structure (one page, in this order)
 
-1. **Header:** lockup logo (light or dark file to match the mode), links Work, Services, About, Contact, a mode toggle.
+1. **Header:** lockup logo (light or dark file to match the mode), links About, Services, Work, Contact (order changed by Daniel Dec 9, 2026, to match the page), a mode toggle.
 2. **Hero:** "Ideas, activated." with this line directly under it, word for word: "We build and run your brand, marketing and customer experience." (changed by Daniel Dec 9, 2026; was "We handle the work your business can't skip, so you can focus on what you do best.") Main button "Start a project" (to the form), second link "See the work".
 3. **Founder:** Daniel's path from running partnerships and sponsorships at Metro to building real products with AI, plus Chicago and New York roots. Short, written about Daniel by name rather than in first person, with a photo if he has one. Daniel writes or approves every line.
-4. **Work:** three or four case studies. Each card: the problem, what he built, the result, tools used, a live link. Results are only real ones Daniel supplies; no invented numbers, quotes or logos. Build this section last, since none of the candidate projects is fully finished yet; until then it holds placeholder cards.
-5. **Services:** three short blocks, no prices at launch (recommendation). V goes first as one offer that combines an AI front desk for clients and a marketing engine, built fully before it is sold, with the line "Built by Vega. Run by V." beside it; then website and brand builds; then marketing and partnership strategy.
+4. **Services:** three short blocks, no prices at launch (recommendation). V goes first as one offer that combines an AI front desk for clients and a marketing engine, built fully before it is sold, with the line "Built by Vega. Run by V." beside it; then website and brand builds; then marketing and partnership strategy.
+5. **Work:** three or four case studies. Each card: the problem, what he built, the result, tools used, a live link. Results are only real ones Daniel supplies; no invented numbers, quotes or logos. Build this section last, since none of the candidate projects is fully finished yet; until then it holds placeholder cards.
 6. **Contact:** the lead form (below) and a plain email link to the same address that gets leads (not hello@builtbyvega.com).
 7. **Footer:** seal mark, "NEW YORK CITY · CHICAGO", email, year.
 

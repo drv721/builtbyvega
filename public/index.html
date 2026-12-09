@@ -152,7 +152,8 @@ html[data-mode="dark"] .logo-dark { display: block; }
 .site-header { padding-top: max(16px, env(safe-area-inset-top)); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
 .brand-link { display: block; border-radius: 6px; }
-.brand-link img { height: clamp(48px, 9vw, 64px); width: auto; }
+.brand-link img { height: clamp(67px, 12.6vw, 90px); width: auto; } /* 40% larger than the first build (48 to 64px) */
+@media (max-width: 359px) { .brand-link img { height: 58px; } } /* keeps the mode toggle on the same row on 320px phones */
 .nav { display: flex; align-items: center; gap: clamp(4px, 2vw, 28px); }
 .nav ul { display: flex; gap: clamp(2px, 2vw, 24px); list-style: none; margin: 0; padding: 0; }
 .nav a {
@@ -331,9 +332,9 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     </button>
     <nav class="nav" aria-label="Main">
       <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#services">Services</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <button class="mode-toggle" type="button" data-mode-toggle aria-label="Switch to dark mode">
@@ -370,6 +371,38 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
         <p class="tbd">Draft: Daniel to write or approve</p>
         <p>Daniel Vega ran partnerships and sponsorships at Metro. Today he builds real products with AI.</p>
         <p>His roots are in Chicago and New York.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Services</p>
+        <h2 id="services-title">What we do.</h2>
+        <p><span class="tbd">Draft: Daniel to approve</span></p>
+      </div>
+      <div class="grid services-grid">
+        <article class="card service service-v">
+          <div>
+            <p class="label">01 · V</p>
+            <h3>An AI front desk and a marketing engine, as one offer.</h3>
+            <p>V is the AI we build and run for your business. It answers your clients at the front desk and runs your marketing behind it.</p>
+          </div>
+          <p class="signoff">Built by Vega. Run by V.</p>
+        </article>
+        <article class="card service">
+          <p class="label">02</p>
+          <h3>Website and brand builds</h3>
+          <p>Sites and brand identities, designed and built end to end.</p>
+        </article>
+        <article class="card service">
+          <p class="label">03</p>
+          <h3>Marketing and partnership strategy</h3>
+          <p>Plans for how you reach people and who you partner with, drawing on Daniel's partnership and sponsorship work at Metro.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -416,38 +449,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
             <div><dt>Tools</dt><dd>To come</dd></div>
             <div><dt>Live link</dt><dd>To come</dd></div>
           </dl>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap"><hr class="rule"></div>
-
-  <section class="section" id="services" aria-labelledby="services-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="label">Services</p>
-        <h2 id="services-title">What we do.</h2>
-        <p><span class="tbd">Draft: Daniel to approve</span></p>
-      </div>
-      <div class="grid services-grid">
-        <article class="card service service-v">
-          <div>
-            <p class="label">01 · V</p>
-            <h3>An AI front desk and a marketing engine, as one offer.</h3>
-            <p>V is the AI we build and run for your business. It answers your clients at the front desk and runs your marketing behind it.</p>
-          </div>
-          <p class="signoff">Built by Vega. Run by V.</p>
-        </article>
-        <article class="card service">
-          <p class="label">02</p>
-          <h3>Website and brand builds</h3>
-          <p>Sites and brand identities, designed and built end to end.</p>
-        </article>
-        <article class="card service">
-          <p class="label">03</p>
-          <h3>Marketing and partnership strategy</h3>
-          <p>Plans for how you reach people and who you partner with, drawing on Daniel's partnership and sponsorship work at Metro.</p>
         </article>
       </div>
     </div>
