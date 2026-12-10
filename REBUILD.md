@@ -127,6 +127,12 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Coin re-centered:** horizontally halfway between the right edge of the hero text and the side of the page, vertically halfway between the top of the headline and the bottom of the buttons. It still shrinks to stay clear of text and drops below the text on phones. At 1280 and 1440 px it is 300 px and sits beside the headline and paragraph; the hairline under the headline runs behind it.
 - **"What's Your Idea?"** with a question mark on both buttons, the contact label and the sample dashboard link.
 
+### 2026-12-10 (Daniel's copy changes and dashboard preview)
+- **Our Approach heading:** "You're the expert at what you do. We're the experts behind it." Subhead: "We combine real-world experience with the latest technology to build your behind-the-scenes team, so you can grow at your own pace."
+- **People first pillar:** "You get a human touch, and nothing goes out in your name without your OK."
+- **Dashboard preview on the home page:** now a small window of /sample-dashboard: icon rail, "Harbor Street Bakery", the "Needs your OK" strip with one item, and the three project cards with stage dots and labels. Still tagged "Sample", still links to the full sample. Screen readers hear one description of it, since it is a picture of the page, not a working copy.
+- docs/rebuild-spec.md still has the older Our Approach lines; the page follows Daniel's newer words.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
