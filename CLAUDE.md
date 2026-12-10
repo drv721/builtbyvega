@@ -61,7 +61,7 @@ npx wrangler dev
 Then open http://127.0.0.1:8787/
 
 ## Lead form
-`/api/lead` in `src/worker.js`: same-origin check, honeypot field `website`, field checks (need is one of customer-experience, brand, marketing, community, other, not-sure), Turnstile check, save to D1 (`DB`), email through the `send_email` binding `LEAD_EMAIL` (sender locked to forms@builtbyvega.com). Recipient `LEAD_TO` = dan@builtbyvega.com, set in wrangler.jsonc and locked in the binding. The one secret, `TURNSTILE_SECRET`, lives in Cloudflare, never in the repo (the repo is public). Setup steps: `docs/cloudflare-setup.md`.
+`/api/lead` in `src/worker.js`: same-origin check, honeypot field `website`, field checks (need is one of customer-experience, brand, marketing, community, other, not-sure), Turnstile check, save to D1 (`DB`), email through the `send_email` binding `LEAD_EMAIL` (sender locked to forms@builtbyvega.com). Recipient `LEAD_TO` = dan@builtbyvega.com, set in wrangler.jsonc and locked in the binding. The one secret, `TURNSTILE_SECRET`, lives in Cloudflare, never in the repo (the repo is public). A Cloudflare rate limiting rule ("Lead form rate limit") blocks more than 5 requests in 10 s per IP to `/api/lead`. Setup steps: `docs/cloudflare-setup.md`.
 
 ## Deployment
 Cloudflare Worker `builtbyvega`, static assets from `./public`. Domain builtbyvega.com.
