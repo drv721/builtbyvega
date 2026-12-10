@@ -89,6 +89,34 @@ Facts stay identical everywhere. Wording varies a little by directory type (the 
 
 > We design your brand identity, online and offline, and put it everywhere your customers are already looking. For a growing business or a community project, we find where your people are, then build the campaigns and partnerships that bring them to you. And V, the AI assistant we build into your business, answers customers, follows up on leads and keeps your marketing on schedule. Chicago and New York City.
 
+**Agency short description (written for DesignRush, which asks for unique wording; 487 characters):**
+
+> Built by Vega is a Chicago and New York City agency for small businesses, nonprofits and community projects. We act as your behind-the-scenes team: we shape your brand, plan the campaigns and partnerships that reach your people, and build V, an AI assistant that answers customers and follows up on leads for you. Every project starts with a written plan and your own definition of success, and every client can follow the work on a private dashboard. You make the calls. We do the work.
+
+**Company overview (written for DesignRush; under 2,000 characters):**
+
+> You have the idea, we bring it to life. Whether it's a new product or service, a community project or the next chapter of a business you already run, we combine real-world marketing experience with the latest technology to build your behind-the-scenes team, so you can grow at your own pace.
+>
+> What we do
+>
+> Customer experience and marketing: V is the AI assistant we build into your business. It answers customers, follows up on leads and keeps your marketing on schedule.
+>
+> Brand builds: we design your brand identity, online and offline, and put it everywhere your customers are already looking.
+>
+> Marketing and partnership strategy: for a growing business or a community project, we find where your people are, then build the campaigns and partnerships that bring them to you.
+>
+> How we work
+>
+> We are partners, not vendors. We learn how your business runs before we recommend anything, and your goals set the plan, not our tool list. Every project starts with your definition of success, such as more leads, faster replies or hours back in your week, and we measure against it. We use AI where it saves time or reaches more customers, and skip it where it doesn't. Nothing goes out in your name without your OK.
+>
+> Four steps, no surprises: a conversation about your business and where the work piles up; a plan in writing, with scope and timeline agreed before any work starts; the build, tested on real situations before it goes live; and an ongoing relationship where we keep improving it as your business grows. Every client gets a private dashboard that shows where each project stands, what's next and what needs their OK.
+>
+> Who we are
+>
+> Built by Vega was founded in 2023 by Dan Vega, a career marketer specializing in branding, marketing, partnerships, customer acquisition and social impact. A native of NYC, Dan now calls Chicago home and helps small business owners and nonprofits focus on what they do best: serving their communities.
+>
+> Chicago and New York City.
+
 **Local directories (Yelp, Nextdoor, Manta and the rest): lead with the place and the people**
 
 > Based in Chicago and serving New York City, we help small businesses, nonprofits and community projects. You have the idea, we bring it to life: brand builds, marketing and partnership strategy, and an AI assistant that answers your customers and follows up on leads. You make the calls. We do the work.
