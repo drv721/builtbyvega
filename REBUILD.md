@@ -136,6 +136,12 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 ### 2026-12-10 (hero guide line)
 - **The line under the headline no longer runs through the coin (Daniel):** it now ends just past "activated." (40 px overshoot, like the other drafting lines), and the coin keeps clear of it. Coin centering is unchanged. Side effect: on tablets around 768 px there is no longer room beside the text, so the coin sits below it there, as on phones.
 
+### 2026-12-10 (Daniel's line-wrap and copy notes)
+- **Wraps:** the hero's second line runs two lines on laptops (was three). Our Approach heading is one sentence per line from 700 px up, and its subhead wraps to the heading's width, with "behind-the-scenes" kept whole. "Three ways we take work off your plate." fits on one line from tablets up.
+- **Copy:** "V is the AI assistant we build into your business." Growth card title "Marketing & partnership strategy".
+- **Sign-off:** "Built by Vega. Run by V." is no longer italic; "Vega" stays italic to match the wordmark, V stays upright.
+- **Open:** the Brand card's "and make sure customers can find you." Options sent to Daniel; unchanged until he picks.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
