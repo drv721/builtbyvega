@@ -177,6 +177,11 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - Test lead sent by Daniel at 01:38 UTC: saved in D1 (lead 1) and the email arrived.
 - Thank-you card: "We have your message." is now "We'll be in contact soon." (Daniel). This also settles phase 4 audit note 2.
 
+### 2026-12-10 (after launch)
+- Google Search Console: sitemap read successfully, indexing requested for the home page. Bing Webmaster Tools: site was already added; indexing requested.
+- Cloudflare redirect rule "Redirect from WWW to root" (301, keeps the query string) added by Daniel; confirmed through the API.
+- **Tab icon (Daniel's choice, a brand change):** the brand favicon (rust circle, `#973421`, not a site color) is replaced by the solid mark `bbv-mark-solid-dark.svg` (copper circle, navy V), the only brand option readable on both dark and light browser bars at 16 px. PNGs at 32, 180 and 512 px were rendered from that SVG; the 180 px iPhone icon sits on the page blue. The old favicon files left `public/brand/`; the masters in `brand/` are unchanged.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle

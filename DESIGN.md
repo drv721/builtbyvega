@@ -55,7 +55,7 @@ Master files in `brand/logo/`, all Chicago first. The site uses copies in `publi
 | Hero coin | front `bbv-seal-solid-dark.svg`, back `bbv-seal-dark.svg` |
 | Thank-you stamp | `bbv-seal-solid-dark.svg` |
 | Footer | `bbv-seal-dark.svg` |
-| Favicon | `favicon.svg` plus `favicon-32.png`, `-180.png`, `-512.png` |
+| Favicon | `bbv-mark-solid-dark.svg` (copper circle, navy V) plus PNGs made from it: `-32.png`, `-180.png` (on the page blue, for iPhone home screens) and `-512.png` (also the Organization logo in structured data). Daniel chose it on Dec 10 over the brand's rust `favicon.svg`, which used a color the site does not. |
 | Open Graph image | `public/og.png`, 1200 x 630, lockup and hero line on #111A2B |
 
 Never redraw, recolor or rebuild the logo in CSS or text.

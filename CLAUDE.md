@@ -30,7 +30,7 @@ Docs (CLAUDE.md, DESIGN.md, REBUILD.md, README.md, docs/, brand/) live at the re
 - Colors: one blue theme (page #111A2B), only the variables in `brand/tokens.css`. Never hard-code a hex value in the page. No light or dark mode, no periwinkle.
 - Type: every "V" is upright Instrument Serif, even inside sans text.
 - Place order: Chicago first, then New York City, everywhere. The place line matches the lockup's line (Instrument Sans 600, wide tracking, accent).
-- Logo: dark-background files only. Seal lockup in the header, small mark under about 64 px, seal in the footer, favicon set.
+- Logo: dark-background files only. Seal lockup in the header, small mark under about 64 px, seal in the footer, solid mark as the favicon (Daniel, Dec 10).
 - Feel: modern with a heritage look. Generous space, thin rules, outlined cards with no fill. No gradients, no glows.
 
 ## Copy and voice rules
