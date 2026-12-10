@@ -150,6 +150,11 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **About heading (Daniel):** "Meet the founder" replaces "The person behind the work", so the page stays "we" throughout.
 - **What We Do heading (Daniel):** "Three ways we give you your time back."
 
+### 2026-12-10 (Daniel's iPhone check)
+- **Coin on phones:** the stacked hero coin looked out of place. Wherever the coin has no room beside the hero text (all phones, some tablets), it is hidden and the seal in the header turns instead: only its ring of type rotates (12 s a turn), the V stays upright, still under reduced motion. The header logo is now an inline copy of bbv-lockup-dark.svg (same artwork, ring grouped) so that part can move.
+- **Less cramped on phones (layout review with the Impeccable skill; its layout scan found nothing mechanical, the fix is structural):** header logo 56 px tall and header 81 px (was 92), cards 20 px side padding, the contact form no longer sits inside a second box, and the dashboard preview drops its icon rail and stacks its three project cards.
+- **TURNSTILE_SECRET:** Cloudflare shows no secrets on the builtbyvega Worker (checked Dec 10). The form will refuse every lead until it is added.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle

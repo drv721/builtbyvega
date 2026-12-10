@@ -50,7 +50,7 @@ Master files in `brand/logo/`, all Chicago first. The site uses copies in `publi
 
 | Place | File |
 |---|---|
-| Header | `bbv-lockup-dark.svg` (seal plus wordmark) |
+| Header | `bbv-lockup-dark.svg` (seal plus wordmark), inlined in the page as an unchanged copy with the ring of type grouped so it can turn |
 | Below about 64 px | `bbv-mark-dark.svg` (sample dashboard top bar) |
 | Hero coin | front `bbv-seal-solid-dark.svg`, back `bbv-seal-dark.svg` |
 | Thank-you stamp | `bbv-seal-solid-dark.svg` |
@@ -83,7 +83,7 @@ Never redraw, recolor or rebuild the logo in CSS or text.
 
 ## The coin
 - Two sides: the solid stamp in front, the seal on the back. It turns once every 6 s at an even speed, without pauses. With reduced motion it stands still, front facing.
-- A small script places it (Daniel, Dec 9 proofing): horizontally halfway between the right edge of the hero text (headline, paragraph and buttons) and the side of the page; vertically halfway between the top of the headline and the bottom of the buttons. Up to 300 px wide and shrunk until it is at least 28 px from every line of text. If it would be smaller than 132 px, it drops below the text at 168 px.
+- A small script places it (Daniel, Dec 9 proofing): horizontally halfway between the right edge of the hero text (headline, paragraph and buttons) and the side of the page; vertically halfway between the top of the headline and the bottom of the buttons. Up to 300 px wide and shrunk until it is at least 28 px from every line of text. If it would be smaller than 132 px, there is no hero coin: the seal in the header turns instead (Daniel, Dec 10, after seeing the stacked coin on his iPhone). Only the ring of type rotates, once every 12 s; the V stays upright. Always the case below 700 px.
 - On screens 700 px and wider it stays hidden until placed, so nothing below jumps.
 - The spec says copper foil. The brand bans gradients and glows, so the coin uses the seal files' flat colors with no foil sheen.
 
@@ -105,6 +105,7 @@ Never redraw, recolor or rebuild the logo in CSS or text.
 - Respect `prefers-reduced-motion`.
 - Hover styles live inside `@media (hover: hover) and (pointer: fine)` so a tap never leaves a stuck hover.
 - Skip link, visible accent focus ring, sticky header accounted for with `scroll-padding-top`.
+- Phones (below 600 px): smaller header lockup (56 px), tighter card padding, the contact form sits on the page without a card around it, and the dashboard preview drops its icon rail and stacks its project cards.
 - Landmarks: header, main, footer. Every piece of content sits in one.
 - Touch first; tap targets at least 44 px.
 - Alt text on every image; decorative ones empty.
