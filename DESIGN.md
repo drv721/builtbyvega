@@ -22,7 +22,7 @@ One theme. There is no light mode, no dark mode and no toggle (Daniel: "blue wil
 | `--on-button` | #F1EADF | button text |
 | `--email` | #8AB4F8 | email links |
 | `--line` | #26344F | hairlines |
-| `--card-line` | #3A4C6E | card borders |
+| `--card-line` | #3A4C6E | card borders, rules above pillars and steps |
 | `--field-line` | #64789C | form field borders |
 
 Cards have no fill. No periwinkle anywhere.
