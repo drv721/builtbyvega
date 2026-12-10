@@ -4,12 +4,12 @@ Written Dec 9, 2026 for phase 3 of the rebuild. Do these in the Cloudflare dashb
 
 What the form does: a visitor fills it in, Cloudflare Turnstile checks they are a person, the Worker saves the lead in a D1 database (a small SQL database Cloudflare hosts) and emails it to you.
 
-## Where things stand (updated Dec 9, 2026)
+## Where things stand (updated Dec 10, 2026)
 
 - dan@builtbyvega.com is a Google Workspace inbox (MX records point to Google). It is also verified as a Cloudflare Email Routing destination address, which is what lets the Worker email it.
 - The recipient is set in `wrangler.jsonc` (`LEAD_TO`, and the email binding is locked to that one address). It is not a secret, since the address is shown on the site.
 - Workers Builds is connected to the GitHub repo. A push to `main` deploys to production automatically; a push to any other branch uploads a preview version that is not live.
-- The live site is still the August page, deployed Aug 10, 2026.
+- The new site is live since Dec 10, 2026 (01:30 UTC). Steps 1 to 4 below are done: the D1 `leads` table exists, the Turnstile widget covers builtbyvega.com and vegajunkmail.workers.dev, `TURNSTILE_SECRET` is set for Production and Previews, and a real test lead was saved and emailed.
 
 ## 1. Create the D1 database
 
@@ -34,9 +34,9 @@ npx wrangler d1 migrations apply builtbyvega-leads --remote
 
 ## 3. Add the Turnstile secret (after the new code is uploaded)
 
-The dashboard cannot hold runtime secrets for a Worker that is only static files, which is what the live site is today. So this step waits until the new code is deployed. Then:
+Done Dec 10, right after launch. Kept here in case the key is ever rotated. The dashboard could not hold runtime secrets while the live site was static files only, which is why this waited until after the deploy.
 
-Dashboard: **Workers & Pages** > `builtbyvega` > **Settings** > **Variables and secrets** (the top section, not the one under Builds) > **Add**. Type **Secret**, name `TURNSTILE_SECRET`, value the Turnstile secret key from step 2. Then **Deploy**.
+Dashboard: **Workers & Pages** > `builtbyvega` > **Settings** > **Runtime variables and secrets** > **Add variable**. In the form: check Production and Previews, Key `TURNSTILE_SECRET`, Value the Turnstile secret key from step 2, Secret checked, then **Add variable and deploy**. Secrets survive later deploys from GitHub.
 
 Until it is added, the form politely refuses submissions ("The spam check did not pass"). Nothing else breaks.
 
@@ -46,13 +46,9 @@ Note: a variable added under **Builds** > **Variables and secrets** only exists 
 
 Settled: dan@builtbyvega.com. Nothing to do.
 
-## 5. Before launch (we do these, with your go)
+## 5. Before launch
 
-- D1 Database ID is in `wrangler.jsonc` (done Dec 9). Still to do: create the `leads` table (step 1).
-- After the deploy, Daniel adds `TURNSTILE_SECRET` (step 3), then we send one real test lead.
-- Real Turnstile site key is in `public/index.html` (done Dec 9).
-- Check the preview version Cloudflare builds from the branch.
-- Deploy only after your yes.
+All done Dec 10: D1 ID and `leads` table, real Turnstile site key in the page, preview checked, deploy on Daniel's yes, `TURNSTILE_SECRET` added, one real test lead end to end.
 
 ## Optional
 

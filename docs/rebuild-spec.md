@@ -124,3 +124,17 @@ Under the steps, a dashboard block: label "Your dashboard", heading "You see eve
 
 16. When done, upload a preview for Daniel. Report what changed and anything you couldn't do.
 ```
+
+## As launched (Dec 10, 2026)
+
+Added in the repo after launch; not part of the Claude Doc. The site went live on Dec 10. Daniel changed some copy and design while proofing the previews, so where this list and the sections above differ, this list is what is live.
+
+- **Button and labels:** "What's Your Idea?" with a question mark, everywhere.
+- **Our Approach:** heading "You're the expert at what you do. We're the experts behind it." Line: "We combine real-world experience with the latest technology to build your behind-the-scenes team, so you can grow at your own pace." People first: "You get a human touch, and nothing goes out in your name without your OK." The four pillar headings are beige.
+- **What We Do:** heading "Three ways we give you your time back." V card: "V is the AI assistant we build into your business." Signoff "Built by Vega. Run by V." is not italic. Brand card: "We design your brand identity, online and offline, and put it everywhere your customers are already looking." Growth card title: "Marketing & partnership strategy". Closing line: "You make the calls." is upright.
+- **How We Work:** the dashboard preview is a small window of the sample dashboard: icon rail, "Harbor Street Bakery", one "Needs your OK" item and three project cards with stage dots.
+- **About:** heading "Meet the founder". Two paragraphs by Daniel: "Dan Vega is a career marketer, specializing in branding, marketing, partnerships, customer acquisition & social impact. Combining his decades of experience with the latest tools and resources, Dan builds programs and campaigns that just make sense." and "A native of NYC, Dan now calls Chicago home and is devoted to allowing small business owners and nonprofits to focus on what they do best, serving their communities." No photo.
+- **After sending:** "Thank you." then "We'll be in contact soon."
+- **Removed:** the clocks strip at the top of the page.
+- **Coin:** placed by a script between the hero text and the page edge. Where there is no room (all phones, some tablets), the header seal becomes the same turning coin instead.
+- **Lead form:** live. Leads save to D1 `builtbyvega-leads` and email dan@builtbyvega.com; Turnstile secret added Dec 10; first real test lead passed.

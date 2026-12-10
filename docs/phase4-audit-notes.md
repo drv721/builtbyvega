@@ -4,6 +4,9 @@
 
 Checks run on the `rebuild` branch, served locally. Fixes that touch no brand, copy or structure were applied and are listed in REBUILD.md. Everything below is a note for Daniel: nothing here has been changed in the page.
 
+
+> Status Dec 10, 2026: the site is live. Conversion note 1 is partly out of date (the Work section was removed in the Dec 9 update and the founder bio is written; case studies and a photo are still open). Conversion note 2 is settled: the thank-you card now says "We'll be in contact soon." The AI search notes remain open suggestions.
+
 ## Scores (Lighthouse 13.7, run locally)
 
 | Run | Performance | Accessibility | Best practices | SEO | LCP | CLS |

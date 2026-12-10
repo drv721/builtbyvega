@@ -183,11 +183,17 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - [x] 3. Lead form: /api/lead Worker route, Turnstile plus honeypot, D1 table, send_email binding (Daniel sets up Cloudflare resources)
 - [x] 4. Checks: web-quality-audit in both modes, Impeccable audit and polish, mobile-native, fix-layout-shift, break-ui, cro and ai-seo as audits only
 
-## Open before launch
-- [ ] Daniel: D1 database, Turnstile widget, two Worker secrets, recipient choice (docs/cloudflare-setup.md)
-- [ ] D1 ID into wrangler.jsonc, remote migration, real Turnstile site key into the page
-- [ ] Preview upload and one real test lead end to end
+## Launch (done Dec 10, 2026)
+- [x] Daniel: D1 database, Turnstile widget, Turnstile secret, recipient (dan@builtbyvega.com)
+- [x] D1 ID into wrangler.jsonc, remote migration, real Turnstile site key into the page
+- [x] Preview upload and one real test lead end to end
+
+## After launch (suggested, each needs Daniel's go)
+- Submit the sitemap to Google Search Console and Bing Webmaster Tools (docs/phase4-audit-notes.md, AI search note 3).
+- Cloudflare Web Analytics (allowed in CLAUDE.md, no cookies).
+- A rate limiting rule on `/api/lead` as a second guard on top of Turnstile.
+- docs/rebuild-spec.md has an "As launched" section; the Claude Doc it copies is still on its Dec 9 revision.
 
 ## Open questions for Daniel
-- Founder bio copy and photo.
+- Founder photo (bio copy done Dec 10).
 - Case-study picks and real results.

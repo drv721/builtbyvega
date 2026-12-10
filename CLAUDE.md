@@ -1,5 +1,5 @@
 # CLAUDE.md: builtbyvega.com build conventions
-> Updated 2026-12-09 for the Dec 9 design update (one blue theme, Chicago first). Source of truth for scope and copy: `docs/rebuild-spec.md`. Source of truth for look: `brand/` and `DESIGN.md`.
+> Updated 2026-12-10: the rebuild is live on builtbyvega.com since Dec 10 (main = production). Dec 9 design update: one blue theme, Chicago first. Source of truth for scope and copy: `docs/rebuild-spec.md`. Source of truth for look: `brand/` and `DESIGN.md`.
 
 ## What this is
 Built by Vega (builtbyvega.com). The site's job: a reputation builder and verifier first, a lead generator second. Proof first, sales second.
