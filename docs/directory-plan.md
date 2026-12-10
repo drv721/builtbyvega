@@ -60,7 +60,7 @@ Facts stay identical everywhere. Wording varies a little by directory type (the 
 | Business name | Built by Vega |
 | Website | https://builtbyvega.com |
 | Email | dan@builtbyvega.com |
-| Phone | Leave blank where optional |
+| Phone | Daniel's business Google Voice number, as on Google Business Profile; use the same number on every listing (not written here because the repo is public) |
 | Address | Service-area business; hidden |
 | Service areas | Chicago, IL; New York City, NY |
 | Founder | Dan Vega, Founder |
@@ -70,8 +70,8 @@ Facts stay identical everywhere. Wording varies a little by directory type (the 
 | Who it serves | Small businesses, nonprofits and community projects |
 | Pricing | Not published; quoted per project ("A plan in writing: scope and timeline, agreed before any work starts.") |
 | Contact page | https://builtbyvega.com/#idea |
-| Logo (square) | https://builtbyvega.com/brand/bbv-mark-solid-dark-512.png |
-| Logo (seal, large) | `brand/logo/png/bbv-seal-solid-dark-1024.png` |
+| Logo (profile picture) | The solid seal, `brand/logo/png/bbv-seal-solid-dark-1024.png` (Daniel's choice for listings; reads on light and dark backgrounds). The outline seal is transparent with light type, so it vanishes on white; do not use it for listings. |
+| Small icon (only where a tiny icon is asked for) | https://builtbyvega.com/brand/bbv-mark-solid-dark-512.png |
 | Social image | https://builtbyvega.com/og.png |
 
 ### Copy by length
