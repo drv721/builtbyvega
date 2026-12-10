@@ -20,7 +20,7 @@ The skill is written for software launches (Product Hunt, G2, AI tool directorie
 | Case studies or reviews | Missing. Listings work without them, but agency directories (Clutch, UpCity) rank by reviews. Add those directories once there is a first client willing to review. |
 | Screenshots | Optional for services. The sample dashboard works as a visual. |
 
-## Decision for Daniel first: address
+## Address (decided Dec 10: service-area business)
 
 Google Business Profile, Apple Business Connect and Bing Places ask for an address. Recommended: register as a **service-area business**, which hides the address publicly and shows Chicago and New York City as service areas. Google still needs a real address privately to verify (by postcard, phone or video). Never use a home address on the smaller directories; leave address and phone blank wherever they are optional.
 
@@ -64,7 +64,7 @@ Facts stay identical everywhere. Wording varies a little by directory type (the 
 | Address | Service-area business; hidden |
 | Service areas | Chicago, IL; New York City, NY |
 | Founder | Dan Vega, Founder |
-| Founded | Daniel to confirm the year |
+| Founded | 2023 |
 | Categories | Marketing consultant; Branding agency; Marketing agency; Business consultant |
 | Services | Customer experience and marketing (V, an AI assistant); Brand builds; Marketing & partnership strategy |
 | Who it serves | Small businesses, nonprofits and community projects |
