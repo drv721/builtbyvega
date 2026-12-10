@@ -125,10 +125,11 @@ main:focus { outline: none; }
   padding-top: env(safe-area-inset-top);
   background: var(--bg); border-bottom: 1px solid var(--line);
 }
-.header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
 .brand-link { display: block; flex: none; border-radius: 8px; }
 .brand-link img { height: clamp(67px, 12.6vw, 90px); width: auto; }
 @media (max-width: 359px) { .brand-link img { height: 54px; } }
+@media (max-width: 479px) { .header-row { padding-top: 12px; padding-bottom: 12px; } }
 .nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 4px clamp(4px, 1.6vw, 20px); list-style: none; margin: 0; padding: 0; }
 .nav a:not(.btn) {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px;
@@ -250,7 +251,8 @@ html.js .draft-rule:not(.is-drawn)::after { opacity: 0; }
   .section-head.fit { display: grid; width: fit-content; max-width: 100%; }
   .section-head.fit h2 { max-width: none; }
   .section-head.fit .sentence { display: block; }
-  .section-head.fit p:not(.label) { width: 0; min-width: 100%; max-width: none; text-wrap: balance; }
+  .section-head.fit p:not(.label) { width: 0; min-width: 100%; max-width: none; }
+  .section-head.fit .sub-line { display: block; }
 }
 
 /* Our Approach: four pillars, each under a beige rule */
@@ -288,6 +290,9 @@ html.js .draft-rule:not(.is-drawn)::after { opacity: 0; }
 .start-with a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .start-with svg { width: 1em; height: 1em; margin-left: .4em; flex: none; }
 .closing { margin-top: clamp(40px, 6vw, 64px); font: italic 400 clamp(1.75rem, 4vw, 2.75rem)/1.15 var(--font-display); }
+.closing .upright { font-style: normal; }
+.service-v p { text-wrap: balance; }
+@media (min-width: 700px) { .service-v .sub-line { display: block; } }
 
 /* How We Work: dashboard block */
 .dash { margin-top: clamp(48px, 7vw, 80px); display: grid; gap: clamp(24px, 4vw, 48px); align-items: center; }
@@ -458,7 +463,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       <div class="section-head fit">
         <p class="label">Our Approach</p>
         <h2 id="approach-title"><span class="sentence">You're the expert at what you do.</span> <span class="sentence">We're the experts behind it.</span></h2>
-        <p>We combine real-world experience with the latest technology to build your <span class="nowrap">behind-the-scenes</span> team, so you can grow at your own pace.</p>
+        <p>We combine real-world experience with the latest technology <span class="sub-line">to build your <span class="nowrap">behind-the-scenes</span> team, so you can grow at your own pace.</span></p>
       </div>
       <ul class="pillars">
         <li><h3>Partners, not vendors</h3><p>We learn how your business runs before we recommend anything. Your goals set the plan, not our tool list.</p></li>
@@ -482,7 +487,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <div>
             <p class="label">01 · Customer experience and marketing</p>
             <h3 id="svc-v">Meet <span class="v">V</span></h3>
-            <p><span class="v">V</span> is the AI assistant we build into your business. It answers customers, follows up on leads and keeps your marketing on schedule, even when you're busy.</p>
+            <p><span class="v">V</span> is the AI assistant we build into your business. <span class="sub-line">It answers customers, follows up on leads and keeps your marketing on schedule, even when you're busy.</span></p>
             <p class="start-with"><a href="#idea" data-need="customer-experience" aria-describedby="svc-v">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
           </div>
           <p class="signoff">Built by <em>Vega</em>. Run by <span class="v">V</span>.</p>
@@ -500,7 +505,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <p class="start-with"><a href="#idea" data-need="marketing" aria-describedby="svc-growth">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
         </article>
       </div>
-      <p class="closing">You make the calls. We do the work.</p>
+      <p class="closing"><span class="upright">You make the calls.</span> We do the work.</p>
     </div>
   </section>
 

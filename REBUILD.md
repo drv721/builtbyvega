@@ -142,6 +142,13 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Sign-off:** "Built by Vega. Run by V." is no longer italic; "Vega" stays italic to match the wordmark, V stays upright.
 - **Brand card (Daniel picked option 1):** "We design your brand identity, online and offline, and put it everywhere your customers are already looking."
 
+### 2026-12-10 (Daniel's spacing and wrap notes)
+- **Header:** more room above and below the logo and links (18 px each on tablets and up, 12 px on phones).
+- **Our Approach subhead:** breaks after "technology" from 700 px up.
+- **V card:** the first sentence sits on its own line from 700 px up; the rest wraps evenly.
+- **Closing line:** "You make the calls." upright, "We do the work." stays italic.
+- **Open:** options sent to Daniel for "Three ways we take work off your plate." and the About heading "The person behind the work".
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
