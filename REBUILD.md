@@ -171,6 +171,11 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 ### 2026-12-10 (header coin)
 - **Daniel: the V drifts left to right in the header seal on his iPhone.** The spinning-ring approach is dropped. Wherever the hero coin does not show (all phones, some tablets), the header seal is now the desktop coin itself: the same two faces and the same 6 s turn, laid exactly over the lockup's seal, so the V turns with its ring and cannot drift. With reduced motion the still seal shows. This replaces the earlier ring-center fix, which never reached a preview.
 
+### 2026-12-10 (live)
+- **Daniel: "go live".** `rebuild` was fast-forwarded into `main` (9eb6a87). Workers Builds deployed it to production at 01:30 UTC (version bcf61689), replacing the Aug 10 page. Bindings DB, LEAD_EMAIL and LEAD_TO are on it.
+- Daniel added `TURNSTILE_SECRET` as a secret for Production and Previews in the dashboard (01:37 UTC, version 6e94b67a). Confirmed through the API.
+- Next: one real test lead end to end.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
