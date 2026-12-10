@@ -1,0 +1,16 @@
+# Built by Vega
+
+> You have the idea, we bring it to life. Whether it's a new product or service, a community project or the next chapter of a business you already run. Chicago · New York City.
+
+Built by Vega helps small businesses and community projects with customer experience and marketing (including V, the AI assistant we build into your business), brand, and marketing and partnership strategy. Founded by Dan Vega.
+
+## Pages
+
+- [Home, as plain text](https://builtbyvega.com/index.md): everything on the home page: approach, services, how we work, founder, contact
+- [Home](https://builtbyvega.com/): the same page for people
+- [Sample client dashboard](https://builtbyvega.com/sample-dashboard): a read-only example with a made-up business and data
+
+## Contact
+
+- [What's Your Idea?](https://builtbyvega.com/#idea): the contact form
+- Email: dan@builtbyvega.com

@@ -200,6 +200,8 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - [x] Cloudflare Web Analytics (already on)
 - [x] Rate limiting rule on `/api/lead`
 - [x] www redirects to builtbyvega.com
+- [ ] Plain-text copy for AI tools: `public/index.md` (the home page's words as Markdown, linked from the page with rel="alternate") and `public/llms.txt`. Same content people see, nothing hidden, so no cloaking risk. Daniel chose this over a hidden AI-only version after reading a summary of Ramp's test, which found Markdown worked best but only on pages AI already cites. Keep both files in step with the page copy.
+- Monthly AI visibility check: `docs/ai-visibility-check.md`, with a monthly reminder on the 1st.
 - docs/rebuild-spec.md has an "As launched" section; the Claude Doc it copies is still on its Dec 9 revision.
 
 ## Open questions for Daniel

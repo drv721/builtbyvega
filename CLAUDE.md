@@ -15,6 +15,8 @@ Built by Vega (builtbyvega.com). The site's job: a reputation builder and verifi
 public/            everything the Worker serves (and nothing else)
   index.html       the whole page: HTML, CSS and JS inline, no build step
   sample-dashboard.html  the read-only sample client dashboard, served at /sample-dashboard (noindex)
+  index.md         the home page's words as Markdown, for AI tools (keep in step with index.html)
+  llms.txt         short summary and links for AI tools (keep in step with index.html)
   og.png           social share image
   brand/           copies of only the brand files the page uses
 src/worker.js      Worker code; runs only for /api/* (the lead form route /api/lead)
@@ -40,6 +42,7 @@ Docs (CLAUDE.md, DESIGN.md, REBUILD.md, README.md, docs/, brand/) live at the re
 - Name V only where the page explains what V is (the What We Do block). Never in the hero, header or footer.
 - "Ideas, activated." stays in the hero. "Built by Vega. Run by V." appears only beside V in services.
 - Every project link is checked live before it is added or changed.
+- Any copy change in `index.html` is made in `index.md` (and `llms.txt` if it touches the summary) in the same commit. Never show AI tools content that people cannot see.
 
 ## Theme
 One blue theme since Dec 9, 2026. No light mode, no device-based switch, no toggle. Both pages link an unchanged copy of tokens.css (`public/brand/tokens.css`); color values are never repeated in a page (see DESIGN.md).
