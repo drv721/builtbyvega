@@ -5,7 +5,7 @@
 Checks run on the `rebuild` branch, served locally. Fixes that touch no brand, copy or structure were applied and are listed in REBUILD.md. Everything below is a note for Daniel: nothing here has been changed in the page.
 
 
-> Status Dec 10, 2026: the site is live. Conversion note 1 is partly out of date (the Work section was removed in the Dec 9 update and the founder bio is written; case studies and a photo are still open). Conversion note 2 is settled: the thank-you card now says "We'll be in contact soon." The AI search notes remain open suggestions.
+> Status Dec 10, 2026: the site is live. Conversion note 1 is partly out of date (the Work section was removed in the Dec 9 update and the founder bio is written; case studies and a photo are still open). Conversion note 2 is settled: the thank-you card now says "We'll be in contact soon." AI search notes 3 (sitemap to Google and Bing) and 5 (llms.txt) are done; the monthly check in `docs/ai-visibility-check.md` tracks the rest.
 
 ## Scores (Lighthouse 13.7, run locally)
 
@@ -41,7 +41,7 @@ The site's job is reputation first, leads second, so these are ordered by what b
 2. Structured data is minimal: Organization and Person with names and links only. Worth adding once Daniel approves the facts: a one-line description (the hero line), the two cities, his job title, and links to his public profiles (LinkedIn and others he names). AI tools match these across sites to decide who someone is.
 3. Search indexes. After launch, submit the sitemap to Google Search Console and Bing Webmaster Tools (Bing feeds ChatGPT search and Copilot), and the home page to Brave (search.brave.com/submit-url).
 4. The same description everywhere. LinkedIn, any directory listing and the site should describe Built by Vega in the same words. "We build and run your brand, marketing and customer experience." is the line to repeat.
-5. Optional, low priority: an `llms.txt` file with a short summary and links. Google says it does not need one; some other AI tools read it.
+5. (Done Dec 10, with a Markdown copy of the page at `/index.md`.) Optional, low priority: an `llms.txt` file with a short summary and links. Google says it does not need one; some other AI tools read it.
 
 ## Needs Daniel's iPhone
 

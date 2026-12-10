@@ -3,11 +3,11 @@
 Portfolio and lead site for Built by Vega. Live at https://builtbyvega.com since Dec 10, 2026.
 
 **Stack:** Cloudflare Worker `builtbyvega` (Wrangler), static single-file HTML in `public/`, no build step.
-**Docs:** `docs/rebuild-spec.md` (scope and copy), `DESIGN.md` (design system), `CLAUDE.md` (build conventions), `REBUILD.md` (decision log). `brand/` holds the master brand files.
+**Docs:** `docs/rebuild-spec.md` (scope and copy; see its "As launched" section), `docs/cloudflare-setup.md` (Cloudflare setup and status), `docs/ai-visibility-check.md` (monthly AI check), `DESIGN.md` (design system), `CLAUDE.md` (build conventions), `REBUILD.md` (decision log). `brand/` holds the master brand files.
 
 ## Structure
 
-Only `public/` is served. Docs and brand masters at the repo root are not public.
+Only `public/` is served. Docs and brand masters at the repo root are not public. `public/index.md` and `public/llms.txt` repeat the home page's words for AI tools; change them with the page.
 
 ## Run locally
 

@@ -137,4 +137,7 @@ Added in the repo after launch; not part of the Claude Doc. The site went live o
 - **After sending:** "Thank you." then "We'll be in contact soon."
 - **Removed:** the clocks strip at the top of the page.
 - **Coin:** placed by a script between the hero text and the page edge. Where there is no room (all phones, some tablets), the header seal becomes the same turning coin instead.
-- **Lead form:** live. Leads save to D1 `builtbyvega-leads` and email dan@builtbyvega.com; Turnstile secret added Dec 10; first real test lead passed.
+- **Tab icon:** the solid mark (copper circle, navy V), Daniel's choice over the brand's rust favicon.
+- **For AI tools:** `/index.md` (the page's words as Markdown, linked with rel="alternate") and `/llms.txt`. Same content as the page, nothing hidden.
+- **Domain:** www.builtbyvega.com redirects (301) to builtbyvega.com.
+- **Lead form:** live. Leads save to D1 `builtbyvega-leads` and email dan@builtbyvega.com; Turnstile secret added Dec 10; first real test lead passed; rate limited to 5 requests per 10 s per IP.
