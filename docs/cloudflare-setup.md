@@ -53,4 +53,4 @@ All done Dec 10: D1 ID and `leads` table, real Turnstile site key in the page, p
 ## Optional
 
 - Cloudflare Web Analytics for the site: needs a site token or the dashboard's automatic setup.
-- A rate limiting rule on `/api/lead` (Security > WAF) adds a second guard on top of Turnstile.
+- Done Dec 10: rate limiting rule "Lead form rate limit" on `/api/lead` (5 requests per 10 s per IP, then blocked 10 s), Web Analytics (on since April), and a 301 redirect from www to builtbyvega.com.

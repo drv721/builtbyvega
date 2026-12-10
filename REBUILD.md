@@ -181,6 +181,8 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - Google Search Console: sitemap read successfully, indexing requested for the home page. Bing Webmaster Tools: site was already added; indexing requested.
 - Cloudflare redirect rule "Redirect from WWW to root" (301, keeps the query string) added by Daniel; confirmed through the API.
 - **Tab icon (Daniel's choice, a brand change):** the brand favicon (rust circle, `#973421`, not a site color) is replaced by the solid mark `bbv-mark-solid-dark.svg` (copper circle, navy V), the only brand option readable on both dark and light browser bars at 16 px. PNGs at 32, 180 and 512 px were rendered from that SVG; the 180 px iPhone icon sits on the page blue. The old favicon files left `public/brand/`; the masters in `brand/` are unchanged.
+- Cloudflare Web Analytics was already on (auto install since April 2026) and counts visits on the new site.
+- Rate limiting rule "Lead form rate limit" (Daniel, Free plan): `/api/lead`, more than 5 requests in 10 s from one IP is blocked for 10 s. Confirmed through the API.
 
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
@@ -193,10 +195,11 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - [x] D1 ID into wrangler.jsonc, remote migration, real Turnstile site key into the page
 - [x] Preview upload and one real test lead end to end
 
-## After launch (suggested, each needs Daniel's go)
-- Submit the sitemap to Google Search Console and Bing Webmaster Tools (docs/phase4-audit-notes.md, AI search note 3).
-- Cloudflare Web Analytics (allowed in CLAUDE.md, no cookies).
-- A rate limiting rule on `/api/lead` as a second guard on top of Turnstile.
+## After launch (done Dec 10)
+- [x] Sitemap in Google Search Console and Bing Webmaster Tools
+- [x] Cloudflare Web Analytics (already on)
+- [x] Rate limiting rule on `/api/lead`
+- [x] www redirects to builtbyvega.com
 - docs/rebuild-spec.md has an "As launched" section; the Claude Doc it copies is still on its Dec 9 revision.
 
 ## Open questions for Daniel
