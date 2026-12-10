@@ -168,6 +168,9 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - Our Approach pillar headings (Partners, not vendors and the rest) are `--beige`.
 - The lines between the Our Approach pillars and the How We Work steps are now `--card-line` (the card border color), not `--beige`, so they separate without competing with the headings. tokens.css still describes beige as the pillar rule color; that comment is in the locked brand file and was left as is.
 
+### 2026-12-10 (header coin)
+- **Daniel: the V drifts left to right in the header seal on his iPhone.** The spinning-ring approach is dropped. Wherever the hero coin does not show (all phones, some tablets), the header seal is now the desktop coin itself: the same two faces and the same 6 s turn, laid exactly over the lockup's seal, so the V turns with its ring and cannot drift. With reduced motion the still seal shows. This replaces the earlier ring-center fix, which never reached a preview.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle

@@ -50,7 +50,7 @@ Master files in `brand/logo/`, all Chicago first. The site uses copies in `publi
 
 | Place | File |
 |---|---|
-| Header | `bbv-lockup-dark.svg` (seal plus wordmark), inlined in the page as an unchanged copy with the ring of type grouped so it can turn |
+| Header | `bbv-lockup-dark.svg` (seal plus wordmark), inlined in the page as an unchanged copy; where the header coin shows, it covers the copy's seal exactly |
 | Below about 64 px | `bbv-mark-dark.svg` (sample dashboard top bar) |
 | Hero coin | front `bbv-seal-solid-dark.svg`, back `bbv-seal-dark.svg` |
 | Thank-you stamp | `bbv-seal-solid-dark.svg` |
@@ -83,7 +83,7 @@ Never redraw, recolor or rebuild the logo in CSS or text.
 
 ## The coin
 - Two sides: the solid stamp in front, the seal on the back. It turns once every 6 s at an even speed, without pauses. With reduced motion it stands still, front facing.
-- A small script places it (Daniel, Dec 9 proofing): horizontally halfway between the right edge of the hero text (headline, paragraph and buttons) and the side of the page; vertically halfway between the top of the headline and the bottom of the buttons. Up to 300 px wide and shrunk until it is at least 28 px from every line of text. If it would be smaller than 132 px, there is no hero coin: the seal in the header turns instead (Daniel, Dec 10, after seeing the stacked coin on his iPhone). Only the ring of type rotates, once every 12 s; the V stays upright. The ring turns around the seal's own center point (60, 60), set in the SVG itself, so every browser turns it the same way. Always the case below 700 px.
+- A small script places it (Daniel, Dec 9 proofing): horizontally halfway between the right edge of the hero text (headline, paragraph and buttons) and the side of the page; vertically halfway between the top of the headline and the bottom of the buttons. Up to 300 px wide and shrunk until it is at least 28 px from every line of text. If it would be smaller than 132 px, there is no hero coin: the seal in the header becomes the same turning coin instead (Daniel, Dec 10): solid stamp in front, seal on the back, one even turn every 6 s, laid exactly over the lockup's seal. Always the case below 700 px. With reduced motion the header keeps the still seal. Always the case below 700 px.
 - On screens 700 px and wider it stays hidden until placed, so nothing below jumps.
 - The spec says copper foil. The brand bans gradients and glows, so the coin uses the seal files' flat colors with no foil sheen.
 
