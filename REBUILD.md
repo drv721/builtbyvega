@@ -158,6 +158,10 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 ### 2026-12-10 (founder copy)
 - **Meet the founder:** Daniel's own copy replaces the draft and its "Draft" marker, split into two paragraphs (career, then NYC to Chicago and who he serves). Words unchanged.
 
+### 2026-12-10 (phones scaled down)
+- **Daniel: "words wall to wall, too busy."** Below 600 px: side margins 28 px (were 20), body text 16 px, hero headline 48 px, section headings 32 px, card titles and closing lines a step smaller, 80 px between sections and 40 px between pillars and steps. Form fields keep 16 px text so iPhone Safari does not zoom in on them. Our Approach heading stays one sentence per line down to 320 px.
+- **Structured data:** the Person name is now "Dan Vega", matching his bio.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle

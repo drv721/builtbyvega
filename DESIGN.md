@@ -105,7 +105,7 @@ Never redraw, recolor or rebuild the logo in CSS or text.
 - Respect `prefers-reduced-motion`.
 - Hover styles live inside `@media (hover: hover) and (pointer: fine)` so a tap never leaves a stuck hover.
 - Skip link, visible accent focus ring, sticky header accounted for with `scroll-padding-top`.
-- Phones (below 600 px): smaller header lockup (56 px), tighter card padding, the contact form sits on the page without a card around it, and the dashboard preview drops its icon rail and stacks its project cards.
+- Phones (below 600 px): 28 px side margins, type a step smaller (body 16 px, hero 48 px, section headings 32 px), 80 px between sections, smaller header lockup (56 px), tighter card padding, the contact form sits on the page without a card around it, and the dashboard preview drops its icon rail and stacks its project cards.
 - Landmarks: header, main, footer. Every piece of content sits in one.
 - Touch first; tap targets at least 44 px.
 - Alt text on every image; decorative ones empty.
