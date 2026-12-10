@@ -184,6 +184,9 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - Cloudflare Web Analytics was already on (auto install since April 2026) and counts visits on the new site.
 - Rate limiting rule "Lead form rate limit" (Daniel, Free plan): `/api/lead`, more than 5 requests in 10 s from one IP is blocked for 10 s. Confirmed through the API.
 
+### 2026-12-10 (structured data)
+- JSON-LD expanded with the schema skill: WebSite, Organization (description, email, areas served, three services as Service offers), Person (Founder, bio). Every text value is copied word for word from the visible page and checked by script. Not added: LocalBusiness or ProfessionalService (Google wants a street address, which the site does not show), sameAs (no profile links on the page yet; add LinkedIn when Daniel wants it linked), ratings and reviews (none exist). axe: 0 violations on the home page.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle

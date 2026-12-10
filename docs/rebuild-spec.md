@@ -50,7 +50,7 @@ The look is set by `brand/` and applied as described in `DESIGN.md`; this is the
 
 ## SEO and AI search
 
-Title "Built by Vega | Ideas, activated.", meta description from the hero lines, canonical URL, Open Graph image made from the lockup, the favicon set, Organization and Person ("Dan Vega") structured data, robots.txt (Cloudflare manages it and adds an AI-training opt-out; AI search crawlers are not blocked) and sitemap.xml, one h1, alt text on every image, Cloudflare Web Analytics. For AI tools: `/index.md` and `/llms.txt` as above. A hidden AI-only version of the site was considered and turned down (Daniel, Dec 10): showing bots content people cannot see is cloaking.
+Title "Built by Vega | Ideas, activated.", meta description from the hero lines, canonical URL, Open Graph image made from the lockup, the favicon set, structured data (WebSite; Organization with the hero lines as description, email, Chicago and New York City as areas served, and the three What We Do services word for word; Person "Dan Vega", Founder, with the first bio paragraph; facts only from the page, no address, ratings or reviews), robots.txt (Cloudflare manages it and adds an AI-training opt-out; AI search crawlers are not blocked) and sitemap.xml, one h1, alt text on every image, Cloudflare Web Analytics. For AI tools: `/index.md` and `/llms.txt` as above. A hidden AI-only version of the site was considered and turned down (Daniel, Dec 10): showing bots content people cannot see is cloaking.
 
 ## Decisions and open questions
 

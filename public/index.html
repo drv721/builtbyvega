@@ -39,20 +39,115 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://builtbyvega.com/#website",
+      "name": "Built by Vega",
+      "url": "https://builtbyvega.com/",
+      "publisher": {
+        "@id": "https://builtbyvega.com/#org"
+      }
+    },
+    {
       "@type": "Organization",
       "@id": "https://builtbyvega.com/#org",
       "name": "Built by Vega",
       "url": "https://builtbyvega.com/",
       "logo": "https://builtbyvega.com/brand/bbv-mark-solid-dark-512.png",
       "slogan": "Ideas, activated.",
-      "founder": { "@id": "https://builtbyvega.com/#daniel" }
+      "description": "You have the idea, we bring it to life. Whether it's a new product or service, a community project or the next chapter of a business you already run.",
+      "email": "dan@builtbyvega.com",
+      "areaServed": [
+        {
+          "@type": "City",
+          "@id": "https://builtbyvega.com/#chicago",
+          "name": "Chicago"
+        },
+        {
+          "@type": "City",
+          "@id": "https://builtbyvega.com/#nyc",
+          "name": "New York City"
+        }
+      ],
+      "founder": {
+        "@id": "https://builtbyvega.com/#daniel"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "What We Do",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://builtbyvega.com/#service-1",
+              "name": "Customer experience and marketing",
+              "description": "V is the AI assistant we build into your business. It answers customers, follows up on leads and keeps your marketing on schedule, even when you're busy.",
+              "provider": {
+                "@id": "https://builtbyvega.com/#org"
+              },
+              "areaServed": [
+                {
+                  "@id": "https://builtbyvega.com/#chicago"
+                },
+                {
+                  "@id": "https://builtbyvega.com/#nyc"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://builtbyvega.com/#service-2",
+              "name": "Brand builds",
+              "description": "We design your brand identity, online and offline, and put it everywhere your customers are already looking.",
+              "provider": {
+                "@id": "https://builtbyvega.com/#org"
+              },
+              "areaServed": [
+                {
+                  "@id": "https://builtbyvega.com/#chicago"
+                },
+                {
+                  "@id": "https://builtbyvega.com/#nyc"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://builtbyvega.com/#service-3",
+              "name": "Marketing & partnership strategy",
+              "description": "For a growing business or a community project, we find where your people are, then build the campaigns and partnerships that bring them to you.",
+              "provider": {
+                "@id": "https://builtbyvega.com/#org"
+              },
+              "areaServed": [
+                {
+                  "@id": "https://builtbyvega.com/#chicago"
+                },
+                {
+                  "@id": "https://builtbyvega.com/#nyc"
+                }
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "Person",
       "@id": "https://builtbyvega.com/#daniel",
       "name": "Dan Vega",
+      "jobTitle": "Founder",
       "url": "https://builtbyvega.com/#about",
-      "worksFor": { "@id": "https://builtbyvega.com/#org" }
+      "description": "Dan Vega is a career marketer, specializing in branding, marketing, partnerships, customer acquisition & social impact. Combining his decades of experience with the latest tools and resources, Dan builds programs and campaigns that just make sense.",
+      "worksFor": {
+        "@id": "https://builtbyvega.com/#org"
+      }
     }
   ]
 }
