@@ -3,7 +3,7 @@
 Portfolio and lead site for Built by Vega. Live at https://builtbyvega.com since Dec 10, 2026.
 
 **Stack:** Cloudflare Worker `builtbyvega` (Wrangler), static single-file HTML in `public/`, no build step.
-**Docs:** `docs/rebuild-spec.md` (scope and copy; see its "As launched" section), `docs/cloudflare-setup.md` (Cloudflare setup and status), `docs/ai-visibility-check.md` (monthly AI check), `DESIGN.md` (design system), `CLAUDE.md` (build conventions), `REBUILD.md` (decision log). `brand/` holds the master brand files.
+**Docs:** `docs/rebuild-spec.md` (scope and copy, current as of Dec 10), `docs/cloudflare-setup.md` (Cloudflare setup and status), `docs/ai-visibility-check.md` (monthly AI check), `DESIGN.md` (design system), `CLAUDE.md` (build conventions), `REBUILD.md` (decision log). `brand/` holds the master brand files.
 
 ## Structure
 

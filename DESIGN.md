@@ -70,12 +70,12 @@ Never redraw, recolor or rebuild the logo in CSS or text.
 - Rules: 1 px `--line`. Section dividers are drafting dimension lines (a hairline with end ticks).
 
 ## Page structure (locked by the spec)
-1. Sticky header: lockup, Our Approach, What We Do, How We Work, About, "What's Your Idea?" button. Below 960 px the links fold into a Menu button.
+1. Sticky header: lockup, Our Approach, What We Do, How We Work, About, "What's Your Idea?" button. Below 960 px the links fold into a Menu button. Where there is no hero coin, the lockup's seal turns as the coin.
 2. Hero: "Ideas, *activated.*", the two lines of copy, "What's Your Idea?" and the arrow button, the coin.
 3. Our Approach: four pillars.
 4. What We Do: three cards (V card first), "Start with this" links, closing line.
 5. How We Work: four steps, then the dashboard block linking to /sample-dashboard.
-6. About: Daniel by name; draft text marked for Daniel to write or approve.
+6. About: "Meet the founder", Daniel's two paragraphs about Dan Vega by name. No photo.
 7. What's Your Idea?: lead form plus "Or write to" email link.
 8. Footer: seal, "Chicago · New York City" place line, email, year.
 
