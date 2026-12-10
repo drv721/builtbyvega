@@ -190,6 +190,11 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 ### 2026-12-10 (directory plan)
 - `docs/directory-plan.md` and `docs/directory-tracker.csv`, made with the directory-submissions skill and adapted for a services business: three batches (foundations: Google Business Profile, LinkedIn, Bing Places, Apple Business Connect, Crunchbase; agency directories: Clutch, UpCity, DesignRush, Sortlist; local directories), a listing kit and copy at each length, all from site copy. Daniel submits; recommended as a service-area business with the address hidden. Daniel chose the service-area setup and gave the founding year, 2023. Gaps flagged, not filled: privacy policy, reviews.
 
+### 2026-12-10 (copy edits and founder photo)
+- Daniel's copy edits: "Technology as a tool" now "AI earns a spot in your business only when it saves time or reaches more customers." (his pick of three; the old line used "it" three times). "The relationship" now his line on evolving with the business. Dashboard line reworded to keep "what needs your OK", which the sample picture shows. Third founder paragraph about the Mets and his Substack (spelled the company's way; link checked by Daniel).
+- Founder photo added (reverses the launch-day "no photo"). From Daniel's sharpest original, background removed and replaced with `--line` blue (his pick of three brand blues), 800 px JPEG. Also added as the Person image in structured data. `index.md` updated in the same commit.
+- Proof story: `docs/proof-story-spec.md`, a drawn story of the Southside Drops concept (a joke turned into a brand concept in 12 hours with AI tools) for under the hero. In review; not built. Decided: it is presented only as a concept that never launched, here and in any demo (Daniel, Dec 10).
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
@@ -212,5 +217,5 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - docs/rebuild-spec.md rewritten Dec 10 to describe the live site (Daniel asked for it to match). The Claude Doc it started from is still on revision 26 (Dec 9); the Dec 9 file is in git history at b11fd18.
 
 ## Open questions for Daniel
-- Founder photo: not planned (Daniel, Dec 10). Bio copy done Dec 10.
+- Founder photo: added Dec 10 (see the copy edits entry). Bio copy done Dec 10.
 - Case-study picks and real results.

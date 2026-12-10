@@ -75,7 +75,7 @@ Never redraw, recolor or rebuild the logo in CSS or text.
 3. Our Approach: four pillars.
 4. What We Do: three cards (V card first), "Start with this" links, closing line.
 5. How We Work: four steps, then the dashboard block linking to /sample-dashboard.
-6. About: "Meet the founder", Daniel's two paragraphs about Dan Vega by name. No photo.
+6. About: "Meet the founder", Daniel's three paragraphs about Dan Vega by name, with his headshot (on `--line` blue, 14 px radius, 1 px `--card-line` border like the cards; 220 px, beside the text from 800 px, above it on phones).
 7. What's Your Idea?: lead form plus "Or write to" email link.
 8. Footer: seal, "Chicago · New York City" place line, email, year.
 

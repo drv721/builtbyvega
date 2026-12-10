@@ -16,7 +16,7 @@ We combine real-world experience with the latest technology to build your behind
 
 - **Partners, not vendors.** We learn how your business runs before we recommend anything. Your goals set the plan, not our tool list.
 - **Results you can see.** Every project starts with your definition of success: more leads, faster replies, hours back in your week. Then we measure against it.
-- **Technology as a tool.** We use AI where it saves time or reaches more customers, and skip it where it doesn't.
+- **Technology as a tool.** AI earns a spot in your business only when it saves time or reaches more customers.
 - **People first.** You get a human touch, and nothing goes out in your name without your OK.
 
 ## What We Do
@@ -46,15 +46,17 @@ Four steps, no surprises.
 1. **A conversation.** We learn your business and where the work piles up.
 2. **A plan in writing.** Scope and timeline, agreed before any work starts.
 3. **The build.** Tested on real situations before it goes live.
-4. **The relationship.** We keep improving it as your business grows.
+4. **The relationship.** Your success is vital to our mission, so our work evolves to meet the needs of your growing business.
 
-**You see every step.** Every client gets a private dashboard that shows where each project stands, what's next and what needs your OK. See a sample dashboard: https://builtbyvega.com/sample-dashboard
+**You see every step.** Every client receives a private dashboard detailing each step of the project: where it stands, what's next and what needs your OK. See a sample dashboard: https://builtbyvega.com/sample-dashboard
 
 ## Meet the founder
 
 Dan Vega is a career marketer, specializing in branding, marketing, partnerships, customer acquisition & social impact. Combining his decades of experience with the latest tools and resources, Dan builds programs and campaigns that just make sense.
 
 A native of NYC, Dan now calls Chicago home and is devoted to allowing small business owners and nonprofits to focus on what they do best, serving their communities.
+
+In his spare time, Dan is a passionate NY Mets fan, sharing his thoughts and opinions on his [Substack](https://substack.com/@metboogie).
 
 ## What's Your Idea?
 
