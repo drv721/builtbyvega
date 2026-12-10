@@ -162,6 +162,11 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Daniel: "words wall to wall, too busy."** Below 600 px: side margins 28 px (were 20), body text 16 px, hero headline 48 px, section headings 32 px, card titles and closing lines a step smaller, 80 px between sections and 40 px between pillars and steps. Form fields keep 16 px text so iPhone Safari does not zoom in on them. Our Approach heading stays one sentence per line down to 320 px.
 - **Structured data:** the Person name is now "Dan Vega", matching his bio.
 
+### 2026-12-10 (header seal center, pillar color)
+- Header seal on phones: the ring now turns around the seal's center point set inside the SVG (a wrapper group moved to 60,60), not a box the browser works out. iPhone Safari measured that box differently, which made the ring wobble around the V. Checked in Chromium only; WebKit is not installed here, so Daniel confirms on his iPhone.
+- Note: in the master files (brand/logo) the V's outline sits about 4.5 units right of the seal's center (out of 120), and more in the mark. Left as is, since brand files are locked. If Daniel wants it optically centered, change it in the master files first.
+- Our Approach pillar headings (Partners, not vendors and the rest) are `--beige`.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
