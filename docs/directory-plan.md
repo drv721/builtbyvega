@@ -33,7 +33,7 @@ Do batch 1 first; each batch is about an afternoon. Before each one, open the si
 2. LinkedIn company page for Built by Vega, linked from Dan's profile.
 3. Bing Places for Business (bingplaces.com): can import from Google Business Profile once that is verified.
 4. Apple Business Connect (businessconnect.apple.com): feeds Apple Maps and Siri.
-5. Crunchbase (crunchbase.com): free company profile. AI tools read it often.
+5. Crunchbase (crunchbase.com): skipped Dec 10. Sign-up led only to paid plans, and a paid plan is not worth it for a local service business.
 
 **Batch 2: agency directories (where "marketing agency Chicago" answers come from)**
 6. Clutch (clutch.co): free profile. Ranks by client reviews, so list now and ask the first client for a review later.
