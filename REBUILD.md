@@ -155,6 +155,9 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Less cramped on phones (layout review with the Impeccable skill; its layout scan found nothing mechanical, the fix is structural):** header logo 56 px tall and header 81 px (was 92), cards 20 px side padding, the contact form no longer sits inside a second box, and the dashboard preview drops its icon rail and stacks its three project cards.
 - **TURNSTILE_SECRET:** Cloudflare shows no secrets on the builtbyvega Worker (checked Dec 10). The form will refuse every lead until it is added.
 
+### 2026-12-10 (founder copy)
+- **Meet the founder:** Daniel's own copy replaces the draft and its "Draft" marker, split into two paragraphs (career, then NYC to Chicago and who he serves). Words unchanged.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
