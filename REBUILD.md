@@ -175,7 +175,7 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Daniel: "go live".** `rebuild` was fast-forwarded into `main` (9eb6a87). Workers Builds deployed it to production at 01:30 UTC (version bcf61689), replacing the Aug 10 page. Bindings DB, LEAD_EMAIL and LEAD_TO are on it.
 - Daniel added `TURNSTILE_SECRET` as a secret for Production and Previews in the dashboard (01:37 UTC, version 6e94b67a). Confirmed through the API.
 - Test lead sent by Daniel at 01:38 UTC: saved in D1 (lead 1) and the email arrived.
-- Thank-you card: "We have your message." is now "We'll be in contact shortly." (Daniel). This also settles phase 4 audit note 2.
+- Thank-you card: "We have your message." is now "We'll be in contact soon." (Daniel). This also settles phase 4 audit note 2.
 
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
