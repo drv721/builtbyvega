@@ -203,5 +203,5 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - docs/rebuild-spec.md has an "As launched" section; the Claude Doc it copies is still on its Dec 9 revision.
 
 ## Open questions for Daniel
-- Founder photo (bio copy done Dec 10).
+- Founder photo: not planned (Daniel, Dec 10). Bio copy done Dec 10.
 - Case-study picks and real results.
