@@ -147,7 +147,8 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Our Approach subhead:** breaks after "technology" from 700 px up.
 - **V card:** the first sentence sits on its own line from 700 px up; the rest wraps evenly.
 - **Closing line:** "You make the calls." upright, "We do the work." stays italic.
-- **Open:** options sent to Daniel for "Three ways we take work off your plate." and the About heading "The person behind the work".
+- **About heading (Daniel):** "Meet the founder" replaces "The person behind the work", so the page stays "we" throughout.
+- **Open:** options sent to Daniel for "Three ways we take work off your plate."
 
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
