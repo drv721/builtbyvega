@@ -140,7 +140,7 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Wraps:** the hero's second line runs two lines on laptops (was three). Our Approach heading is one sentence per line from 700 px up, and its subhead wraps to the heading's width, with "behind-the-scenes" kept whole. "Three ways we take work off your plate." fits on one line from tablets up.
 - **Copy:** "V is the AI assistant we build into your business." Growth card title "Marketing & partnership strategy".
 - **Sign-off:** "Built by Vega. Run by V." is no longer italic; "Vega" stays italic to match the wordmark, V stays upright.
-- **Open:** the Brand card's "and make sure customers can find you." Options sent to Daniel; unchanged until he picks.
+- **Brand card (Daniel picked option 1):** "We design your brand identity, online and offline, and put it everywhere your customers are already looking."
 
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
