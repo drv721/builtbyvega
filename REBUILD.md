@@ -166,6 +166,7 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - Header seal on phones: the ring now turns around the seal's center point set inside the SVG (a wrapper group moved to 60,60), not a box the browser works out. iPhone Safari measured that box differently, which made the ring wobble around the V. Checked in Chromium only; WebKit is not installed here, so Daniel confirms on his iPhone.
 - Note: in the master files (brand/logo) the V's outline sits about 4.5 units right of the seal's center (out of 120), and more in the mark. Left as is, since brand files are locked. If Daniel wants it optically centered, change it in the master files first.
 - Our Approach pillar headings (Partners, not vendors and the rest) are `--beige`.
+- The lines between the Our Approach pillars and the How We Work steps are now `--card-line` (the card border color), not `--beige`, so they separate without competing with the headings. tokens.css still describes beige as the pillar rule color; that comment is in the locked brand file and was left as is.
 
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup

@@ -17,7 +17,7 @@ One theme. There is no light mode, no dark mode and no toggle (Daniel: "blue wil
 | `--text` | #F1EADF | body and headings |
 | `--muted` | #A9B4C6 | secondary text |
 | `--accent` | #E48A6E | labels, italic words, step numbers, links, place line, focus ring |
-| `--beige` | #DAC9A6 | rules above pillars and steps, Our Approach pillar headings, tag outlines, arrow button ring, V card top rule |
+| `--beige` | #DAC9A6 | Our Approach pillar headings, tag outlines, arrow button ring, V card top rule |
 | `--button` | #994639 | button fill |
 | `--on-button` | #F1EADF | button text |
 | `--email` | #8AB4F8 | email links |
@@ -64,7 +64,7 @@ Never redraw, recolor or rebuild the logo in CSS or text.
 - Buttons: pill, `--button` fill, `--on-button` text, Instrument Sans. Main label everywhere: "What's Your Idea?" (with the question mark, Daniel Dec 9).
 - Arrow button: 52 px circle, `--beige` ring, down arrow, goes to Our Approach.
 - Cards: outline only, `--card-line` border, rounded corners; the V card adds a 3 px `--beige` top rule.
-- Pillars and steps: a `--beige` rule on top, mono accent number or label. The four Our Approach pillar headings are `--beige` to break up the white (Daniel, Dec 10).
+- Pillars and steps: a `--card-line` rule on top (was `--beige` until Daniel asked for quieter lines, Dec 10), mono accent number or label. The four Our Approach pillar headings are `--beige` to break up the white (Daniel, Dec 10).
 - Tags ("Sample"): mono, `--beige` outline.
 - Links: accent with underline; email links in `--email`. Never color alone.
 - Rules: 1 px `--line`. Section dividers are drafting dimension lines (a hairline with end ticks).
