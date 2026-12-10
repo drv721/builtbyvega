@@ -189,7 +189,7 @@ main:focus { outline: none; }
 /* Hero */
 .hero { position: relative; overflow: hidden; padding: clamp(56px, 11vw, 128px) 0 clamp(64px, 10vw, 128px); }
 .hero-inner { position: relative; }
-.hero h1 { position: relative; z-index: 1; font-size: clamp(3.5rem, 12vw, 8rem); line-height: .95; letter-spacing: -0.02em; }
+.hero h1 { position: relative; z-index: 1; width: fit-content; max-width: 100%; font-size: clamp(3.5rem, 12vw, 8rem); line-height: .95; letter-spacing: -0.02em; }
 .hero h1 em { font-style: italic; color: var(--accent); }
 .hero-body { position: relative; z-index: 1; margin-top: clamp(28px, 4vw, 40px); }
 .lede { max-width: 36ch; font-size: clamp(1.1875rem, 2.3vw, 1.5rem); line-height: 1.45; }
@@ -674,9 +674,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     var bottom = Math.max.apply(null, acts.map(function (l) { return l.bottom; }));
     var cx = (end - hb.left + W) / 2;
     var cy = (top + bottom) / 2 - hb.top;
+    // The guide line under the headline ends just past "activated."; keep the coin clear of it too.
+    var hr = document.getElementById('hero-title').getBoundingClientRect();
+    var guide = { top: hr.bottom - 2, bottom: hr.bottom + 2, right: hr.right + 40 };
     var r = Math.min(MAX_D / 2, W - cx - 16);
     for (var pass = 0; pass < 3; pass++) {
-      texts.forEach(function (t) {
+      texts.concat([guide]).forEach(function (t) {
         var top = t.top - hb.top, bottom = t.bottom - hb.top, right = t.right - hb.left;
         if (bottom > cy - r - GAP && top < cy + r + GAP && right + GAP > cx - r) r = Math.min(r, cx - right - GAP);
       });

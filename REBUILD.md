@@ -133,6 +133,9 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - **Dashboard preview on the home page:** now a small window of /sample-dashboard: icon rail, "Harbor Street Bakery", the "Needs your OK" strip with one item, and the three project cards with stage dots and labels. Still tagged "Sample", still links to the full sample. Screen readers hear one description of it, since it is a picture of the page, not a working copy.
 - docs/rebuild-spec.md still has the older Our Approach lines; the page follows Daniel's newer words.
 
+### 2026-12-10 (hero guide line)
+- **The line under the headline no longer runs through the coin (Daniel):** it now ends just past "activated." (40 px overshoot, like the other drafting lines), and the coin keeps clear of it. Coin centering is unchanged. Side effect: on tablets around 768 px there is no longer room beside the text, so the coin sits below it there, as on phones.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
