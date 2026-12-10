@@ -187,6 +187,9 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 ### 2026-12-10 (structured data)
 - JSON-LD expanded with the schema skill: WebSite, Organization (description, email, areas served, three services as Service offers), Person (Founder, bio). Every text value is copied word for word from the visible page and checked by script. Not added: LocalBusiness or ProfessionalService (Google wants a street address, which the site does not show), sameAs (no profile links on the page yet; add LinkedIn when Daniel wants it linked), ratings and reviews (none exist). axe: 0 violations on the home page.
 
+### 2026-12-10 (directory plan)
+- `docs/directory-plan.md` and `docs/directory-tracker.csv`, made with the directory-submissions skill and adapted for a services business: three batches (foundations: Google Business Profile, LinkedIn, Bing Places, Apple Business Connect, Crunchbase; agency directories: Clutch, UpCity, DesignRush, Sortlist; local directories), a listing kit and copy at each length, all from site copy. Daniel submits; recommended as a service-area business with the address hidden. Gaps flagged, not filled: privacy policy, founding year, reviews.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
