@@ -381,7 +381,7 @@ html.js .draft-rule:not(.is-drawn)::after { opacity: 0; }
 /* Proof story: a story player. One frame; each part is drawn by a pencil, then the renders arrive. */
 .player { position: relative; border: 1px solid var(--card-line); border-radius: 16px; padding: clamp(16px, 3vw, 28px); }
 .slides { list-style: none; margin: 0; padding: 0; display: grid; }
-.slide { grid-area: 1 / 1; display: grid; gap: 18px; align-content: start; }
+.slide { grid-area: 1 / 1; display: grid; gap: 28px; align-content: center; }
 html.js .slide { visibility: hidden; opacity: 0; transform: translateX(24px); transition: opacity .4s cubic-bezier(.2,.7,.2,1), transform .4s cubic-bezier(.2,.7,.2,1), visibility 0s .4s; }
 html.js .slide.is-current { visibility: visible; opacity: 1; transform: none; transition: opacity .4s cubic-bezier(.2,.7,.2,1), transform .4s cubic-bezier(.2,.7,.2,1), visibility 0s; }
 html.js .slide.is-left { transform: translateX(-24px); }
@@ -678,7 +678,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     <div class="wrap">
       <div class="section-head">
         <p class="label">Proof of concept</p>
-        <h2 id="proof-title">From a joke <span class="nowrap-lg">to a brand concept in 12&nbsp;hours.</span></h2>
+        <h2 id="proof-title">From a random text <span class="nowrap-lg">to a brand concept in 12&nbsp;hours.</span></h2>
         <p>Ideas don't wait for a meeting. This one started in a hospital waiting room.</p>
       </div>
       <div class="player" id="player" role="region" aria-roledescription="carousel" aria-label="The Southside Drops story">
@@ -689,10 +689,10 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
               
             </div>
             <div class="slide-text">
-              <p class="beat-stamp">01 · 11:31 PM · The Bronx</p>
+              <p class="beat-stamp">01 · 11:31 AM · The Bronx</p>
               <h3>A ballgame on mute.</h3>
               
-              <p class="slide-line">A broadcaster gave a new player a nickname, and a friend in Pennsylvania texted: &ldquo;We should trademark Southside Shogun.&rdquo; He was joking. Probably.</p>
+              <p class="slide-line">A broadcaster gave a new player a nickname, and a friend in Pennsylvania texted: &ldquo;We should trademark Southside Shogun.&rdquo; He was kidding. Probably.</p>
               
             </div>
           </li>

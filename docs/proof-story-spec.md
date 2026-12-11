@@ -31,14 +31,14 @@ Inspired by Daniel's hand-drawn explainer video (9 slides), not a copy of it.
 The section heading and label:
 
 - Label: `Proof`
-- Heading: **From a joke to a brand concept in 12 hours.**
+- Heading: **From a random text to a brand concept in 12 hours.**
 - Line: "Ideas don't wait for a meeting. This one started in a hospital waiting room."
 
 Then five beats. Each one has a time stamp label, a short heading, a line or two of text, and a drawing.
 
-**1. 11:31 PM · The Bronx**
+**1. 11:31 AM · The Bronx**
 - Heading: *A ballgame on mute.*
-- Text: "A broadcaster gave a new player a nickname, and a friend in Pennsylvania texted: "We should trademark Southside Shogun." He was joking. Probably."
+- Text: "A broadcaster gave a new player a nickname, and a friend in Pennsylvania texted: "We should trademark Southside Shogun." He was kidding. Probably."
 - Drawing: a wall clock at 11:31 and a phone with a text bubble.
 
 **2. 15 minutes**
@@ -121,7 +121,7 @@ Each shown render is resized to about 800 px wide and saved as WebP (roughly 60 
 
 Daniel asked for it to play like a video or slideshow when people scroll to it, with the renders moving along with the narration and a pencil drawing in real time, and with no cuts to the story (45 to 60 seconds is fine).
 
-1. **11:31 PM · The Bronx.** Clock and phone drawn.
+1. **11:31 AM · The Bronx.** Clock and phone drawn.
 2. **15 minutes.** Four concept tiles drawn.
 3. **The handoff.** A sketch, then the Shogun tee, hoodie, jersey (Firefly) and Shinobi snapback (Leonardo) arrive with tool tags.
 4. **Not in the brief.** The pencil draws the bomber, the Sakura Bomber render wipes in over it, then the women's kimono jacket (Leonardo) and men's kimono jersey (Firefly).
@@ -140,4 +140,4 @@ Every word of the beats is real HTML text. Inactive slides are hidden from scree
 3. Gemini did the final pass on one design.
 4. The friend is quoted without a name.
 5. Show as many renders as possible, in an interactive element.
-6. Heading: "From a joke to a brand concept in 12 hours."
+6. Heading: "From a random text to a brand concept in 12 hours."

@@ -8,11 +8,11 @@ The same words as https://builtbyvega.com/, in plain text.
 
 You have the idea, we bring it to life. Whether it's a new product or service, a community project or the next chapter of a business you already run.
 
-## Proof of concept: From a joke to a brand concept in 12 hours.
+## Proof of concept: From a random text to a brand concept in 12 hours.
 
 Ideas don't wait for a meeting. This one started in a hospital waiting room.
 
-1. **11:31 PM, The Bronx. A ballgame on mute.** A broadcaster gave a new player a nickname, and a friend in Pennsylvania texted: "We should trademark Southside Shogun." He was joking. Probably.
+1. **11:31 AM, The Bronx. A ballgame on mute.** A broadcaster gave a new player a nickname, and a friend in Pennsylvania texted: "We should trademark Southside Shogun." He was kidding. Probably.
 2. **15 minutes. One prompt. Four pieces of concept art.** Dan asked ChatGPT for a few designs. Fifteen minutes later, the friend wrote back: "BRO. This is actually REAL." That text is when a joke became a thought experiment.
 3. **The handoff. Where one tool ran out, another took over.** More products, both colorways, hats, hoodies, jerseys. ChatGPT kept up until it didn't. Claude came in, not for the images but for the thinking.
 4. **Not in the brief. The best idea came out of the conversation.** A silk bomber jacket: 80s ballpark satin meets the Japanese sukajan. Nobody asked for it. It came out of talking the idea through.
