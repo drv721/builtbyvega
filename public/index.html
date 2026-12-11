@@ -1073,6 +1073,14 @@ a.status:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 }
 /* Phones: the stamp lives in the footer only */
 .hero-kicker { display: none; }
+/* Phones: the contents and footer fill the second screen exactly (header and footer heights set by the script) */
+@media (max-width: 959px) {
+  .index { display: flex; flex-direction: column; min-height: calc(100lvh - var(--hdr-h, 84px) - var(--foot-h, 180px)); }
+  .index-row { flex: 1; display: flex; flex-direction: column; padding-top: 0; padding-bottom: 0; }
+  .tiles { flex: 1; display: flex; flex-direction: column; }
+  .tiles li { flex: 1; display: flex; }
+  .tiles li .tile { flex: 1; align-items: center; align-content: center; }
+}
 </style>
 </head>
 <body>
@@ -1613,6 +1621,18 @@ a.status:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
     var mq = matchMedia('(prefers-color-scheme: dark)');
     var follow = function (e) { var saved; try { saved = localStorage.getItem('bbv-theme'); } catch (x) {} if (!saved) apply(e.matches ? 'dark' : 'light'); };
     if (mq.addEventListener) mq.addEventListener('change', follow);
+  })();
+
+  // Phones: measure the sticky top bar and the footer so the contents fill the second screen
+  (function () {
+    var hdr = document.getElementById('site-header'), foot = document.querySelector('.site-footer');
+    if (!hdr || !foot) return;
+    function size() {
+      root.style.setProperty('--hdr-h', hdr.offsetHeight + 'px');
+      root.style.setProperty('--foot-h', foot.offsetHeight + 'px');
+    }
+    size(); window.addEventListener('resize', size);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
   })();
 
   // One-screen preview: each section lives in a panel (a native dialog) over the landing screen.

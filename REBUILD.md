@@ -275,3 +275,4 @@ No copy changed, so index.md and llms.txt are unchanged.
 - About card: "Close ×" sits where Next is on the other cards (phones and desktop).
 - Phones: the top bar stays at the top while the page scrolls.
 - Phones: the "Taking new projects" stamp is out of the hero; it lives in the footer only (Daniel, Dec 11).
+- Phones: the contents rows and footer now fill exactly one screen below the hero; the rows grow to fit each phone (Daniel, Dec 11). The script measures the top bar and footer heights for this.
