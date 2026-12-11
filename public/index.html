@@ -400,6 +400,7 @@ html:not(.js) .slide + .slide { margin-top: 32px; padding-top: 32px; border-top:
 html.js .shot { opacity: 0; transform: scale(.97); transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
 html.js .wipe { transition: opacity .7s ease; }
 html.js .shot.is-on { opacity: 1; transform: none; }
+html.js .slide:not(.is-current) .shot, html.js .slide:not(.is-current) .wipe { transition: none; }
 html.js .wipe img { clip-path: inset(0 calc(100% - var(--wipe, 0%)) 0 0); }
 html.js .wipe figcaption { opacity: 0; transition: opacity .3s; }
 html.js .wipe.is-done figcaption { opacity: 1; }
@@ -1225,6 +1226,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       cur = i;
       var el = parts[i].el;
       el.classList.remove('is-left');
+      paint(i, 0); void el.offsetWidth;
       if (dir < 0) { el.classList.add('is-left'); void el.offsetWidth; el.classList.remove('is-left'); }
       el.classList.add('is-current');
       el.removeAttribute('aria-hidden');
@@ -1262,7 +1264,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     }
     function go(i, byUser) {
       if (i < 0 || i >= parts.length || i === cur) return;
-      paint(cur, Infinity);
       show(i, i > cur ? 1 : -1);
       ended = false;
       if (byUser && !playing) { paint(cur, Infinity); setState(); }
