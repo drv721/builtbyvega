@@ -1,6 +1,6 @@
 # Proof story spec: Southside Drops
 
-> Draft 3, Dec 10, 2026. Daniel's answers to draft 1 and the handoff notes from the original Claude chat (`murakami_chat.md`, supplied by Daniel) are folded in. Built on the `rebuild` branch Dec 11 for preview; not live. Facts come only from the Southside Drops concept page (repo `drv721/murakami`, `index.html`, Aug 2026), that handoff, and Daniel. Anything marked **Daniel to confirm** stays out until he says yes.
+> Draft 3, Dec 10, 2026. Daniel's answers to draft 1 and the handoff notes from the original Claude chat (`murakami_chat.md`, supplied by Daniel) are folded in. Built on the `rebuild` branch Dec 11 as a story player for preview; not live. Facts come only from the Southside Drops concept page (repo `drv721/murakami`, `index.html`, Aug 2026), that handoff, and Daniel. Anything marked **Daniel to confirm** stays out until he says yes.
 
 ## Why
 
@@ -22,8 +22,8 @@ Inspired by Daniel's hand-drawn explainer video (9 slides), not a copy of it.
 - **Drawings:** simple line drawings as inline SVG in the site's own colors. Lines in `--text`, one highlight per beat in `--accent`, thin strokes. No cream background, no navy and orange, no handwriting font.
 - **Type:** headings in Instrument Serif, body in Instrument Sans, small labels and numbers in JetBrains Mono. All colors come from `tokens.css`.
 - **Format:** real text on the page, so Google, AI tools and screen readers can read every word. No video and no images of text.
-- **Layout:** one beat per row. On phones each beat stacks as drawing, then text, then a thin rule. From 900 px up, the drawing and text sit side by side.
-- **Motion:** each drawing draws itself once, as its line strokes reveal when the beat scrolls into view (about 1.2 s). Text fades in after it. With reduced motion on, everything shows complete and still. No scroll-jacking and no autoplay carousel.
+- **Layout:** a story player, one frame about one phone screen tall (decided Dec 11, replacing the stacked beats after Daniel found them far too long on mobile). Seven slides stack in the same frame, so the frame keeps the height of the tallest. On phones each slide is drawing, then text; from 900 px up they sit side by side. Under the frame: the tools line and the "not final art" caption.
+- **Motion:** the player starts when it is mostly on screen and plays once, about 65 seconds, then stops on the last slide with a Replay button. On each slide a small pencil draws the line drawing in real time, the stamp, heading and line follow, and the renders arrive with the words they belong to (the Sakura Bomber wipes in over its own sketch). Controls: back, pause or play, next, and seven progress dots. A tap on the slide pauses it; a sideways swipe moves between slides. It pauses when scrolled away or when the tab is hidden. With reduced motion on, there is no autoplay and no pencil: each slide shows complete, and the buttons move between them.
 - **Weight:** no new libraries. Plain CSS and a few lines of JS.
 
 ## Words
@@ -117,18 +117,19 @@ The handoff confirms 11 AI product renders (renders 03 to 24 in the repo) plus t
 
 Each shown render is resized to about 800 px wide and saved as WebP (roughly 60 to 120 KB each), lazy loaded, with alt text naming the product. The files go in `public/images/southside/`.
 
-## Interactive element (decided Dec 10: flip cards plus one slider)
+## Story player (decided Dec 11, replaces the flip cards and slider)
 
-**Flip cards for the collection.** Each render sits behind a line drawing of the same piece, in the site's colors. Tapping (or pressing Enter or Space) flips the card from sketch to render, with the same flip as the header coin. Tapping again flips it back.
-- Layout: a grid of 2 across on phones, 3 at 700 px, 5 at 1100 px. Cards are outlined with `--card-line`, no fill, 14 px corners.
-- Each card is a real `button` with `aria-pressed`. Its label names the product, for example "Show the render: Sakura Bomber". The alt text names the product and says "AI concept render".
-- A small mono label on each card: the concept and the tool, for example "Cherry Blossom · Leonardo".
-- With reduced motion on, the card swaps without spinning.
-- Renders load lazily, only when the grid is near the screen.
+Daniel asked for it to play like a video or slideshow when people scroll to it, with the renders moving along with the narration and a pencil drawing in real time, and with no cuts to the story (45 to 60 seconds is fine).
 
-**One slider on the Sakura Bomber in beat 4.** A drag handle wipes from the sketch to the render. On phones it works by touch drag; on desktop by drag or the arrow keys (it is a real range input, so screen readers read it). It starts at 50 percent. With reduced motion on, it still works, with no animation.
+1. **11:31 PM · The Bronx.** Clock and phone drawn.
+2. **15 minutes.** Four concept tiles drawn.
+3. **The handoff.** A sketch, then the Shogun tee, hoodie, jersey (Firefly) and Shinobi snapback (Leonardo) arrive with tool tags.
+4. **Not in the brief.** The pencil draws the bomber, the Sakura Bomber render wipes in over it, then the women's kimono jacket (Leonardo) and men's kimono jersey (Firefly).
+5. **What AI got wrong.** Merciless tee (Leonardo) and sling bag (ChatGPT, Dan's direction).
+6. **The tally.** Tally marks drawn, numbers count up (12, 5, 11, $0), the $0 note, then the transit tee (Gemini).
+7. **The point.** A lightbulb drawn, the close and the "What's Your Idea?" button.
 
-**Drawings.** Each card's sketch is a simple inline SVG drawn for this section: hat, tee, hoodie, jersey, jacket, robe, shirt, bag. The same shape is reused where products match, so the set stays small.
+Every word of the beats is real HTML text. Inactive slides are hidden from screen readers and the keyboard. Each render card names the product and the tool.
 
 ## Decided (Daniel, Dec 10)
 

@@ -198,6 +198,9 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 ### 2026-12-11 (proof story, preview)
 - Built the proof story from `docs/proof-story-spec.md` on the branch: section `#proof` under the hero (hero arrow now points to it), five drawn beats that draw in on scroll, a sketch-to-render slider on the Sakura Bomber, a tally, ten flip cards (sketch to render) with product, concept and tool, the "not final art" caption, and the close. Renders are WebP in `public/images/southside/` (about 210 KB total). `index.md` updated. Checks: axe clean, no overflow at 320 px, reduced motion swaps without spinning, slider works by keyboard. Pushed as a preview version for Daniel to try on his iPhone; not deployed.
 
+### 2026-12-11 (proof story, story player)
+- Daniel found the stacked version far too long on phones and asked for it to play like a slideshow when scrolled to, with the renders moving with the narration and a pencil drawing in real time, keeping the whole story (45 to 60 seconds is fine). Rebuilt `#proof` as one frame with seven slides that plays once (about 65 s), then shows Replay. Pause, back, next, dots, tap to pause, swipe. Pauses when off screen or when the tab is hidden. Reduced motion: no autoplay, no pencil, complete slides. Flip cards and slider removed. Each render now shows the tool that made it, and `index.md` lists the same. Checks: axe clean, no sideways scroll at 320 px, iPhone 13 and 1440 px, keyboard and swipe work. Not pushed yet.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
