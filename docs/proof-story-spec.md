@@ -22,7 +22,7 @@ Inspired by Daniel's hand-drawn explainer video (9 slides), not a copy of it.
 - **Drawings:** simple line drawings as inline SVG in the site's own colors. Lines in `--text`, one highlight per beat in `--accent`, thin strokes. No cream background, no navy and orange, no handwriting font.
 - **Type:** headings in Instrument Serif, body in Instrument Sans, small labels and numbers in JetBrains Mono. All colors come from `tokens.css`.
 - **Format:** real text on the page, so Google, AI tools and screen readers can read every word. No video and no images of text.
-- **Layout:** a story player, one frame about one phone screen tall (decided Dec 11, replacing the stacked beats after Daniel found them far too long on mobile). Seven slides stack in the same frame, so the frame keeps the height of the tallest. On phones each slide is drawing, then text; from 900 px up they sit side by side. Under the frame: the tools line and the "not final art" caption.
+- **Layout:** a story player, one frame about one phone screen tall (decided Dec 11, replacing the stacked beats after Daniel found them far too long on mobile). Seven slides stack in the same frame, so the frame keeps the height of the tallest. On phones each slide is drawing, then text; from 900 px up they sit side by side. Under the frame: the "not final art" caption.
 - **Motion:** the player starts when it is mostly on screen and plays once, about 73 seconds, then stops on the last slide with a Replay button. On each slide a small pencil draws the line drawing in real time, the stamp, heading and line follow, and the renders arrive with the words they belong to (the Sakura Bomber wipes in over its own sketch). Controls: back, pause or play, next, and seven progress dots. A tap on the slide pauses it; a sideways swipe moves between slides. It pauses when scrolled away or when the tab is hidden. With reduced motion on, there is no autoplay and no pencil: each slide shows complete, and the buttons move between them.
 - **Weight:** no new libraries. Plain CSS and a few lines of JS.
 
@@ -48,7 +48,7 @@ Then five beats. Each one has a time stamp label, a short heading, a line or two
 
 **3. The handoff**
 - Heading: *Where one tool ran out, another took over.*
-- Text: "More products, both colorways, hats, hoodies, jerseys. ChatGPT kept up until it didn't. Claude came in, not for the images but for the thinking."
+- Text: "More products, both colorways, hats, hoodies, jerseys. ChatGPT kept up until it didn't. Claude came in, not for the images but for the thinking. It even suggested Firefly and Leonardo, image tools Dan hadn't heard of."
 - Drawing: a stack of blank slides with an arrow to a conversation.
 
 **4. Not in the brief**
@@ -64,7 +64,7 @@ Then five beats. Each one has a time stamp label, a short heading, a line or two
 **6. The tally**
 - Heading: *What one session made.*
 - Numbers, set large in JetBrains Mono with drawn tally marks: **12** hours · **5** concept lines · **11** AI renders · **$0** in new spend, with a small note: "using the ChatGPT and Claude plans we already had."
-- Tools line: "ChatGPT for the spark. Claude for strategy, the deck and the code. Adobe Firefly and Leonardo for most of the renders. Gemini for the transit tee. ChatGPT again for the sling bag, built over several rounds of Dan's direction. Dan hadn't heard of Firefly or Leonardo before that night. Claude suggested them."
+- Tools line: removed Dec 11 (each render names its tool; the one new fact, that Claude suggested Firefly and Leonardo, moved into beat 3).
 - Below the numbers, one plain line on scope: "Five concept lines, each with its own colors, products and drop date."
 
 Close:
