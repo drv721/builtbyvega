@@ -52,7 +52,7 @@ We design your brand identity, online and offline, and put it everywhere your cu
 
 For a growing business or a community project, we find where your people are, then build the campaigns and partnerships that bring them to you.
 
-You make the calls. We do the work.
+You decide. We do the work.
 
 ## How We Work
 

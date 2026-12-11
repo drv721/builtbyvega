@@ -205,6 +205,8 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - Daniel: the site took too much space and lacked the heritage feel. Section spacing cut about 40% (desktop 120 to 76 px max, phones 80 to 52 px), each section label numbered in italic serif ("No. 1" to "No. 6"), process steps and approach points become ledger rows on phones. Replaces "generous space" in DESIGN.md and CLAUDE.md. Phone page 11.7 to 10.8 screens, desktop 7.4 to 6.7. Next candidates: smaller dashboard preview and tighter service cards on phones.
 - Proof story: tools note under the player removed (each render names its tool); Claude's tool suggestion moved into beat 3. Sakura Bomber holds 3.2 s; slide 5 now sketches the sling bag and wipes the render over it; pencil draws for the whole slide when no render follows; each slide starts empty so no render shows through a change.
 
+- Captions moved under each render (nothing covers a product). Tagline moved out of What We Do into its own ruled band before How We Work, and reworded to "You decide. We do the work." (Daniel: "calls" read as phone calls). Directory listings already submitted still say "You make the calls"; update them when next editing a listing. Dashboard preview on phones: no icon rail, project cards as single rows.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
