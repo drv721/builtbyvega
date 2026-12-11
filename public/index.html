@@ -735,21 +735,138 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .idea-row:focus-within { box-shadow: 0 1px 0 0 var(--accent); }
 .idea-row button { flex: none; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--accent); font: 600 1rem/1 var(--font-body); cursor: pointer; }
 .hero { padding-bottom: clamp(24px, 4vh, 48px); }
-#services .services-grid .service-v .signoff { font-size: 1.125rem; }
 @media (min-width: 960px) {
-  html.idea-in-view .site-header .nav .btn { visibility: hidden; }
   .hero h1 { font-size: clamp(4.5rem, min(9vw, calc((100svh - 470px) / 1.75)), 9rem); }
-  #services { padding: clamp(20px, 3vh, 36px) 0 clamp(40px, 5vw, 64px); }
-  #services .section-head h2 { grid-column: 1; grid-row: 2; font: 400 1.125rem/1.3 var(--font-display); color: var(--muted); margin: 10px 0 0; max-width: 14ch; }
-  #services .sec-label { grid-row: 1; }
-  #services .services-grid { grid-column: 2; grid-row: 1 / span 3; }
-  #services .services-grid .card { padding-top: 20px; padding-bottom: 22px; }
-  #services .service h3 { font-size: 1.375rem; margin: 8px 0 8px; }
-  #services .service p:not(.label):not(.signoff) { font-size: .9375rem; line-height: 1.5; }
-  #services .start-with { margin-top: 8px; }
-  #services .start-with a { min-height: 32px; }
-  #services .service-v { gap: 10px; }
-  #services .signoff { padding-left: 12px; }
+}
+
+/* ===== One-screen preview (Dec 11, 2026): the landing fits one screen like the April 20 page; the sections
+   open as panels from the Contents row. Desktop: no page scroll. Phones: a short contents page, panels as full sheets. ===== */
+.site-header { position: relative; }
+.header-row { flex-wrap: nowrap !important; gap: clamp(12px, 2vw, 28px); }
+.head-status { display: none; margin: 0 0 0 auto; gap: 24px; font: 500 .6875rem/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.head-status .status::before, .hero-kicker .status::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }
+.head-about { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--text); text-decoration: none; font: 500 .75rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+html.js .site-header .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--beige); border-radius: 2px; background: transparent; color: var(--text); cursor: pointer; }
+.site-header .nav { position: absolute; z-index: 60; top: 100%; right: clamp(20px, 4vw, 48px); width: min(340px, calc(100vw - 40px)); }
+html.js .site-header .nav { display: none; }
+html.js .site-header .nav.is-open { display: block; padding: 8px 0 12px; background: var(--bg); border: 1px solid var(--card-line); }
+.site-header .nav ul { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+.site-header .nav a:not(.btn) { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 0 20px; border-bottom: 1px solid var(--line); font: 400 1.25rem/1 var(--font-display); letter-spacing: 0; text-transform: none; }
+.site-header .nav .m-n { font: 500 .6875rem/1 var(--font-mono); letter-spacing: .1em; color: var(--accent); width: 1.6em; }
+.site-header .nav .btn { margin: 12px 20px 0; width: auto; visibility: visible; }
+.hero-kicker { margin: 0 0 14px; font: 500 .6875rem/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.hero { padding: clamp(20px, 4vh, 56px) 0 clamp(20px, 3vh, 40px); }
+.site-footer .draft-rule { display: none; }
+
+/* Contents row */
+.index { border-top: 1px solid var(--line); }
+.index-row { display: grid; gap: 12px; padding-top: 16px; padding-bottom: 8px; }
+.index-sub { margin: 4px 0 0; font: 500 .6875rem/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.tiles { list-style: none; margin: 0; padding: 0; }
+.tile { position: relative; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; column-gap: 8px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--card-line); color: var(--text); text-decoration: none; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.tiles li:first-child .tile { border-top: 1px solid var(--card-line); }
+.tile-n { font: 500 .75rem/1 var(--font-mono); letter-spacing: .1em; color: var(--accent); }
+.tile-t { font: 400 1.5rem/1.1 var(--font-display); }
+.tile-d { grid-column: 2; font-size: .875rem; line-height: 1.45; color: var(--muted); margin-top: 4px; }
+.tile-tag { grid-column: 2; margin-top: 8px; font: 500 .6875rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--beige); }
+.tile-tag::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 8px; border-radius: 50%; background: var(--accent); vertical-align: 2px; }
+.tile-go { grid-column: 3; grid-row: 1; color: var(--accent); font-size: 1.125rem; transition: transform .16s cubic-bezier(.2,.7,.2,1); }
+.tile:active { background: color-mix(in srgb, var(--line) 35%, transparent); }
+@media (hover: hover) and (pointer: fine) { .tile:hover .tile-go { transform: translateX(4px); } .tile:hover .tile-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--accent); } }
+
+/* Panels */
+dialog.panel { padding: 0; border: 0; max-width: none; max-height: none; color: var(--text);
+  background-color: var(--bg); background-image: linear-gradient(to right, color-mix(in srgb, var(--line) 26%, transparent) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+dialog.panel[open] { display: flex; flex-direction: column; }
+dialog.panel::backdrop { background: color-mix(in srgb, var(--bg) 78%, transparent); }
+html.has-panel, html.has-panel body { overflow: hidden; }
+.panel-bar { flex: none; border-bottom: 1px solid var(--line); touch-action: none; }
+.panel-bar-row { position: relative; display: flex; align-items: center; gap: 16px; min-height: 60px; }
+.panel-grip { display: none; }
+.panel-label { margin: 0; font: 500 .75rem/1.3 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.panel-close { margin-left: auto; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--card-line); border-radius: 2px; background: transparent; color: var(--text); cursor: pointer; touch-action: manipulation; }
+.panel-close svg { width: 18px; height: 18px; }
+.panel-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.panel-body > .section:first-child { border-top: 0; }
+.panel-foot { flex: none; border-top: 1px solid var(--line); background: var(--bg); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.panel-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+.panel-next { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); text-decoration: none; font: 500 .75rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.panel-next span { color: var(--accent); }
+.panel-foot .btn { min-height: 44px; padding: 0 18px; font-size: .9375rem; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog.panel { transform: translateY(24px); opacity: 0; transition: transform .32s cubic-bezier(.2,.7,.2,1), opacity .2s ease-out; }
+  dialog.panel.is-in { transform: none; opacity: 1; }
+}
+
+/* Phones and tablets: a short contents page; panels are full-height sheets with the controls at the bottom */
+@media (max-width: 959px) {
+  .head-about { margin-left: auto; }
+  .hero h1 { font-size: clamp(3.5rem, 17vw, 5.5rem); }
+  .hero .lede { font-size: 1rem; }
+  .idea-line { margin-top: 20px; }
+  .idea-head { font-size: .6875rem; }
+  .hero .actions { display: none; }
+  .tile { grid-template-columns: 2rem minmax(0, 1fr) auto; padding: 12px 0; }
+  .tile-t { font-size: 1.3125rem; }
+  .tile-d, .tile-tag { display: none; }
+  dialog.panel { width: 100%; height: 100dvh; margin: 0; inset: 0; }
+  .panel-grip { display: block; position: absolute; left: 50%; top: 6px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--card-line); }
+  .panel-bar-row { min-height: 56px; padding-top: env(safe-area-inset-top, 0px); }
+  .panel-foot-row { min-height: 64px; }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.panel { transform: translateY(100%); opacity: 1; transition: transform .34s cubic-bezier(.2,.7,.2,1); }
+  }
+}
+@media (max-width: 479px) {
+  .hero-kicker { margin-bottom: 10px; }
+  .panel-next { font-size: .6875rem; letter-spacing: .1em; }
+}
+
+/* Desktop: the whole landing fits one screen, like the April page */
+@media (min-width: 960px) {
+  .head-status { display: flex; }
+  .head-about { margin-left: 8px; }
+  .hero-kicker { display: none; }
+  .site-header .nav a:not(.btn) { font-size: 1.25rem; }
+  .index-row { grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); column-gap: clamp(24px, 3vw, 40px); padding-top: 22px; padding-bottom: 22px; }
+  .index-rail { padding-top: 4px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--card-line); border-bottom: 1px solid var(--card-line); }
+  .tiles li .tile, .tiles li:first-child .tile { height: 100%; border: 0; border-left: 1px solid var(--card-line); padding: 18px clamp(16px, 2vw, 28px) 20px; grid-template-columns: minmax(0, 1fr) auto; align-content: start; }
+  .tiles li:first-child .tile { border-left: 0; padding-left: 0; }
+  .tile-n { grid-column: 1; margin-bottom: 10px; }
+  .tile-t { grid-column: 1; font-size: 1.375rem; }
+  .tile-d, .tile-tag { grid-column: 1; }
+  .tile-go { grid-row: 2; grid-column: 2; }
+  dialog.panel { width: min(1240px, calc(100vw - 64px)); height: calc(100svh - 40px); margin: 40px auto 0; border: 1px solid var(--card-line); border-bottom: 0; }
+  .panel-body .wrap { max-width: none; }
+  .site-footer { padding: 10px 0 14px; }
+  .site-footer .footer-row img, .site-footer .place { display: none; }
+  .site-footer .meta { font-size: .8125rem; }
+}
+@media (min-width: 960px) and (min-height: 620px) {
+  html, body { height: 100%; overflow: hidden; }
+  body { display: flex; flex-direction: column; }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .hero { flex: 1; min-height: 0; display: flex; align-items: center; }
+  .hero-inner { width: 100%; }
+  .hero h1 { font-size: clamp(4rem, min(9vw, calc((100svh - 420px) / 1.85)), 9rem); }
+}
+
+/* In a panel the bar carries the number, so the printed "No." is dropped there */
+dialog.panel .sec-label::before { content: none; }
+.site-header .nav a[aria-current] { text-decoration: none; } /* no scroll position to mark on a one-screen page */
+@media (max-width: 959px) {
+  .hero { padding: 18px 0 18px; }
+  .hero h1 { font-size: clamp(3.25rem, 15vw, 5rem); }
+  .hero .lede { font-size: 1rem; line-height: 1.45; }
+  .hero .lede .then { display: block; margin-top: 6px; font-size: .9375rem; }
+  .idea-line { margin-top: 16px; }
+  .idea-head { padding-bottom: 6px; }
+  .index-rail { display: none; }
+  .index-row { padding-top: 0; padding-bottom: 4px; }
+  .index { border-top: 0; }
+  .tile { padding: 11px 0; min-height: 52px; align-items: center; }
+  .site-footer .footer-row { padding-top: 20px; }
 }
 </style>
 </head>
@@ -757,7 +874,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 <a class="skip" href="#main">Skip to content</a>
 
-<aside class="dateline" aria-label="Status"><div class="wrap"><span class="status">Taking new projects</span><span class="place-line">Chicago · New York City</span></div></aside>
 <header class="site-header" id="site-header">
   <div class="wrap header-row">
     <a class="brand-link" href="/" aria-label="Built by Vega, home">
@@ -765,18 +881,14 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 104" width="376" height="104" class="lockup" role="img" aria-label="Built by Vega, Chicago and New York City" focusable="false"><g class="lockup-seal" transform="translate(0,2) scale(0.833)"><circle cx="60" cy="60" r="57" fill="none" stroke="#E48A6E" stroke-width="2"/><circle cx="60" cy="60" r="38" fill="none" stroke="#E48A6E" stroke-width="1"/><path fill="#F1EADF" d="M16.17 58.44 15.26 58.38 15.4 56.47Q15.43 55.95 15.16 55.65Q14.89 55.34 14.39 55.31Q13.87 55.27 13.55 55.55Q13.22 55.83 13.18 56.37L13.05 58.22L12.14 58.16L12.27 56.4Q12.3 55.88 12.08 55.59Q11.85 55.3 11.38 55.27Q10.93 55.24 10.67 55.48Q10.42 55.72 10.38 56.23L10.26 58.03L9.35 57.96L9.49 55.94Q9.55 55.02 10.05 54.49Q10.55 53.97 11.34 54.03Q11.83 54.06 12.18 54.32Q12.53 54.58 12.7 54.98Q12.87 55.38 12.84 55.87L12.64 55.81Q12.68 55.29 12.94 54.88Q13.2 54.47 13.64 54.25Q14.07 54.03 14.62 54.07Q15.18 54.11 15.58 54.39Q15.98 54.68 16.17 55.17Q16.37 55.65 16.32 56.29Z M16.1 59.41 9.28 58.93 9.37 57.7 16.19 58.18Z M17.7 48.91Q17.34 50.25 16.4 50.74Q15.46 51.23 14.03 50.85L10.27 49.87L10.59 48.67L14.52 49.7Q15.43 49.94 15.98 49.66Q16.53 49.37 16.72 48.64Q16.91 47.92 16.57 47.4Q16.23 46.87 15.33 46.64L11.39 45.6L11.71 44.41L15.47 45.4Q16.89 45.77 17.47 46.66Q18.05 47.56 17.7 48.91Z M19.41 43.45 13.11 40.78 13.6 39.64 19.89 42.31Z M21.16 39.63 15.22 36.24 15.83 35.16 21.77 38.56Z M21.45 39.12 20.6 38.63 22.59 35.15 23.44 35.64Z M25.57 32.87 21.02 29.17 19.59 30.94 18.83 30.32 22.47 25.84 23.23 26.45 21.8 28.21 26.35 31.91Z M33.17 25.31 32.64 24.58 34.18 23.45Q34.6 23.15 34.66 22.75Q34.72 22.34 34.43 21.94Q34.12 21.51 33.7 21.45Q33.27 21.38 32.83 21.7L31.33 22.79L30.8 22.05L32.23 21.01Q32.64 20.71 32.72 20.35Q32.8 19.98 32.53 19.61Q32.26 19.24 31.91 19.2Q31.56 19.16 31.15 19.46L29.69 20.52L29.15 19.78L30.8 18.59Q31.54 18.04 32.26 18.09Q32.98 18.14 33.45 18.77Q33.74 19.17 33.76 19.61Q33.79 20.04 33.59 20.43Q33.39 20.82 32.99 21.11L32.92 20.92Q33.34 20.61 33.82 20.55Q34.3 20.49 34.75 20.68Q35.2 20.87 35.53 21.31Q35.86 21.77 35.89 22.26Q35.92 22.75 35.68 23.21Q35.43 23.67 34.92 24.05Z M32.39 25.88 28.37 20.35 29.37 19.62 33.39 25.16Z M40.53 20.73 39.29 18.13 35.27 15.66 36.61 15.02 40.01 17.28 39.41 17.57 39.77 13.51 41.01 12.92 40.4 17.6 41.64 20.19Z M52.01 16.9 48.38 10.57 49.66 10.36 52.68 15.9 52.48 15.93 53.52 9.71 54.72 9.5 53.39 16.67Z M58.52 16.14 58.64 9.3 59.87 9.32 59.75 16.16Z M59.11 16.15 59.12 15.17 63.46 15.25 63.44 16.22Z M59.16 13.11 59.18 12.15 63.18 12.22 63.16 13.18Z M59.21 10.29 59.23 9.31 63.45 9.38 63.44 10.36Z M69.18 17.24Q68.11 17.02 67.43 16.44Q66.74 15.85 66.48 15Q66.22 14.15 66.44 13.11Q66.65 12.08 67.23 11.39Q67.81 10.7 68.64 10.41Q69.48 10.12 70.46 10.32Q71.26 10.49 71.84 10.91Q72.42 11.34 72.71 11.93Q73 12.52 72.95 13.2L71.74 12.95Q71.77 12.34 71.37 11.9Q70.98 11.46 70.28 11.31Q69.65 11.18 69.11 11.38Q68.58 11.58 68.2 12.08Q67.83 12.57 67.67 13.34Q67.51 14.12 67.66 14.73Q67.81 15.34 68.26 15.73Q68.71 16.12 69.44 16.27Q70.01 16.39 70.45 16.33Q70.89 16.27 71.2 16.03L72.27 16.73Q71.63 17.16 70.87 17.3Q70.12 17.43 69.18 17.24Z M71.06 16.48 71.46 14.53 71.69 14.87 69.8 14.48 70 13.54 72.81 14.11 72.27 16.73Z M74.25 18.43 79.25 13.13 80.23 13.54 75.37 18.9Z M79 20.45 79.52 13.24 80.55 13.68 80.17 20.95Z M76.51 16.47 79.95 17.94 79.56 18.84 76.12 17.37Z M86.67 21.62 87.47 20.51 88.58 21.31 87.79 22.43Z M13.39 63.32 12.02 63.39 11.94 62.02 13.31 61.94Z"/><path fill="#F1EADF" transform="rotate(-143.000 60 60)" d="M51.27 102.86Q51.99 103 52.54 103.37Q53.09 103.75 53.44 104.31Q53.79 104.86 53.91 105.54Q54.03 106.22 53.88 106.98Q53.72 107.73 53.36 108.31Q52.99 108.89 52.46 109.26Q51.92 109.63 51.27 109.76Q50.62 109.89 49.89 109.75Q49.09 109.59 48.51 109.14Q47.93 108.7 47.63 108.04Q47.33 107.39 47.39 106.6L48.59 106.83Q48.55 107.61 48.96 108.11Q49.37 108.62 50.08 108.76Q50.7 108.88 51.23 108.68Q51.76 108.47 52.13 107.98Q52.5 107.49 52.64 106.74Q52.8 105.98 52.65 105.37Q52.5 104.77 52.08 104.36Q51.67 103.96 51.05 103.84Q50.36 103.7 49.79 104.01Q49.22 104.31 48.94 105.03L47.73 104.79Q48 104.05 48.53 103.56Q49.06 103.06 49.76 102.88Q50.47 102.7 51.27 102.86Z M45.67 101.52 43.02 107.83 41.88 107.35 44.53 101.04Z M41.54 99.79 38.89 106.09 37.75 105.62 40.4 99.31Z M43.56 105.02 39.46 103.3 39.83 102.41 43.93 104.13Z M37.83 97.82 34.29 103.67 33.23 103.03 36.77 97.18Z M31.91 93.52Q32.48 93.99 32.78 94.58Q33.09 95.17 33.14 95.83Q33.19 96.49 32.97 97.14Q32.75 97.8 32.26 98.39Q31.77 98.98 31.17 99.32Q30.58 99.65 29.93 99.73Q29.28 99.8 28.65 99.61Q28.01 99.42 27.44 98.95Q26.81 98.43 26.51 97.76Q26.21 97.1 26.25 96.38Q26.3 95.66 26.73 94.99L27.67 95.76Q27.26 96.43 27.39 97.07Q27.52 97.71 28.07 98.17Q28.56 98.57 29.12 98.64Q29.68 98.71 30.24 98.45Q30.8 98.19 31.28 97.6Q31.78 97 31.93 96.39Q32.09 95.79 31.91 95.24Q31.74 94.69 31.26 94.29Q30.71 93.84 30.06 93.84Q29.41 93.84 28.82 94.34L27.88 93.56Q28.46 93.03 29.16 92.85Q29.86 92.66 30.57 92.83Q31.28 93 31.91 93.52Z M28.08 90.18 21.2 92.59 20.52 91.77 27.3 89.24Z M24.8 86.2 21.01 92.37 20.3 91.5 23.99 85.22Z M25.17 90.89 22.79 88 23.56 87.37 25.94 90.26Z M21.32 80.41Q21.83 81.37 21.82 82.27Q21.81 83.17 21.32 83.91Q20.83 84.66 19.9 85.16Q18.97 85.65 18.07 85.65Q17.17 85.65 16.41 85.19Q15.66 84.73 15.18 83.85Q14.8 83.12 14.76 82.41Q14.71 81.69 14.98 81.09Q15.24 80.49 15.81 80.1L16.39 81.19Q15.9 81.56 15.81 82.14Q15.73 82.73 16.06 83.35Q16.37 83.92 16.86 84.21Q17.36 84.49 17.98 84.46Q18.6 84.43 19.29 84.06Q19.99 83.69 20.36 83.18Q20.73 82.68 20.75 82.08Q20.76 81.49 20.41 80.82Q20.14 80.31 19.81 80.01Q19.48 79.72 19.1 79.63L18.95 78.36Q19.69 78.58 20.28 79.07Q20.87 79.57 21.32 80.41Z M19.53 79.45 17.78 80.39 17.9 79.99 18.81 81.69 17.95 82.15 16.6 79.62 18.95 78.36Z M17.99 72.15Q18.19 72.86 18.12 73.53Q18.05 74.2 17.72 74.78Q17.39 75.35 16.83 75.78Q16.28 76.2 15.53 76.42Q14.54 76.7 13.66 76.5Q12.79 76.3 12.15 75.68Q11.51 75.06 11.23 74.11Q10.95 73.14 11.16 72.27Q11.37 71.41 12.01 70.77Q12.65 70.13 13.64 69.84Q14.39 69.63 15.08 69.69Q15.77 69.75 16.35 70.06Q16.94 70.37 17.36 70.9Q17.78 71.43 17.99 72.15Z M17.02 72.43Q16.84 71.81 16.4 71.43Q15.95 71.05 15.32 70.95Q14.69 70.84 13.97 71.05Q13.26 71.26 12.8 71.67Q12.34 72.09 12.18 72.64Q12.02 73.2 12.2 73.83Q12.38 74.45 12.81 74.83Q13.25 75.22 13.85 75.32Q14.45 75.42 15.17 75.21Q15.9 75 16.38 74.58Q16.85 74.17 17.02 73.61Q17.2 73.05 17.02 72.43Z"/><path fill="#F1EADF" transform="rotate(-54.750 60 60)" d="M61.75 106.7 61.78 108.07 60.4 108.1 60.37 106.73Z"/><path fill="#F1EADF" transform="rotate(88.250 60 60)" d="M90.72 28.6 95.81 24.04 96.83 25.17 94.63 31.63 94.33 31.42 98.82 27.39 99.62 28.29 94.53 32.85 93.51 31.71 95.71 25.26 96.01 25.47 91.52 29.49Z M96.26 35.27 102.11 31.72 102.75 32.78 96.9 36.33Z M96.57 35.78 97.4 35.27 99.65 38.97 98.82 39.48Z M99.17 34.2 99.99 33.7 102.06 37.12 101.24 37.62Z M101.58 32.73 102.41 32.22 104.61 35.84 103.77 36.34Z M100.69 43.46 106.56 39.44 106.95 40.63 101.52 44.2 101.41 43.86 107.86 43.34 108.31 44.69 102.83 48.13 102.72 47.79 109.21 47.4 109.59 48.53 102.48 48.83 102.03 47.49 107.36 44.08 107.45 44.35 101.13 44.8Z M103.82 59.18 106.7 59.15 110.63 56.54 110.65 58.03 107.17 60.16 107.16 59.5 110.69 61.54 110.71 62.91 106.72 60.39 103.84 60.42Z M102.99 68.04Q103.13 67.31 103.49 66.74Q103.86 66.17 104.41 65.81Q104.96 65.44 105.65 65.31Q106.34 65.19 107.1 65.33Q108.12 65.52 108.81 66.09Q109.5 66.67 109.79 67.51Q110.08 68.35 109.9 69.32Q109.72 70.31 109.14 70.99Q108.56 71.67 107.71 71.96Q106.85 72.24 105.83 72.05Q105.07 71.91 104.48 71.54Q103.89 71.18 103.51 70.64Q103.13 70.1 102.99 69.43Q102.85 68.77 102.99 68.04Z M103.98 68.22Q103.86 68.85 104.09 69.39Q104.32 69.93 104.83 70.31Q105.35 70.68 106.08 70.82Q106.81 70.96 107.41 70.8Q108 70.63 108.4 70.21Q108.79 69.78 108.91 69.14Q109.03 68.5 108.82 67.97Q108.6 67.43 108.11 67.07Q107.62 66.7 106.88 66.56Q106.13 66.42 105.52 66.59Q104.91 66.75 104.51 67.17Q104.1 67.59 103.98 68.22Z M101.61 74 107.96 76.56 106.88 79.24Q106.6 79.92 106.17 80.33Q105.74 80.74 105.22 80.84Q104.69 80.94 104.14 80.72Q103.59 80.5 103.29 80.06Q102.98 79.63 102.95 79.03Q102.93 78.44 103.2 77.76L103.92 75.98L104.79 76.33L104.09 78.07Q103.86 78.63 104 79.03Q104.14 79.43 104.59 79.61Q105.04 79.79 105.4 79.6Q105.76 79.4 105.98 78.84L106.59 77.34L101.15 75.15Z M100.15 77.63 104.53 76.11 104.01 77.4 99.51 79.22Z M98.33 81.44 104.08 85.15 103.41 86.19 97.66 82.48Z M100.83 84.12 101.83 88.62 100.93 90.02 100 85.4Z M96.01 85.04 100.84 84.1 100 85.4 95.08 86.46Z M88.57 93.11Q89.12 92.63 89.76 92.43Q90.39 92.22 91.05 92.28Q91.7 92.34 92.31 92.67Q92.92 92.99 93.43 93.57Q93.93 94.15 94.16 94.8Q94.4 95.44 94.36 96.09Q94.33 96.74 94.04 97.34Q93.74 97.93 93.18 98.42Q92.57 98.95 91.86 99.14Q91.16 99.33 90.45 99.16Q89.75 99 89.16 98.47L90.08 97.67Q90.67 98.17 91.32 98.16Q91.97 98.14 92.52 97.66Q93 97.25 93.16 96.7Q93.32 96.16 93.15 95.57Q92.99 94.98 92.49 94.4Q91.98 93.81 91.41 93.56Q90.83 93.31 90.26 93.39Q89.69 93.47 89.22 93.88Q88.69 94.35 88.58 94.99Q88.47 95.63 88.87 96.29L87.94 97.1Q87.52 96.43 87.45 95.71Q87.38 94.99 87.67 94.32Q87.96 93.65 88.57 93.11Z M84.04 96.65 87.71 102.42 86.67 103.09 83 97.32Z M78.68 99.65 81.11 104.99 83.17 104.05 83.58 104.94 78.32 107.33 77.91 106.44 79.98 105.5 77.56 100.16Z M70.92 102.45 71.59 105.25 75.02 108.5 73.57 108.85 70.71 105.93 71.36 105.78 70.16 109.67 68.83 110 70.39 105.54 69.72 102.74Z"/><path fill="#F1EADF" stroke="#F1EADF" stroke-width="2.4" stroke-linejoin="round" d="M55.56 79.71Q55.34 79.71 55.13 79.55Q54.91 79.39 54.91 78.85L54.32 44.61Q54.26 43.1 53.94 42.5Q53.62 41.91 52.59 41.69L51.89 41.53Q51.24 41.37 51.24 40.88Q51.24 40.29 52.16 40.29H61.07Q61.77 40.29 61.77 40.83Q61.77 41.42 60.69 41.53L59.61 41.64Q58.69 41.69 58.34 42.21Q57.99 42.72 57.99 43.91L58.26 69.45Q58.26 69.99 58.58 70.04Q58.91 70.1 59.12 69.67L70.95 45.04Q72.46 41.96 69.98 41.64L69.22 41.53Q68.41 41.37 68.41 40.88Q68.41 40.29 69.33 40.29H77.16Q77.81 40.29 77.81 40.83Q77.81 41.32 76.94 41.53L76.08 41.69Q75 41.91 74.24 42.75Q73.49 43.58 72.73 45.1L56.59 78.85Q56.37 79.39 56.07 79.55Q55.78 79.71 55.56 79.71Z"/></g><path fill="#F1EADF" d="M125.9 62Q125.06 62 125.06 61.38Q125.06 60.88 125.79 60.71L127.08 60.49Q128.26 60.26 128.62 59.87Q128.98 59.48 128.98 58.3V25.38Q128.98 24.2 128.62 23.81Q128.26 23.42 127.08 23.19L125.79 22.97Q125.06 22.8 125.06 22.3Q125.06 21.68 125.9 21.68H137.27Q140.07 21.68 142.26 22.86Q144.44 24.03 145.7 26.05Q146.96 28.06 146.96 30.64Q146.96 33.16 145.48 35.32Q143.99 37.47 141.19 38.93Q140.86 39.1 140.86 39.38Q140.86 39.66 141.25 39.77Q145.06 41.06 147.13 43.88Q149.2 46.71 149.2 50.58Q149.2 53.88 147.69 56.48Q146.18 59.09 143.52 60.54Q140.86 62 137.5 62ZM135.93 38.98Q138.9 38.98 140.88 36.66Q142.87 34.34 142.87 30.86Q142.87 27.39 140.97 25.24Q139.06 23.08 135.93 23.08Q132.96 23.08 132.96 25.32V35.9Q132.96 37.53 133.66 38.26Q134.36 38.98 135.93 38.98ZM136.77 60.6Q140.41 60.6 142.7 57.83Q145 55.06 145 50.41Q145 45.76 142.68 43.07Q140.35 40.38 136.43 40.38Q132.96 40.38 132.96 43.13V56.74Q132.96 60.6 136.77 60.6Z M160.34 62.5Q158.94 62.5 157.66 61.89Q156.37 61.27 155.53 59.93Q154.69 58.58 154.69 56.34V36.86Q154.69 35.85 154.38 35.46Q154.07 35.06 153.29 35.01L152.34 34.9Q151.38 34.78 151.38 34.17Q151.38 33.44 152.45 33.44H157.66Q158.5 33.44 158.5 34.28V55.17Q158.5 57.74 159.48 58.84Q160.46 59.93 162.19 59.93Q163.93 59.93 165.27 58.95Q166.62 57.97 167.43 56.32Q168.24 54.66 168.24 52.7V36.86Q168.24 35.85 167.93 35.46Q167.62 35.06 166.84 35.01L165.89 34.9Q164.94 34.78 164.94 34.17Q164.94 33.44 166 33.44H171.21Q172.05 33.44 172.05 34.28V56.01Q172.05 57.02 172.36 57.38Q172.66 57.74 173.45 57.86L174.62 58.02Q175.35 58.08 175.35 58.58Q175.35 59.09 174.46 59.26Q172.72 59.48 171.68 60.15Q170.65 60.82 169.86 61.78Q169.36 62.28 169.02 62.28Q168.52 62.28 168.52 61.61V59.03Q168.52 58.58 168.21 58.5Q167.9 58.42 167.57 58.75Q165.5 60.82 163.9 61.66Q162.3 62.5 160.34 62.5Z M182.58 28.12Q181.4 28.12 180.59 27.28Q179.78 26.44 179.78 25.15Q179.78 23.86 180.59 23.05Q181.4 22.24 182.58 22.24Q183.75 22.24 184.54 23.05Q185.32 23.86 185.32 25.15Q185.32 26.44 184.54 27.28Q183.75 28.12 182.58 28.12ZM177.87 62Q177.03 62 177.03 61.38Q177.03 60.88 177.76 60.71L178.43 60.6Q179.83 60.38 180.22 59.9Q180.62 59.42 180.62 58.25V39.43Q180.62 38.42 180.31 38.06Q180 37.7 179.22 37.58L178.04 37.42Q177.31 37.36 177.31 36.8Q177.31 36.35 178.21 36.18Q179.94 35.9 181.01 35.29Q182.07 34.67 183.08 33.78Q183.58 33.27 183.92 33.27Q184.42 33.27 184.42 33.94V58.25Q184.42 59.42 184.76 59.93Q185.1 60.43 186.05 60.54L187.45 60.71Q188.06 60.82 188.06 61.33Q188.06 62 187.22 62Z M189.8 62Q189.13 62 189.13 61.38Q189.13 60.82 189.74 60.71L190.53 60.6Q191.7 60.43 192.26 59.93Q192.82 59.42 192.82 58.25V26.16Q192.82 25.15 192.52 24.76Q192.21 24.37 191.42 24.31L190.14 24.14Q189.52 24.03 189.52 23.47Q189.52 22.91 190.14 22.8Q191.7 22.46 192.82 22.02Q193.94 21.57 194.67 21.12Q195.57 20.56 196.02 20.56Q196.63 20.56 196.63 21.46V58.25Q196.63 59.42 197 59.9Q197.36 60.38 198.54 60.54L199.82 60.71Q200.44 60.82 200.44 61.38Q200.44 62 199.77 62Z M209.23 62.5Q207.27 62.5 206.01 61.13Q204.75 59.76 204.75 56.62V35.68Q204.75 35.01 204.08 35.01H202.46Q201.56 35.01 201.56 34.34Q201.56 33.89 202.06 33.55Q203.91 32.26 205.03 30.78Q206.15 29.3 206.99 26.72Q207.38 25.54 207.94 25.54Q208.56 25.54 208.56 26.44V32.66Q208.56 33.44 209.34 33.44H212.98Q213.88 33.44 213.88 34.22Q213.88 35.01 212.98 35.01H209.34Q208.56 35.01 208.56 35.79V56.68Q208.56 57.91 208.95 58.61Q209.34 59.31 210.41 59.31Q211.58 59.31 212.34 58.14Q213.1 56.96 213.32 54.33Q213.43 53.54 214.05 53.54Q214.72 53.54 214.72 54.38Q214.55 58.7 212.96 60.6Q211.36 62.5 209.23 62.5Z M236.56 62.5Q234.26 62.5 232.14 61.05Q230.9 60.21 229.9 61.5Q229.34 62.11 229.06 62.31Q228.78 62.5 228.5 62.5Q227.88 62.5 228.05 61.72Q228.27 60.43 228.38 58.42Q228.5 56.4 228.5 53.04V26.16Q228.5 25.15 228.19 24.79Q227.88 24.42 227.1 24.31L225.92 24.14Q225.3 24.03 225.3 23.47Q225.3 22.91 225.92 22.8Q227.49 22.46 228.55 22.02Q229.62 21.57 230.34 21.12Q231.24 20.56 231.69 20.56Q232.3 20.56 232.3 21.46V35.29Q232.3 35.74 232.67 35.88Q233.03 36.02 233.48 35.57Q235.89 33.1 238.74 33.1Q241.32 33.1 243.31 34.81Q245.3 36.52 246.44 39.54Q247.59 42.57 247.59 46.66Q247.59 51.3 246.14 54.89Q244.68 58.47 242.19 60.49Q239.7 62.5 236.56 62.5ZM236.45 61.1Q239.58 61.1 241.52 57.41Q243.45 53.71 243.45 47.44Q243.45 41.67 241.77 38.65Q240.09 35.62 237.01 35.62Q235.1 35.62 233.7 37.19Q232.3 38.76 232.3 41.56V55.67Q232.3 58.19 233.45 59.65Q234.6 61.1 236.45 61.1Z M254.03 73.48Q252.52 73.48 251.62 72.44Q250.73 71.41 250.73 70.06Q250.73 69 251.34 68.27Q251.96 67.54 253.02 67.54Q253.92 67.54 254.31 67.94Q254.7 68.33 254.87 68.83Q255.04 69.34 255.21 69.73Q255.38 70.12 255.88 70.12Q256.5 70.12 257 69.25Q257.5 68.38 258.4 65.58Q258.96 63.9 259.1 62.67Q259.24 61.44 259.04 60.04Q258.85 58.64 258.18 56.62L252.07 37.19Q251.68 35.85 251.32 35.46Q250.95 35.06 250.17 34.9L249.33 34.73Q248.6 34.56 248.6 34Q248.6 33.44 249.38 33.44H258.62Q259.41 33.44 259.41 34Q259.41 34.62 258.68 34.73L257.78 34.84Q256.44 35.01 256.08 35.48Q255.71 35.96 256.1 37.19L261.03 53.6Q261.2 54.16 261.56 54.16Q261.93 54.16 262.1 53.6L266.86 38.2Q267.3 36.69 267.11 35.93Q266.91 35.18 265.51 34.95L264.34 34.73Q263.61 34.56 263.61 34Q263.61 33.44 264.39 33.44H271.5Q272.29 33.44 272.29 34.06Q272.29 34.62 271.62 34.84L271.11 35.01Q270.27 35.29 269.71 36.02Q269.15 36.74 268.54 38.54L260.19 64.58Q258.96 68.5 257.98 70.4Q257 72.3 256.1 72.89Q255.21 73.48 254.03 73.48Z M290.77 62.56Q290.54 62.56 290.32 62.39Q290.1 62.22 290.1 61.66L289.48 26.16Q289.42 24.59 289.09 23.98Q288.75 23.36 287.69 23.14L286.96 22.97Q286.29 22.8 286.29 22.3Q286.29 21.68 287.24 21.68H296.48Q297.21 21.68 297.21 22.24Q297.21 22.86 296.09 22.97L294.97 23.08Q294.02 23.14 293.65 23.67Q293.29 24.2 293.29 25.43L293.57 51.92Q293.57 52.48 293.9 52.54Q294.24 52.59 294.46 52.14L306.73 26.61Q308.3 23.42 305.72 23.08L304.94 22.97Q304.1 22.8 304.1 22.3Q304.1 21.68 305.05 21.68H313.17Q313.84 21.68 313.84 22.24Q313.84 22.74 312.94 22.97L312.05 23.14Q310.93 23.36 310.14 24.23Q309.36 25.1 308.58 26.66L291.83 61.66Q291.61 62.22 291.3 62.39Q290.99 62.56 290.77 62.56Z M311.21 62.5Q308.24 62.5 306.45 60.18Q304.66 57.86 304.66 53.6Q304.66 49.9 305.97 46.26Q307.29 42.62 309.42 39.66Q311.54 36.69 314.09 34.9Q316.64 33.1 319.05 33.1Q321.68 33.1 322.83 34.36Q323.98 35.62 323.98 37.75Q323.98 40.27 322.21 42.76Q320.45 45.26 317.28 47.22Q314.12 49.18 309.86 50.13Q308.63 50.41 308.58 51.53Q308.52 51.92 308.52 52.34Q308.52 52.76 308.52 53.15Q308.52 56.34 309.61 57.97Q310.7 59.59 312.61 59.59Q314.74 59.59 316.72 57.63Q318.71 55.67 320.06 52.09Q320.22 51.58 320.73 51.58Q321.06 51.58 321.15 51.86Q321.23 52.14 321.12 52.54Q319.33 57.46 316.78 59.98Q314.23 62.5 311.21 62.5ZM309.14 48Q309.02 48.39 309.28 48.64Q309.53 48.9 309.92 48.78Q313.39 47.83 315.74 45.9Q318.1 43.97 319.3 41.56Q320.5 39.15 320.5 36.86Q320.5 34.5 318.66 34.5Q317.03 34.5 315.13 36.41Q313.22 38.31 311.6 41.39Q309.98 44.47 309.14 48Z M328.68 74.1Q324.26 74.1 321.96 72.47Q319.66 70.85 319.66 68.61Q319.66 66.65 321.2 64.77Q322.74 62.9 326.89 60.49Q327.5 60.15 327.59 59.73Q327.67 59.31 327.06 58.92Q325.49 57.91 325.18 56.57Q324.87 55.22 325.88 54.66L330.14 52.2Q330.7 51.92 330.72 51.5Q330.75 51.08 330.14 50.74Q328.62 49.85 327.87 48.2Q327.11 46.54 327.11 44.58Q327.11 41.56 328.6 38.96Q330.08 36.35 332.57 34.73Q335.06 33.1 338.14 33.1Q339.43 33.1 340.33 33.44Q341 33.66 341.34 32.99Q342.29 30.92 343.77 29.72Q345.26 28.51 346.88 28.51Q348.06 28.51 348.7 29.13Q349.34 29.74 349.34 30.81Q349.34 31.87 348.73 32.54Q348.11 33.22 347.16 33.22Q346.43 33.22 346.07 32.94Q345.7 32.66 345.42 32.38Q345.14 32.1 344.53 32.1Q343.3 32.1 342.57 33.5Q342.34 34 342.46 34.42Q342.57 34.84 342.9 35.29Q344.36 37.19 344.36 40.1Q344.36 42.74 343.21 45.12Q342.06 47.5 340.08 49.15Q338.09 50.8 335.51 51.36Q334.5 51.58 333.69 51.89Q332.88 52.2 331.65 52.98L329.41 54.33Q328.57 54.83 328.96 55.59Q329.35 56.34 331.14 57.02L335.96 58.81Q339.1 59.93 340.3 61.55Q341.5 63.18 341.5 65.36Q341.5 68.05 339.74 70.01Q337.98 71.97 335.06 73.03Q332.15 74.1 328.68 74.1ZM330.86 45.59Q330.86 48.17 331.62 49.32Q332.38 50.46 333.78 50.46Q335.57 50.46 337.11 48.81Q338.65 47.16 339.6 44.56Q340.55 41.95 340.55 39.15Q340.55 36.35 339.82 35.32Q339.1 34.28 337.64 34.28Q335.9 34.28 334.34 35.93Q332.77 37.58 331.82 40.16Q330.86 42.74 330.86 45.59ZM329.3 72.7Q331.48 72.7 333.38 71.97Q335.29 71.24 336.49 69.9Q337.7 68.55 337.7 66.7Q337.7 64.86 336.77 63.65Q335.85 62.45 333.16 61.44L332.1 61.05Q331.09 60.66 330.08 60.77Q329.07 60.88 328.18 61.33Q325.15 63.01 324.09 64.46Q323.02 65.92 323.02 67.66Q323.02 69.73 324.54 71.21Q326.05 72.7 329.3 72.7Z M350.24 62.5Q348.22 62.5 347.1 60.77Q345.98 59.03 345.98 55.67Q345.98 52.48 346.88 49.26Q347.78 46.04 349.34 43.13Q350.91 40.22 352.9 37.98Q354.89 35.74 357.1 34.42Q359.31 33.1 361.5 33.1Q362.56 33.1 363.51 33.52Q364.46 33.94 365.08 34.84Q365.42 35.34 365.75 35.34Q366.09 35.34 366.42 34.84Q367.04 33.94 367.43 33.69Q367.82 33.44 368.16 33.44Q368.89 33.44 368.72 34.22L363.74 55.67Q362.9 59.31 364.86 59.31Q366.14 59.31 367.18 57.58Q368.22 55.84 369.28 52.2Q369.45 51.58 370.01 51.58Q370.4 51.58 370.51 51.92Q370.62 52.26 370.51 52.7Q369.45 57.97 367.66 60.24Q365.86 62.5 363.34 62.5Q361.16 62.5 360.24 60.66Q359.31 58.81 360.04 55.62L360.77 52.54Q360.88 52.14 360.63 52.09Q360.38 52.03 360.21 52.37Q357.13 58.02 354.75 60.26Q352.37 62.5 350.24 62.5ZM351.64 59.65Q352.98 59.65 354.61 58.02Q356.23 56.4 357.83 53.82Q359.42 51.25 360.77 48.28Q362.11 45.31 362.92 42.57Q363.74 39.82 363.74 37.92Q363.74 34.5 361.33 34.5Q359.87 34.5 358.25 35.82Q356.62 37.14 355.14 39.38Q353.66 41.62 352.45 44.44Q351.25 47.27 350.52 50.32Q349.79 53.38 349.79 56.29Q349.79 58.25 350.27 58.95Q350.74 59.65 351.64 59.65Z"/><path fill="#E48A6E" transform="translate(-157.457 0)" d="M288.81 88.12Q287.89 88.12 287.11 87.79Q286.34 87.46 285.76 86.86Q285.19 86.26 284.88 85.44Q284.56 84.63 284.56 83.66Q284.56 82.68 284.88 81.88Q285.19 81.08 285.76 80.48Q286.33 79.89 287.1 79.56Q287.88 79.24 288.81 79.24Q289.84 79.24 290.67 79.65Q291.5 80.06 292.03 80.79Q292.57 81.53 292.69 82.53H291.15Q291.01 81.56 290.37 81.03Q289.74 80.51 288.82 80.51Q288.02 80.51 287.42 80.9Q286.82 81.28 286.48 81.98Q286.15 82.68 286.15 83.64Q286.15 84.63 286.48 85.34Q286.82 86.06 287.43 86.45Q288.04 86.85 288.84 86.85Q289.72 86.85 290.36 86.33Q291 85.8 291.16 84.84H292.71Q292.57 85.83 292.03 86.57Q291.5 87.32 290.67 87.72Q289.84 88.12 288.81 88.12Z M297.33 88V79.36H298.89V88Z M302.98 88V79.36H304.54V88Z M298.07 82.89H303.69V84.11H298.07Z M309.53 88V79.36H311.09V88Z M320.02 88.12Q319.1 88.12 318.33 87.79Q317.55 87.46 316.98 86.86Q316.4 86.26 316.09 85.44Q315.78 84.63 315.78 83.66Q315.78 82.68 316.09 81.88Q316.4 81.08 316.97 80.48Q317.54 79.89 318.31 79.56Q319.09 79.24 320.02 79.24Q321.06 79.24 321.88 79.65Q322.71 80.06 323.25 80.79Q323.78 81.53 323.9 82.53H322.36Q322.22 81.56 321.58 81.03Q320.95 80.51 320.04 80.51Q319.23 80.51 318.63 80.9Q318.03 81.28 317.7 81.98Q317.36 82.68 317.36 83.64Q317.36 84.63 317.7 85.34Q318.03 86.06 318.64 86.45Q319.26 86.85 320.05 86.85Q320.94 86.85 321.57 86.33Q322.21 85.8 322.38 84.84H323.92Q323.78 85.83 323.25 86.57Q322.71 87.32 321.88 87.72Q321.06 88.12 320.02 88.12Z M327.69 88 330.87 79.36H332.21L329.22 88Z M334.2 88 331.23 79.36H332.64L335.81 88Z M329.33 84.6H334.06V85.85H329.33Z M343.98 88.12Q342.61 88.12 341.62 87.57Q340.62 87.03 340.08 86.04Q339.54 85.05 339.54 83.72Q339.54 82.38 340.08 81.38Q340.62 80.38 341.58 79.81Q342.54 79.24 343.81 79.24Q344.84 79.24 345.67 79.62Q346.49 80 347 80.65Q347.51 81.3 347.62 82.17H346.06Q345.94 81.4 345.34 80.96Q344.74 80.51 343.84 80.51Q343.02 80.51 342.41 80.9Q341.8 81.28 341.46 81.99Q341.12 82.7 341.12 83.68Q341.12 84.69 341.47 85.4Q341.81 86.12 342.46 86.49Q343.12 86.86 344.06 86.86Q344.8 86.86 345.32 86.67Q345.85 86.49 346.18 86.12L347.68 86.7Q346.99 87.4 346.09 87.76Q345.19 88.12 343.98 88.12Z M346.12 86.7V84.18L346.49 84.56H344.05V83.33H347.68V86.7Z M356.53 88.12Q355.59 88.12 354.8 87.8Q354.01 87.47 353.43 86.87Q352.84 86.27 352.53 85.45Q352.21 84.63 352.21 83.64Q352.21 82.34 352.76 81.35Q353.31 80.36 354.29 79.8Q355.27 79.24 356.52 79.24Q357.79 79.24 358.77 79.8Q359.74 80.36 360.3 81.35Q360.85 82.35 360.85 83.66Q360.85 84.64 360.53 85.46Q360.21 86.27 359.63 86.87Q359.05 87.47 358.26 87.8Q357.46 88.12 356.53 88.12Z M356.52 86.85Q357.33 86.85 357.95 86.44Q358.57 86.03 358.92 85.31Q359.26 84.58 359.26 83.63Q359.26 82.7 358.92 81.99Q358.58 81.29 357.96 80.9Q357.34 80.51 356.52 80.51Q355.7 80.51 355.08 80.9Q354.46 81.29 354.13 81.99Q353.79 82.68 353.79 83.63Q353.79 84.59 354.13 85.31Q354.48 86.03 355.09 86.44Q355.71 86.85 356.52 86.85Z"/><path fill="#E48A6E" transform="translate(-60.353 0)" d="M273.08 84.34V82.61H274.82V84.34Z"/><path fill="#E48A6E" transform="translate(97.104 0)" d="M126.74 88V79.36H128.68L132.89 86.87L132.44 86.98V79.36H133.96V88H132.02L127.81 80.49L128.26 80.38V88Z M138.94 88V79.36H140.5V88Z M139.69 88V86.76H145.16V88Z M139.69 84.16V82.95H144.74V84.16Z M139.69 80.6V79.36H145.03V80.6Z M151.95 88 149.46 79.36H151.05L153.16 87.29H152.7L154.66 79.36H156.46L158.39 87.29H157.95L160.06 79.36H161.57L159.09 88H157.31L155.34 80.25H155.72L153.72 88Z M174.78 88V84.36L171.54 79.36H173.42L176.06 83.79H175.22L177.85 79.36H179.58L176.34 84.36V88Z M187.29 88.12Q186.35 88.12 185.56 87.8Q184.77 87.47 184.19 86.87Q183.6 86.27 183.29 85.45Q182.97 84.63 182.97 83.64Q182.97 82.34 183.52 81.35Q184.07 80.36 185.05 79.8Q186.03 79.24 187.28 79.24Q188.55 79.24 189.53 79.8Q190.5 80.36 191.06 81.35Q191.61 82.35 191.61 83.66Q191.61 84.64 191.29 85.46Q190.97 86.27 190.39 86.87Q189.81 87.47 189.02 87.8Q188.22 88.12 187.29 88.12Z M187.28 86.85Q188.09 86.85 188.71 86.44Q189.33 86.03 189.68 85.31Q190.02 84.58 190.02 83.63Q190.02 82.7 189.68 81.99Q189.34 81.29 188.72 80.9Q188.1 80.51 187.28 80.51Q186.46 80.51 185.84 80.9Q185.22 81.29 184.89 81.99Q184.55 82.68 184.55 83.63Q184.55 84.59 184.89 85.31Q185.24 86.03 185.85 86.44Q186.47 86.85 187.28 86.85Z M196.26 88V79.36H199.91Q200.83 79.36 201.52 79.67Q202.2 79.98 202.57 80.55Q202.93 81.11 202.93 81.87Q202.93 82.61 202.57 83.18Q202.2 83.74 201.52 84.05Q200.83 84.36 199.91 84.36H197.48V83.18H199.86Q200.62 83.18 201.02 82.83Q201.42 82.48 201.42 81.87Q201.42 81.26 201.02 80.93Q200.63 80.6 199.86 80.6H197.82V88Z M201.2 88 197.35 83.58H199.1L203.36 88Z M207.76 88V79.36H209.32V88Z M208.89 83.51 212.98 79.36H215.08L210.82 83.51Z M213.18 88 208.87 83.51H210.82L215.32 88Z M229.57 88.12Q228.65 88.12 227.87 87.79Q227.1 87.46 226.52 86.86Q225.95 86.26 225.64 85.44Q225.32 84.63 225.32 83.66Q225.32 82.68 225.64 81.88Q225.95 81.08 226.52 80.48Q227.09 79.89 227.86 79.56Q228.64 79.24 229.57 79.24Q230.6 79.24 231.43 79.65Q232.26 80.06 232.79 80.79Q233.33 81.53 233.45 82.53H231.91Q231.77 81.56 231.13 81.03Q230.5 80.51 229.58 80.51Q228.78 80.51 228.18 80.9Q227.58 81.28 227.24 81.98Q226.91 82.68 226.91 83.64Q226.91 84.63 227.24 85.34Q227.58 86.06 228.19 86.45Q228.8 86.85 229.6 86.85Q230.48 86.85 231.12 86.33Q231.76 85.8 231.92 84.84H233.47Q233.33 85.83 232.79 86.57Q232.26 87.32 231.43 87.72Q230.6 88.12 229.57 88.12Z M238.09 88V79.36H239.65V88Z M247.1 88V80.6H244.23V79.36H251.52V80.6H248.66V88Z M258.78 88V84.36L255.54 79.36H257.42L260.06 83.79H259.22L261.85 79.36H263.58L260.34 84.36V88Z"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3ZjQzOWRkMS05NWVhLTRkMmUtODVlYi1jNmQ4MDkxNzllNGQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLtcalVmdniz9VCmES8X6tgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozMzgwZGI1NS02MzBhLTQ2OWUtOWI0ZS1mZmYyMTk5ZTY1YWZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNotgtpJAY6fGLvauGcU61BfAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg95DVgeKrPqA7ePhjJQuRz4JL60xeNlblSC68xmTjNIOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHEj8h6YuMsRWbA2CphWQTAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEvqZlRV9VWla7z74wkVx+5PBpPLSdGDGqUHwS4Y+tERZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GWKNZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjdmNDM5ZGQxLTk1ZWEtNGQyZS04NWViLWM2ZDgwOTE3OWU0ZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjgyOGViY2RjLTNhODgtNDI1MC04ZDUyLTA1Y2FhYjMxOGM4YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD3kNWB4qs+oDt4+GMlC5HPgkvrTF42VuVILrzGZOM0g6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggU4m1fOqbooOOjt4HCdcu+IoQ4nguiwD4uswpFJyoegGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg9e265SW6ytzW+tY5FVtUH+j30D/Rbt9WAq8eBpq27R10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFR9jbMryv9/CaOB7p6vClyJllLvguWOcOteD2xsNhYd+pobCIPe/vlBruLn6QXHOOUYeqhfM/XTgk25Umv1lg4=</c2pa:manifest></metadata></svg>
       <span class="head-coin" aria-hidden="true"><span class="coin-spin"><span class="coin-face coin-front"><img src="/brand/bbv-seal-solid-dark.svg" alt="" width="120" height="120"></span><span class="coin-face coin-back"><img src="/brand/bbv-seal-dark.svg" alt="" width="120" height="120"></span></span></span>
     </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+    <p class="head-status"><span class="status">Taking new projects</span><span class="place-line">Chicago · New York City</span></p>
+    <a class="head-about" href="#about">About</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="All sections">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <span class="menu-label">Menu</span>
+      
     </button>
     <nav class="nav" id="menu" aria-label="Main">
-      <ul>
-        <li><a href="#approach">Our Approach</a></li>
-        <li><a href="#services">What We Do</a></li>
-        <li><a href="#process">How We Work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a class="btn" href="#idea">What's Your Idea?</a></li>
-      </ul>
+      <ul><li><a href="#proof"><span class="m-n">01</span>Proof of concept</a></li><li><a href="#approach"><span class="m-n">02</span>Our Approach</a></li><li><a href="#services"><span class="m-n">03</span>What We Do</a></li><li><a href="#process"><span class="m-n">04</span>How We Work</a></li><li><a href="#about"><span class="m-n">&middot;</span>About</a></li><li><a class="btn" href="#idea">What's Your Idea?</a></li></ul>
     </nav>
   </div>
 </header>
@@ -786,6 +898,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
       <span class="draft draft-v" aria-hidden="true"></span>
+      <p class="hero-kicker"><span class="status">Taking new projects</span></p>
       <h1 id="hero-title">Ideas, <em>activated.</em></h1>
       <div class="hero-body" id="hero-body">
         <p class="lede" id="hero-lede">You have the idea, we bring it to life. <span class="then">Whether it's a new product or service, a community project or the next chapter of a business you already run.</span></p>
@@ -806,40 +919,35 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     </div>
   </section>
 
-  <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
 
-  <section class="section" id="services" aria-labelledby="services-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="label sec-label">What We Do</p>
-        <h2 id="services-title">Three ways we give you your time back.</h2>
-      </div>
-      <div class="grid services-grid">
-        <article class="card service service-v">
-          <div>
-            <p class="label">01 · Customer experience and marketing</p>
-            <h3 id="svc-v">Meet <span class="v">V</span></h3>
-            <p><span class="v">V</span> is the AI assistant we build into your business. <span class="sub-line">It answers customers, follows up on leads and keeps your marketing on schedule, even when you're busy.</span></p>
-            <p class="start-with"><a href="#idea" data-need="customer-experience" aria-describedby="svc-v">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
-          </div>
-          <p class="signoff">Built by <em>Vega</em>. Run by <span class="v">V</span>.</p>
-        </article>
-        <article class="card service">
-          <p class="label">02 · Brand</p>
-          <h3 id="svc-brand">Brand builds</h3>
-          <p>We design your brand identity, online and offline, and put it everywhere your customers are already looking.</p>
-          <p class="start-with"><a href="#idea" data-need="brand" aria-describedby="svc-brand">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
-        </article>
-        <article class="card service">
-          <p class="label">03 · Growth</p>
-          <h3 id="svc-growth">Marketing &amp; partnership strategy</h3>
-          <p>For a growing business or a community project, we find where your people are, then build the campaigns and partnerships that bring them to you.</p>
-          <p class="start-with"><a href="#idea" data-need="marketing" aria-describedby="svc-growth">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
-        </article>
-      </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <nav class="index" aria-label="Sections">
+    <div class="wrap index-row">
+      <div class="index-rail"><p class="label">Contents</p><p class="index-sub">No. 1 to 4</p></div>
+      <ol class="tiles"><li><a class="tile" href="#proof"><span class="tile-n">01</span><span class="tile-t">Proof of concept</span><span class="tile-d">From a random text to a brand concept in 12 hours.</span><span class="tile-tag">7 parts</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li><li><a class="tile" href="#approach"><span class="tile-n">02</span><span class="tile-t">Our Approach</span><span class="tile-d">You're the expert at what you do. We're the experts behind it.</span><span class="tile-tag">4 principles</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li><li><a class="tile" href="#services"><span class="tile-n">03</span><span class="tile-t">What We Do</span><span class="tile-d">Three ways we give you your time back.</span><span class="tile-tag">3 services</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li><li><a class="tile" href="#process"><span class="tile-n">04</span><span class="tile-t">How We Work</span><span class="tile-d">Four steps, no surprises.</span><span class="tile-tag">4 steps · dashboard</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li></ol>
     </div>
-  </section>
-
+  </nav>
+<dialog class="panel" id="panel-proof" aria-labelledby="proof-title">
+  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">01 / 04 · Proof of concept</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
+  <div class="panel-body">
   <section class="section proof" id="proof" aria-labelledby="proof-title">
     <div class="wrap">
       <div class="section-head">
@@ -952,9 +1060,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       <p class="renders-note">AI concept renders. Lettering and kanji are AI-generated, unverified and not final art.</p>
     </div>
   </section>
-
-  <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
-
+  </div>
+  <div class="panel-foot"><div class="wrap panel-foot-row"><a class="panel-next" href="#approach">Next: Our Approach <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#idea">What's Your Idea?</a></div></div>
+</dialog>
+<dialog class="panel" id="panel-approach" aria-labelledby="approach-title">
+  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">02 / 04 · Our Approach</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
+  <div class="panel-body">
   <section class="section" id="approach" aria-labelledby="approach-title">
     <div class="wrap">
       <div class="section-head fit">
@@ -970,12 +1081,50 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       </ul>
     </div>
   </section>
-
-  <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
-
-
+  </div>
+  <div class="panel-foot"><div class="wrap panel-foot-row"><a class="panel-next" href="#services">Next: What We Do <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#idea">What's Your Idea?</a></div></div>
+</dialog>
+<dialog class="panel" id="panel-services" aria-labelledby="services-title">
+  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">03 / 04 · What We Do</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
+  <div class="panel-body">
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label sec-label">What We Do</p>
+        <h2 id="services-title">Three ways we give you your time back.</h2>
+      </div>
+      <div class="grid services-grid">
+        <article class="card service service-v">
+          <div>
+            <p class="label">01 · Customer experience and marketing</p>
+            <h3 id="svc-v">Meet <span class="v">V</span></h3>
+            <p><span class="v">V</span> is the AI assistant we build into your business. <span class="sub-line">It answers customers, follows up on leads and keeps your marketing on schedule, even when you're busy.</span></p>
+            <p class="start-with"><a href="#idea" data-need="customer-experience" aria-describedby="svc-v">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
+          </div>
+          <p class="signoff">Built by <em>Vega</em>. Run by <span class="v">V</span>.</p>
+        </article>
+        <article class="card service">
+          <p class="label">02 · Brand</p>
+          <h3 id="svc-brand">Brand builds</h3>
+          <p>We design your brand identity, online and offline, and put it everywhere your customers are already looking.</p>
+          <p class="start-with"><a href="#idea" data-need="brand" aria-describedby="svc-brand">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
+        </article>
+        <article class="card service">
+          <p class="label">03 · Growth</p>
+          <h3 id="svc-growth">Marketing &amp; partnership strategy</h3>
+          <p>For a growing business or a community project, we find where your people are, then build the campaigns and partnerships that bring them to you.</p>
+          <p class="start-with"><a href="#idea" data-need="marketing" aria-describedby="svc-growth">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
+        </article>
+      </div>
+    </div>
+  </section>
   <div class="wrap"><p class="motto"><span class="upright">You decide.</span> <span class="motto-b">We do the work.</span></p></div>
-
+  </div>
+  <div class="panel-foot"><div class="wrap panel-foot-row"><a class="panel-next" href="#process">Next: How We Work <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#idea">What's Your Idea?</a></div></div>
+</dialog>
+<dialog class="panel" id="panel-process" aria-labelledby="process-title">
+  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">04 / 04 · How We Work</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
+  <div class="panel-body">
   <section class="section" id="process" aria-labelledby="process-title">
     <div class="wrap">
       <div class="section-head">
@@ -1011,9 +1160,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       </div>
     </div>
   </section>
-
-  <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
-
+  </div>
+  <div class="panel-foot"><div class="wrap panel-foot-row"><a class="panel-next" href="#about">Next: About <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#idea">What's Your Idea?</a></div></div>
+</dialog>
+<dialog class="panel" id="panel-about" aria-labelledby="about-title">
+  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">About</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
+  <div class="panel-body">
   <section class="section about" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <p class="label sec-label">About</p>
@@ -1028,9 +1180,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       </div>
     </div>
   </section>
-
-  <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
-
+  </div>
+  <div class="panel-foot"><div class="wrap panel-foot-row"><a class="btn" href="#idea">What's Your Idea?</a></div></div>
+</dialog>
+<dialog class="panel" id="panel-idea" aria-labelledby="idea-title">
+  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">What's Your Idea?</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
+  <div class="panel-body">
   <section class="section" id="idea" aria-labelledby="idea-title">
     <div class="wrap contact">
       <div class="contact-aside">
@@ -1084,11 +1239,11 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       </div>
     </div>
   </section>
-
+  </div>
+</dialog>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
   <div class="wrap footer-row">
     <img src="/brand/bbv-seal-dark.svg" alt="Built by Vega seal" width="120" height="120">
     <p class="place">Chicago · New York City</p>
@@ -1219,14 +1374,76 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     document.head.appendChild(sc);
   }
 
-  // Go to the form, then focus the first field still empty.
+  // Go to the form (its panel), then focus the first field still empty.
   function toForm() {
-    document.getElementById('idea').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    openTo('idea');
     var first = ['f-name', 'f-email', 'f-message'].map(function (id) { return document.getElementById(id); })
       .filter(function (el) { return el && !el.value; })[0] || document.getElementById('f-name');
     if (first) first.focus({ preventScroll: true });
     loadTurnstile();
   }
+
+
+  // One-screen preview: each section lives in a panel (a native dialog) over the landing screen.
+  // Opening one adds a history entry, so the phone's Back closes it; a shared link like /#process opens it.
+  var openP = null;
+  function panelOf(id) { var el = id && document.getElementById(id); return el ? el.closest('dialog.panel') : null; }
+  function showPanel(p, id) {
+    if (openP && openP !== p) { openP.classList.remove('is-in'); openP.close(); }
+    if (!p.open) { p.showModal(); void p.offsetWidth; }
+    p.classList.add('is-in');
+    openP = p; root.classList.add('has-panel');
+    var t = document.getElementById(id), b = p.querySelector('.panel-body');
+    if (t && t !== p.querySelector('section')) t.scrollIntoView({ block: 'start' }); else b.scrollTop = 0;
+  }
+  function openTo(id) {
+    var p = panelOf(id); if (!p) return;
+    if (openP) history.replaceState({ panel: id }, '', '#' + id); else history.pushState({ panel: id }, '', '#' + id);
+    showPanel(p, id);
+  }
+  function closeNow() {
+    if (!openP) return;
+    var p = openP; openP = null; root.classList.remove('has-panel');
+    p.classList.remove('is-in'); p.close();
+  }
+  function closePanel() {
+    if (history.state && history.state.panel) history.back(); else { closeNow(); history.replaceState(null, '', location.pathname + location.search); }
+  }
+  window.addEventListener('popstate', function () {
+    var id = location.hash.slice(1), p = panelOf(id);
+    if (p) showPanel(p, id); else closeNow();
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.hasAttribute('data-need')) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!panelOf(id)) return;
+    e.preventDefault();
+    if (id === 'idea') toForm(); else openTo(id);
+  }, true);
+  [].forEach.call(document.querySelectorAll('dialog.panel'), function (p) {
+    p.addEventListener('cancel', function (e) { e.preventDefault(); closePanel(); });
+    p.querySelector('.panel-close').addEventListener('click', closePanel);
+    p.addEventListener('click', function (e) { if (e.target === p) closePanel(); });
+    // Swipe down on the bar to close (phones). The x button is always there too.
+    var bar = p.querySelector('.panel-bar'), y0 = null, dy = 0;
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' || e.target.closest('button')) return;
+      y0 = e.clientY; dy = 0; p.style.transition = 'none';
+    });
+    bar.addEventListener('pointermove', function (e) {
+      if (y0 === null) return; dy = Math.max(0, e.clientY - y0); p.style.transform = 'translateY(' + dy + 'px)';
+    });
+    function end() {
+      if (y0 === null) return; y0 = null; p.style.transition = ''; p.style.transform = '';
+      if (dy > 90) closePanel();
+    }
+    bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+  });
+  (function () {
+    var id = location.hash.slice(1);
+    if (panelOf(id)) { history.replaceState(null, '', location.pathname + location.search); openTo(id); }
+  })();
 
   // April preview: the idea line in the hero carries its words into the form's message.
   var ideaLine = document.getElementById('idea-line');

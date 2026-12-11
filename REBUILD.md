@@ -242,3 +242,10 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 ## Open questions for Daniel
 - Founder photo: added Dec 10 (see the copy edits entry). Bio copy done Dec 10.
 - Case-study picks and real results.
+
+## Dec 11, 2026: one-screen preview (branches one-a, one-c and their paper versions)
+- Preview only, not approved. The landing fits one screen like the April 20 page: header (status line, About, a menu button listing every section), the hero with the idea line, and a Contents row of tiles. Each tile opens its section in a panel over the screen (a native dialog). Desktop has no page scroll.
+- one-a: 4 tiles (Proof of concept, Our Approach, What We Do, How We Work). one-c: 3 tiles (The proof, What we do, How we work, which holds the approach and the steps).
+- Panels add a history entry, so the phone's Back button closes them; Esc, the x button, a click outside and a swipe down on the bar close them too. A shared link like /#process opens that panel.
+- Phones: a short contents page (about 1.4 screens); panels are full-height sheets with the close button on top and Next plus What's Your Idea? pinned at the bottom.
+- New small labels for Daniel to approve: "Contents", "No. 1 to 4", the tile tags ("7 parts", "4 principles", "3 services", "4 steps · dashboard") and "Next: ...". If a one-screen version is chosen, index.md and the spec need the new order.
