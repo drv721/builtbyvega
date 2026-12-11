@@ -1,9 +1,9 @@
-/* PREVIEW (one-a-paper): Ai & Shu, indigo ink and vermilion on unbleached cloth, with the approved Dec 9 blue theme as its dark mode. Not yet in brand/. */
+/* PREVIEW (one-a-paper): Ai & Shu. Indigo ink and vermilion on unbleached cloth by day; the same colors by night. Not yet in brand/. */
 /* Fonts (Google Fonts, SIL OFL 1.1): Instrument Serif (headings), Instrument Sans (body, buttons), JetBrains Mono (small labels) */
-/* Contrast on --bg, day: text 12.0:1, muted 5.9:1, accent 5.2:1, beige 8.7:1, email 8.7:1, field borders 3.7:1, button text 5.7:1.
-   Night (the Dec 9 theme, unchanged): text 14.6:1, muted 8.3:1, accent 6.8:1, beige 10.7:1, email 8.3:1, field borders 3.9:1, button text 5.3:1. */
+/* Contrast on --bg. Day: text 12.0:1, muted 5.9:1, accent 5.2:1, second ink 8.7:1, field borders 3.7:1, button text 5.7:1.
+   Night: text 14.3:1, muted 8.1:1, accent 6.1:1, second ink 8.7:1, field borders 4.0:1, button text 5.7:1. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Instrument Sans", Arial, sans-serif;
   --font-mono: "JetBrains Mono", Menlo, monospace;
@@ -20,18 +20,18 @@
   --card-line: #C6BBA7;   /* card borders */
   --field-line: #837968;  /* form field borders */
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111A2B;
-    --text: #F1EADF;
-    --muted: #A9B4C6;
-    --accent: #E48A6E;
-    --beige: #DAC9A6;
-    --button: #994639;
-    --on-button: #F1EADF;
-    --email: #8AB4F8;
-    --line: #26344F;
-    --card-line: #3A4C6E;
-    --field-line: #64789C;
-  }
+/* Night: the same pair turned over. Indigo becomes the page, the cloth becomes the ink, vermilion stays the accent. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141D36;          /* indigo night */
+  --text: #F2EDE3;        /* kinari */
+  --muted: #AEB5C4;
+  --accent: #F07A55;      /* vermilion, lifted for a dark page */
+  --beige: #A8BCE6;       /* second ink: pale indigo */
+  --button: #B03A1F;      /* same button by day and night */
+  --on-button: #FBF7EF;
+  --email: #A8BCE6;
+  --line: #26314F;
+  --card-line: #3A4770;
+  --field-line: #6B7BA3;
 }
