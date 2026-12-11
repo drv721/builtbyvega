@@ -1,22 +1,37 @@
-/* PAPER PREVIEW ONLY (branch "paper", Dec 11, 2026): oat paper version of the one-blue tokens, for Daniel to compare.
-   Not the brand: brand/tokens.css stays blue. Do not merge into rebuild or main without Daniel's decision. */
+/* PREVIEW (one-a-paper): Ai & Shu, indigo ink and vermilion on unbleached cloth, with the approved Dec 9 blue theme as its dark mode. Not yet in brand/. */
 /* Fonts (Google Fonts, SIL OFL 1.1): Instrument Serif (headings), Instrument Sans (body, buttons), JetBrains Mono (small labels) */
-/* Contrast measured on --bg: text 13.1:1, muted 6.3:1, accent 6.2:1, beige 5.3:1, email 7.0:1, field borders 3.7:1. Button text on --button 6.9:1. */
+/* Contrast on --bg, day: text 12.0:1, muted 5.9:1, accent 5.2:1, beige 8.7:1, email 8.7:1, field borders 3.7:1, button text 5.7:1.
+   Night (the Dec 9 theme, unchanged): text 14.6:1, muted 8.3:1, accent 6.8:1, beige 10.7:1, email 8.3:1, field borders 3.9:1, button text 5.3:1. */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Instrument Sans", Arial, sans-serif;
   --font-mono: "JetBrains Mono", Menlo, monospace;
 
-  --bg: #F1EADF;          /* oat paper */
-  --text: #2B211C;        /* espresso ink */
-  --muted: #5E5248;       /* secondary text */
-  --accent: #973421;      /* brick: labels, italic words, step numbers, links, place line */
-  --beige: #7A5A36;       /* tan ink: rules above pillars and steps, tag outlines, link underlines */
-  --button: #973421;      /* button fill */
-  --on-button: #FAF6EF;   /* button text */
-  --email: #2B4C8C;       /* email links */
-  --line: #D6C9B5;        /* hairlines */
-  --card-line: #C4B49C;   /* card borders (cards have no fill) */
-  --field-line: #857664;  /* form field borders */
+  --bg: #F2EDE3;          /* kinari, unbleached cloth */
+  --text: #1F2B47;        /* ai, indigo ink */
+  --muted: #545A67;       /* secondary text */
+  --accent: #B03A1F;      /* shu, vermilion: labels, italic words, links */
+  --beige: #26416D;       /* second ink: tags, rules, outlines (indigo) */
+  --button: #B03A1F;      /* button fill */
+  --on-button: #FBF7EF;   /* button text */
+  --email: #26416D;       /* email links */
+  --line: #DDD4C4;        /* hairlines */
+  --card-line: #C6BBA7;   /* card borders */
+  --field-line: #837968;  /* form field borders */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111A2B;
+    --text: #F1EADF;
+    --muted: #A9B4C6;
+    --accent: #E48A6E;
+    --beige: #DAC9A6;
+    --button: #994639;
+    --on-button: #F1EADF;
+    --email: #8AB4F8;
+    --line: #26344F;
+    --card-line: #3A4C6E;
+    --field-line: #64789C;
+  }
 }
