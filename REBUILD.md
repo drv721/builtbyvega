@@ -214,6 +214,8 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - Next: ledger language in labels and tags (copy, needs Daniel's OK).
 - After the first previews: Daniel asked that the whole first screen fit on desktop and take less room. Headline now sized by screen height too (176 px at 1440 by 800, was 208), hero padding cut, pale V sized to the screen. Grid halved again (26%). Fits at 1280 by 720 through 2560 by 1300.
 
+- April layout preview (branches `april` and `april-paper`, comparison only): the April 20 page's arrangement for the whole site. Desktop hero with the headline left and the intro, buttons and coin right; every section gets a left label rail and a hairline on top; services, approach and steps become ruled columns; mono nav; smaller section headings.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle

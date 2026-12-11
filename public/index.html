@@ -668,6 +668,52 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ===== April layout (branch "april", Dec 11, 2026): the April 20 coming-soon page's arrangement applied to the whole site.
+   Preview for comparison only. Desktop: headline left, intro right, a left label rail for every section, ruled columns. ===== */
+.site-header .nav a:not(.btn) { font: 500 .75rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.brand-link .lockup { height: clamp(56px, 9vw, 60px); }
+.section { border-top: 1px solid var(--line); padding: clamp(40px, 5vw, 64px) 0; }
+.section-head h2, .about h2, .contact-aside h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+.section-head p:not(.label) { font-size: 1rem; }
+.sec-label { flex-direction: column; align-items: flex-start; gap: 6px; }
+.pillars h3, .steps h3 { font-size: 1.375rem; }
+.service h3 { font-size: clamp(1.5rem, 2.2vw, 1.875rem); }
+.about p:not(.label) { font-size: 1.0625rem; }
+.motto { font-size: clamp(1.5rem, 3vw, 2.25rem); padding: clamp(28px, 3.5vw, 40px) 0; }
+@media (min-width: 960px) {
+  /* Hero: headline on the left, intro, buttons and coin on the right, the pale V between them */
+  .hero-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .hero h1 { grid-column: 1; font-size: clamp(5rem, min(10vw, calc((100svh - 330px) / 1.8)), 10rem); }
+  .hero-body { grid-column: 2; grid-row: 1; margin-top: .6em; }
+  .hero-v { left: 56%; right: auto; transform: translate(-50%, -50%); }
+  .hero .coin, .hero .coin.is-beside { position: static !important; width: 168px !important; height: 168px !important; margin: 40px 0 0 !important; visibility: visible !important; }
+  html.coin-in-header .hero .coin { display: block; }
+  html.coin-in-header .head-coin { display: none; }
+  html.coin-in-header .lockup-seal { visibility: visible; }
+  /* Every section: a label rail on the left, the content on the right, a hairline on top */
+  .section > .wrap:not(.contact) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); column-gap: clamp(24px, 3vw, 40px); row-gap: 0; }
+  .section > .wrap:not(.contact) > *, .section > .wrap:not(.contact) .section-head > * { grid-column: 2; }
+  .section > .wrap:not(.contact) .section-head { display: contents; }
+  .section > .wrap:not(.contact) .section-head > p:not(.label) { margin-bottom: clamp(28px, 3.5vw, 40px); }
+  .section > .wrap:not(.contact) .sec-label { grid-column: 1; grid-row: 1 / span 12; align-self: start; padding-top: .5em; }
+  .section > .wrap:not(.contact) h2 { margin-bottom: 12px; }
+  .contact { grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 6fr); }
+  .contact { column-gap: clamp(24px, 3vw, 40px); }
+  .contact-aside { grid-column: 1 / 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: clamp(24px, 3vw, 40px); align-content: start; }
+  .contact-aside .sec-label { grid-column: 1; grid-row: 1 / span 4; padding-top: .5em; }
+  .contact-aside > :not(.sec-label) { grid-column: 2; }
+  .contact > .card { grid-column: 3; }
+  /* Ruled columns instead of boxes, like April's "In progress" row */
+  .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--card-line); border-bottom: 1px solid var(--card-line); }
+  .services-grid .service-v { grid-column: auto; grid-template-columns: 1fr; align-items: start; border-top: 0; }
+  .services-grid .card { border: 0; border-left: 1px solid var(--card-line); padding: 28px clamp(20px, 2.4vw, 32px) 32px; }
+  .services-grid .card:first-child { border-left: 0; padding-left: 0; }
+  .signoff { font-size: 1.5rem; }
+  .pillars, .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--card-line); border-bottom: 1px solid var(--card-line); }
+  .pillars li, .steps li { border-top: 0; border-left: 1px solid var(--card-line); padding: 24px clamp(16px, 2vw, 28px) 28px; }
+  .pillars li:first-child, .steps li:first-child { border-left: 0; padding-left: 0; }
+}
 </style>
 </head>
 <body>
@@ -711,12 +757,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <a class="btn" href="#idea">What's Your Idea?</a>
           <a class="text-link" href="#proof">See the proof <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5"/></svg></a>
         </div>
-      </div>
-    </div>
     <div class="coin" id="coin" aria-hidden="true">
       <div class="coin-spin">
         <div class="coin-face coin-front"><img src="/brand/bbv-seal-solid-dark.svg" alt="" width="120" height="120"></div>
         <div class="coin-face coin-back"><img src="/brand/bbv-seal-dark.svg" alt="" width="120" height="120"></div>
+      </div>
+    </div>
       </div>
     </div>
   </section>
