@@ -38,7 +38,7 @@ Then five beats. Each one has a time stamp label, a short heading, a line or two
 
 **1. 11:31 AM · The Bronx**
 - Heading: *A ballgame on mute.*
-- Text: "A broadcaster gave a new player a nickname, and a friend in Pennsylvania texted: "We should trademark Southside Shogun." He was kidding. Probably."
+- Text: "A broadcaster gave a new player a nickname, and a friend in another state texted: "We should trademark Southside Shogun." He was kidding. Probably."
 - Drawing: a wall clock at 11:31 and a phone with a text bubble.
 
 **2. 15 minutes**
