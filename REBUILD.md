@@ -216,6 +216,8 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 
 - April layout preview (branches `april` and `april-paper`, comparison only): the April 20 page's arrangement for the whole site. Desktop hero with the headline left and the intro, buttons and coin right; every section gets a left label rail and a hairline on top; services, approach and steps become ruled columns; mono nav; smaller section headings.
 
+- April B rebuilt closer to the April 20 screenshot (Daniel: "still not seeing today's content in April's layout"): "activated." underlined; the intro on the right with a ruled one-line "What's Your Idea?" field (words carry into the form's message) in place of April's email line; What We Do moved up to sit under the hero as April's three-column row (section order changes, so index.md would follow if chosen); the header button stays hidden on desktop while the idea line is on screen.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
