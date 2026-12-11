@@ -1064,6 +1064,28 @@ a.status:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
   .tiles li { flex: 1; display: flex; }
   .tiles li .tile { flex: 1; align-items: center; align-content: center; }
 }
+
+/* Type scale (Daniel, Dec 11): one size per kind of text.
+   Serif: hero, card titles, subheads (--t-sub). Sans: lead, body (--t-body), small (--t-small), buttons (--t-btn).
+   Mono: one label style (--t-label, .14em, ink or accent only). The mini dashboard picture keeps its own small sizes. */
+:root { --t-sub: 1.75rem; --t-body: 1.0625rem; --t-small: .875rem; --t-btn: 1rem; --t-label: .75rem; }
+@media (max-width: 959px) { :root { --t-sub: 1.375rem; } }
+@media (min-width: 960px) { :root { --t-sub: clamp(1.375rem, 3vh, 1.75rem); } }
+
+.pillars h3, .steps h3, .service h3, .slide-text h3, .dash-text h3, .motto, .signoff, .tile-t,
+dialog.panel .pillars h3, dialog.panel .steps h3, dialog.panel .service h3, dialog.panel .slide-text h3, dialog.panel .dash-text h3, dialog.panel .motto, dialog.panel .signoff, #process .dash h3 { font-size: var(--t-sub); }
+
+.section-head p:not(.label), dialog.panel .section-head p:not(.label), #process .dash-text p:not(.label), .dash-text p:not(.label) { font-size: var(--t-body); }
+.footer-row .meta, .site-footer .meta { font-size: var(--t-small); }
+.btn, .nav .btn, .panel-foot .btn, .slide-text .btn, .idea-line .idea-row button.btn { font-size: var(--t-btn); }
+
+.label, .tile-n, .tile-tag, .beat-stamp, .tally dt, .head-about, .head-status, .panel-prev, .panel-next,
+.steps h3 .num, dialog.panel .steps h3 .num, .services-grid .service .label,
+.shot figcaption, .wipe figcaption { font-size: var(--t-label); letter-spacing: .14em; }
+.dash-text .text-link { font-weight: 500; }
+.panel-prev, .tally dt, .service .label { color: var(--text); }
+.tally dd { font-family: var(--font-display); font-weight: 400; }
+dialog.panel .about-text p { color: var(--muted); }
 </style>
 </head>
 <body>
