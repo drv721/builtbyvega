@@ -6,16 +6,8 @@
 <title>Sample dashboard | Built by Vega</title>
 <meta name="description" content="A read-only sample of the private dashboard every Built by Vega client gets. The business and data are made up.">
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F2EDE3">
-<script>
-/* Light or dark: the visitor's own choice if they made one, otherwise their device setting. Set before the page paints. */
-(function () {
-  var t; try { t = localStorage.getItem('bbv-theme'); } catch (e) {}
-  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', t);
-})();
-</script>
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#FEFCF8">
 <link rel="icon" href="/brand/bbv-mark-solid-dark.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/bbv-mark-solid-dark-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/brand/bbv-mark-solid-dark-180.png">
@@ -116,7 +108,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   <div class="topbar-row">
     <a class="back" href="/#process">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4"/></svg>
-      <img src="/brand/bbv-mark-light-aishu.svg" data-night="/brand/bbv-mark-dark-aishu.svg" alt="" width="36" height="36">
+      <img src="/brand/bbv-mark-light-aishu.svg" alt="" width="36" height="36">
       Back to Built by Vega
     </a>
     <div class="badges">
@@ -210,7 +202,5 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   </main>
 </div>
 
-<script>(function () { var t = document.documentElement.getAttribute("data-theme"); if (t === "dark") [].forEach.call(document.querySelectorAll("img[data-night]"), function (im) { im.src = im.getAttribute("data-night"); }); })();</script>
-<script>(function () { var t = document.documentElement.getAttribute("data-theme"); if (t === "dark") [].forEach.call(document.querySelectorAll("img[data-night]"), function (im) { im.src = im.getAttribute("data-night"); }); })();</script>
 </body>
 </html>

@@ -283,3 +283,11 @@ No copy changed, so index.md and llms.txt are unchanged.
 - Sections: positioning, five values (each with what it costs us), voice and message order, logo, Ai & Shu color with contrast numbers, type, layout and motion, applications, the four-step brand build, and open decisions.
 - Marked pending Daniel's sign-off: the Ai & Shu palette and dark mode, the values, objections and positioning statement, logo clear space (a quarter of the seal's width) and smallest sizes (64 px seal, 140 px lockup), and one paper white for the solid stamp (#FAF6EF in the file, #FBF7EF on buttons).
 - No site files changed.
+
+## 2026-12-11: palette refined to three colors, light only (preview)
+- Daniel's call: too many colors (16 hex values across day and night), Kinari read too dark on desktop and phone, and Ai buzzed beside Shu where they touch (lockup, "Ideas, activated."). Refine, don't replace.
+- The palette is now three colors. Paper #FEFCF8 (Silk #FCFAF2 lightened 50% with white, chosen for its warm undertone). Ai #202637 (option D: most of the blue taken out of #1F2B47, so it sits quietly beside vermilion). Shu #B03A1F (unchanged).
+- Every other value is Ai mixed into the paper at a set strength and saved as a fixed color: muted 75%, field borders 55%, card lines 28%, hairlines 14%. The second ink (#26416D) is gone; tags, outlines and email links use Ai. Contrast on the paper: text 14.7:1, muted 6.5:1, Shu 5.9:1, field borders 3.5:1, button text 5.9:1.
+- Light only (Daniel, Dec 11): dark mode, the light/dark switch and the night logo files are removed. Both pages declare `color-scheme: only light`, Chrome's documented opt-out from forced darkening. Samsung Internet may still darken pages on its own; only a real Samsung phone shows how. The spam check (Turnstile) now uses its light look.
+- The preview logo files (public/brand/*-light-aishu.svg) are recolored to the new ink and paper; the solid stamp's white is now the page paper, which settles the two-whites question. brand/ masters are untouched.
+- Checks: every panel fits at 1440x800, 1280x720 and 1920x1080; accessibility scan clean on both pages; panel flow, phone header and phone second screen unchanged.

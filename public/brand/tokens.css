@@ -1,37 +1,23 @@
-/* PREVIEW (one-a-paper): Ai & Shu. Indigo ink and vermilion on unbleached cloth by day; the same colors by night. Not yet in brand/. */
+/* PREVIEW (one-a-paper): Ai & Shu, refined Dec 11, 2026. Three colors, light only: paper, Ai ink and Shu vermilion. Not yet in brand/. */
 /* Fonts (Google Fonts, SIL OFL 1.1): Instrument Serif (headings), Instrument Sans (body, buttons), JetBrains Mono (small labels) */
-/* Contrast on --bg. Day: text 12.0:1, muted 5.9:1, accent 5.2:1, second ink 8.7:1, field borders 3.7:1, button text 5.7:1.
-   Night: text 14.3:1, muted 8.1:1, accent 6.1:1, second ink 8.7:1, field borders 4.0:1, button text 5.7:1. */
+/* The palette is the first three values below. Every other value is Ai mixed into the paper at a set strength, saved as a fixed color.
+   Contrast on --bg: text 14.7:1, muted 6.5:1, accent 5.9:1, field borders 3.5:1, button text 5.9:1 on Shu. */
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Instrument Sans", Arial, sans-serif;
   --font-mono: "JetBrains Mono", Menlo, monospace;
 
-  --bg: #F2EDE3;          /* kinari, unbleached cloth */
-  --text: #1F2B47;        /* ai, indigo ink */
-  --muted: #545A67;       /* secondary text */
+  --bg: #FEFCF8;          /* paper: Silk lightened 50% */
+  --text: #202637;        /* ai, indigo ink */
   --accent: #B03A1F;      /* shu, vermilion: labels, italic words, links */
-  --beige: #26416D;       /* second ink: tags, rules, outlines (indigo) */
-  --button: #B03A1F;      /* button fill */
-  --on-button: #FBF7EF;   /* button text */
-  --email: #26416D;       /* email links */
-  --line: #DDD4C4;        /* hairlines */
-  --card-line: #C6BBA7;   /* card borders */
-  --field-line: #837968;  /* form field borders */
-}
-/* Night: the same pair turned over. Indigo becomes the page, the cloth becomes the ink, vermilion stays the accent. */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #141D36;          /* indigo night */
-  --text: #F2EDE3;        /* kinari */
-  --muted: #AEB5C4;
-  --accent: #F07A55;      /* vermilion, lifted for a dark page */
-  --beige: #A8BCE6;       /* second ink: pale indigo */
-  --button: #B03A1F;      /* same button by day and night */
-  --on-button: #FBF7EF;
-  --email: #A8BCE6;
-  --line: #26314F;
-  --card-line: #3A4770;
-  --field-line: #6B7BA3;
+
+  --muted: #585C67;       /* Ai at 75%: secondary text */
+  --beige: #202637;       /* tags, rules, outlines: Ai */
+  --button: #B03A1F;      /* button fill: Shu */
+  --on-button: #FEFCF8;   /* button text: paper */
+  --email: #202637;       /* email links: Ai */
+  --line: #DFDEDD;        /* Ai at 14%: hairlines */
+  --card-line: #C0C0C2;   /* Ai at 28%: card borders */
+  --field-line: #84868E;  /* Ai at 55%: form field borders */
 }
