@@ -1,6 +1,6 @@
 # Built by Vega
 
-Chicago · New York City
+Chicago · New York City · Taking new projects
 
 The same words as https://builtbyvega.com/, in plain text.
 

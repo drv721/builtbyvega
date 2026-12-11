@@ -61,17 +61,20 @@ Master files in `brand/logo/`, all Chicago first. The site uses copies in `publi
 Never redraw, recolor or rebuild the logo in CSS or text.
 
 ## Components
-- Buttons: pill, `--button` fill, `--on-button` text, Instrument Sans. Main label everywhere: "What's Your Idea?" (with the question mark, Daniel Dec 9).
+- Buttons: square corners (2 px), `--button` fill, `--on-button` text, Instrument Sans. Main label everywhere: "What's Your Idea?" (with the question mark, Daniel Dec 9).
 - Arrow button: 52 px circle, `--beige` ring, down arrow, goes to Our Approach.
-- Cards: outline only, `--card-line` border, rounded corners; the V card adds a 3 px `--beige` top rule.
+- Cards: outline only, `--card-line` border, square corners (Dec 11 heritage refinement; the story player, renders, photo and fields are square too); the V card adds a 3 px `--beige` top rule.
 - Pillars and steps: a `--card-line` rule on top (was `--beige` until Daniel asked for quieter lines, Dec 10), mono accent number or label. The four Our Approach pillar headings are `--beige` to break up the white (Daniel, Dec 10).
 - Tags ("Sample"): mono, `--beige` outline.
 - Links: accent with underline; email links in `--email`. Never color alone.
-- Rules: 1 px `--line`. Section dividers are drafting dimension lines (a hairline with end ticks).
+- Rules: 1 px `--line`. Section dividers are off (Dec 11): the page background carries the structure instead.
+- Background: drafting columns like the April 2026 coming-soon page, 12 hairlines across the page (6 below 700 px) in `--line` at 52%.
+- Dateline: a small mono line above the header, "Taking new projects" with an accent dot, then "Chicago · New York City" (phones show the status only).
+- Hero: headline up to 13rem on two lines, smaller subhead, a filled "What's Your Idea?" plus a "See the proof" text link, and a big pale upright V behind it on the right (`--line` at 34%, decorative, hidden from screen readers).
 
 ## Page structure (locked by the spec)
 1. Sticky header: lockup, Our Approach, What We Do, How We Work, About, "What's Your Idea?" button. Below 960 px the links fold into a Menu button. Where there is no hero coin, the lockup's seal turns as the coin.
-2. Hero: "Ideas, *activated.*", the two lines of copy, "What's Your Idea?" and the arrow button, the coin.
+2. Hero: "Ideas, *activated.*", the two lines of copy, "What's Your Idea?" and the "See the proof" link, the pale V, the coin.
 3. Our Approach: four pillars.
 4. What We Do: three cards (V card first), "Start with this" links, closing line.
 5. How We Work: four steps, then the dashboard block linking to /sample-dashboard.
@@ -83,7 +86,7 @@ Never redraw, recolor or rebuild the logo in CSS or text.
 
 ## The coin
 - Two sides: the solid stamp in front, the seal on the back. It turns once every 6 s at an even speed, without pauses. With reduced motion it stands still, front facing.
-- A small script places it (Daniel, Dec 9 proofing): horizontally halfway between the right edge of the hero text (headline, paragraph and buttons) and the side of the page; vertically halfway between the top of the headline and the bottom of the buttons. Up to 300 px wide and shrunk until it is at least 28 px from every line of text. If it would be smaller than 132 px, there is no hero coin: the seal in the header becomes the same turning coin instead (Daniel, Dec 10): solid stamp in front, seal on the back, one even turn every 6 s, laid exactly over the lockup's seal. Always the case below 700 px. With reduced motion the header keeps the still seal.
+- A small script places it (Daniel, Dec 9 proofing): horizontally halfway between the right edge of the hero text (headline, paragraph and buttons) and the side of the page; vertically halfway between the top of the headline and the bottom of the buttons. Up to 264 px wide (300 until Dec 11) and shrunk until it is at least 28 px from every line of text. If it would be smaller than 132 px, there is no hero coin: the seal in the header becomes the same turning coin instead (Daniel, Dec 10): solid stamp in front, seal on the back, one even turn every 6 s, laid exactly over the lockup's seal. Always the case below 700 px. With reduced motion the header keeps the still seal.
 - On screens 700 px and wider it stays hidden until placed, so nothing below jumps.
 - The spec says copper foil. The brand bans gradients and glows, so the coin uses the seal files' flat colors with no foil sheen.
 

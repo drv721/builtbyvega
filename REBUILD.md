@@ -207,6 +207,12 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 
 - Captions moved under each render (nothing covers a product). Tagline moved out of What We Do into its own ruled band before How We Work, and reworded to "You decide. We do the work." (Daniel: "calls" read as phone calls). Directory listings already submitted still say "You make the calls"; update them when next editing a listing. Dashboard preview on phones: no icon rail, project cards as single rows.
 
+### 2026-12-11 (heritage refinement, after the April page)
+- Daniel picked the April 20 coming-soon page as the look to learn from: one big headline, everything else small, page-wide column lines, a mono dateline. Refinement, not a redesign.
+- Done: graph-paper idea dropped for April-style columns (12, faint; 6 on phones); wider frame (1360 px); slimmer header; dateline "Taking new projects · Chicago · New York City"; bigger hero (up to 13rem, two lines), smaller subhead; arrow button replaced by a "See the proof" text link; big pale V behind the hero on the right; coin up to 264 px; square corners on buttons, cards, player, renders, photo and fields. Section dividers off.
+- Paper (oat background) built as a second preview on branch `paper` for comparison only. Blue stays the brand unless Daniel decides otherwise.
+- Next: ledger language in labels and tags (copy, needs Daniel's OK).
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
