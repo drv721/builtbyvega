@@ -679,9 +679,9 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .lockup-seal { visibility: hidden; }
 }
 @media (min-width: 960px) {
-  .hero-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 5vw, 80px); align-items: start; }
-  .hero h1 { grid-column: 1; font-size: calc((clamp(5rem, min(10vw, calc((100svh - 330px) / 1.8)), 10rem)) * .8); }
-  .hero-body { grid-column: 2; grid-row: 1; margin-top: .6em; }
+  .hero-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 5vw, 80px); align-items: center; } /* headline centered on the right column (Daniel, Dec 11) */
+  .hero h1 { grid-column: 1; top: -.035em; font-size: calc((clamp(5rem, min(10vw, calc((100svh - 330px) / 1.8)), 10rem)) * .8); }
+  .hero-body { grid-column: 2; grid-row: 1; margin-top: 0; }
   .hero .actions { margin-top: 24px; }
 }
 /* ===== April layout (branch "april", Dec 11, 2026): the April 20 coming-soon page's arrangement applied to the whole site.
