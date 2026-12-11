@@ -212,6 +212,7 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - Done: graph-paper idea dropped for April-style columns (12, faint; 6 on phones); wider frame (1360 px); slimmer header; dateline "Taking new projects · Chicago · New York City"; bigger hero (up to 13rem, two lines), smaller subhead; arrow button replaced by a "See the proof" text link; big pale V behind the hero on the right; coin up to 264 px; square corners on buttons, cards, player, renders, photo and fields. Section dividers off.
 - Paper (oat background) built as a second preview on branch `paper` for comparison only. Blue stays the brand unless Daniel decides otherwise.
 - Next: ledger language in labels and tags (copy, needs Daniel's OK).
+- After the first previews: Daniel asked that the whole first screen fit on desktop and take less room. Headline now sized by screen height too (176 px at 1440 by 800, was 208), hero padding cut, pale V sized to the screen. Grid halved again (26%). Fits at 1280 by 720 through 2560 by 1300.
 
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
