@@ -174,7 +174,7 @@ body {
   margin: 0;
   /* Drafting columns behind everything, like a printed layout sheet: twelve hairlines across the page. Faint on purpose. */
   background-color: var(--bg);
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--line) 52%, transparent) 1px, transparent 1px);
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--line) 26%, transparent) 1px, transparent 1px);
   background-size: calc(100% / 12) 100%;
   color: var(--text);
   font: 400 1.0625rem/1.6 var(--font-body);
@@ -306,9 +306,9 @@ main:focus { outline: none; }
 }
 
 /* Hero */
-.hero { position: relative; overflow: hidden; padding: clamp(56px, 11vw, 128px) 0 clamp(64px, 10vw, 128px); }
+.hero { position: relative; overflow: hidden; padding: clamp(32px, 6vh, 72px) 0 clamp(40px, 7vh, 80px); }
 .hero-inner { position: relative; }
-.hero h1 { position: relative; z-index: 1; width: fit-content; max-width: 100%; font-size: clamp(5rem, 17vw, 13rem); line-height: .86; letter-spacing: -0.025em; }
+.hero h1 { position: relative; z-index: 1; width: fit-content; max-width: 100%; font-size: clamp(4.5rem, min(14vw, calc((100svh - 430px) / 1.8)), 11rem); line-height: .86; letter-spacing: -0.025em; }
 .hero h1 em { display: block; }
 .hero h1 em { font-style: italic; color: var(--accent); }
 .hero-body { position: relative; z-index: 1; margin-top: clamp(28px, 4vw, 40px); }
@@ -317,7 +317,7 @@ main:focus { outline: none; }
 .text-link svg { width: 14px; height: 14px; color: var(--accent); }
 /* The big pale V behind the hero: upright Instrument Serif, texture only */
 .hero-v { position: absolute; z-index: 0; right: 2%; top: 50%; transform: translateY(-50%); pointer-events: none;
-  font: 400 clamp(22rem, 46vw, 44rem)/.8 var(--font-display); color: color-mix(in srgb, var(--line) 34%, transparent); }
+  font: 400 clamp(18rem, min(40vw, 72svh), 40rem)/.8 var(--font-display); color: color-mix(in srgb, var(--line) 34%, transparent); }
 @media (max-width: 699px) { .hero-v { right: auto; left: 72%; transform: translate(-50%, -50%); font-size: 26rem; } }
 .lede { max-width: 44ch; font-size: clamp(1.0625rem, 1.6vw, 1.1875rem); line-height: 1.5; }
 .lede .then { display: block; margin-top: .5em; color: var(--muted); text-wrap: balance; }

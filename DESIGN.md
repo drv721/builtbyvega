@@ -68,9 +68,9 @@ Never redraw, recolor or rebuild the logo in CSS or text.
 - Tags ("Sample"): mono, `--beige` outline.
 - Links: accent with underline; email links in `--email`. Never color alone.
 - Rules: 1 px `--line`. Section dividers are off (Dec 11): the page background carries the structure instead.
-- Background: drafting columns like the April 2026 coming-soon page, 12 hairlines across the page (6 below 700 px) in `--line` at 52%.
+- Background: drafting columns like the April 2026 coming-soon page, 12 hairlines across the page (6 below 700 px) in `--line` at 26% (halved Dec 11 after the first preview).
 - Dateline: a small mono line above the header, "Taking new projects" with an accent dot, then "Chicago · New York City" (phones show the status only).
-- Hero: headline up to 13rem on two lines, smaller subhead, a filled "What's Your Idea?" plus a "See the proof" text link, and a big pale upright V behind it on the right (`--line` at 34%, decorative, hidden from screen readers).
+- Hero: fits the first screen on desktop (headline sized by screen width and height, up to 11rem) on two lines, smaller subhead, a filled "What's Your Idea?" plus a "See the proof" text link, and a big pale upright V behind it on the right (`--line` at 34%, decorative, hidden from screen readers).
 
 ## Page structure (locked by the spec)
 1. Sticky header: lockup, Our Approach, What We Do, How We Work, About, "What's Your Idea?" button. Below 960 px the links fold into a Menu button. Where there is no hero coin, the lockup's seal turns as the coin.
