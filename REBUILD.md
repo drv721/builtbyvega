@@ -201,6 +201,10 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 ### 2026-12-11 (proof story, story player)
 - Daniel found the stacked version far too long on phones and asked for it to play like a slideshow when scrolled to, with the renders moving with the narration and a pencil drawing in real time, keeping the whole story (45 to 60 seconds is fine). Rebuilt `#proof` as one frame with seven slides that plays once (about 65 s), then shows Replay. Pause, back, next, dots, tap to pause, swipe. Pauses when off screen or when the tab is hidden. Reduced motion: no autoplay, no pencil, complete slides. Flip cards and slider removed. Each render now shows the tool that made it, and `index.md` lists the same. Checks: axe clean, no sideways scroll at 320 px, iPhone 13 and 1440 px, keyboard and swipe work. Not pushed yet.
 
+### 2026-12-11 (density and heritage pass)
+- Daniel: the site took too much space and lacked the heritage feel. Section spacing cut about 40% (desktop 120 to 76 px max, phones 80 to 52 px), each section label numbered in italic serif ("No. 1" to "No. 6"), process steps and approach points become ledger rows on phones. Replaces "generous space" in DESIGN.md and CLAUDE.md. Phone page 11.7 to 10.8 screens, desktop 7.4 to 6.7. Next candidates: smaller dashboard preview and tighter service cards on phones.
+- Proof story: tools note under the player removed (each render names its tool); Claude's tool suggestion moved into beat 3. Sakura Bomber holds 3.2 s; slide 5 now sketches the sling bag and wipes the render over it; pencil draws for the whole slide when no render follows; each slide starts empty so no render shows through a change.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle

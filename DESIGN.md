@@ -4,7 +4,7 @@
 
 ## Principles
 - Proof first, sales second. The page exists to verify a reputation, then to collect leads.
-- Modern with a heritage look: generous space, thin rules, outlined cards on lake blue.
+- Modern with a heritage look: printed-program density (Dec 11), thin rules, numbered sections ("No. 1"), ledger rows on phones, outlined cards on lake blue. Sections are 48 to 76 px apart on desktop, 52 px on phones.
 - No gradients, no glows. Motion is limited to the few moves listed under "Signature details".
 - Brand, copy and voice are locked by the spec. Audits and skills may suggest changes to colors, fonts, logo or copy; those go into REBUILD.md as notes and are not applied.
 

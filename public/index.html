@@ -353,8 +353,13 @@ html.js .draft-rule:not(.is-drawn)::before { transform: scaleX(0); }
 html.js .draft-rule:not(.is-drawn)::after { opacity: 0; }
 
 /* Sections */
-.section { padding: clamp(64px, 10vw, 120px) 0; }
-.section-head { display: grid; gap: 14px; margin-bottom: clamp(36px, 5vw, 56px); }
+.section { padding: clamp(48px, 6vw, 76px) 0; }
+.section-head { display: grid; gap: 12px; margin-bottom: clamp(28px, 3.5vw, 40px); }
+/* Heritage numbering: each section is numbered like a printed program ("No. 4"). */
+main { counter-reset: sec; }
+.section { counter-increment: sec; }
+.sec-label { display: flex; align-items: baseline; gap: 12px; }
+.sec-label::before { content: "No. " counter(sec); font: italic 400 1.125rem/1 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--beige); }
 .section-head h2 { font-size: clamp(2.5rem, 6.5vw, 4.25rem); max-width: 30ch; }
 @media (min-width: 900px) { .nowrap-lg { white-space: nowrap; } }
 .nowrap { white-space: nowrap; }
@@ -590,14 +595,19 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .draft-v { left: 18px; }
   .hero h1 { font-size: 3rem; }
   .lede { font-size: 1.0625rem; }
-  .section { padding: 80px 0; }
-  .section-head { margin-bottom: 40px; }
+  .section { padding: 52px 0; }
+  .section-head { margin-bottom: 28px; }
   .section-head h2 { font-size: 2rem; }
   #approach-title { font-size: clamp(1.5rem, 7.6vw, 2rem); }
   .section-head.fit .sentence { display: block; }
   .section-head p:not(.label) { font-size: 1rem; }
-  .pillars, .steps { gap: 40px; }
-  .pillars h3, .steps h3 { font-size: 1.5rem; }
+  /* Ledger rows: a thin rule between rows, the number in its own column. */
+  .pillars, .steps { gap: 0; }
+  .pillars li, .steps li { padding: 16px 0 18px; }
+  .pillars li:last-child, .steps li:last-child { border-bottom: 1px solid var(--card-line); }
+  .steps li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 8px; }
+  .steps .num { grid-row: span 2; margin: 6px 0 0; }
+  .pillars h3, .steps h3 { font-size: 1.375rem; margin-bottom: 4px; }
   .service h3 { font-size: 1.625rem; }
   .dash h3 { font-size: 1.75rem; }
   .about p:not(.label) { font-size: 1.0625rem; }
@@ -677,7 +687,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   <section class="section proof" id="proof" aria-labelledby="proof-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">Proof of concept</p>
+        <p class="label sec-label">Proof of concept</p>
         <h2 id="proof-title">From a random text <span class="nowrap-lg">to a brand concept in 12&nbsp;hours.</span></h2>
         <p>Ideas don't wait for a meeting. This one started in a hospital waiting room.</p>
       </div>
@@ -792,7 +802,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   <section class="section" id="approach" aria-labelledby="approach-title">
     <div class="wrap">
       <div class="section-head fit">
-        <p class="label">Our Approach</p>
+        <p class="label sec-label">Our Approach</p>
         <h2 id="approach-title"><span class="sentence">You're the expert at what you do.</span> <span class="sentence">We're the experts behind it.</span></h2>
         <p>We combine real-world experience with the latest technology <span class="sub-line">to build your <span class="nowrap">behind-the-scenes</span> team, so you can grow at your own pace.</span></p>
       </div>
@@ -810,7 +820,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   <section class="section" id="services" aria-labelledby="services-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">What We Do</p>
+        <p class="label sec-label">What We Do</p>
         <h2 id="services-title">Three ways we give you your time back.</h2>
       </div>
       <div class="grid services-grid">
@@ -845,7 +855,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   <section class="section" id="process" aria-labelledby="process-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">How We Work</p>
+        <p class="label sec-label">How We Work</p>
         <h2 id="process-title">Four steps, no surprises.</h2>
       </div>
       <ol class="steps">
@@ -882,7 +892,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 
   <section class="section about" id="about" aria-labelledby="about-title">
     <div class="wrap">
-      <p class="label">About</p>
+      <p class="label sec-label">About</p>
       <h2 id="about-title">Meet the founder</h2>
       <div class="about-body">
         <img class="founder-photo" src="/images/dan-vega.jpg" width="800" height="800" alt="Dan Vega, founder of Built by Vega, in a gray suit and patterned tie" loading="lazy" decoding="async">
@@ -900,7 +910,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   <section class="section" id="idea" aria-labelledby="idea-title">
     <div class="wrap contact">
       <div class="contact-aside">
-        <p class="label">What's Your Idea?</p>
+        <p class="label sec-label">What's Your Idea?</p>
         <h2 id="idea-title">Let's find the work you shouldn't be doing yourself.</h2>
         <p>Or write to <a class="email" href="mailto:dan@builtbyvega.com">dan@builtbyvega.com</a></p>
       </div>
