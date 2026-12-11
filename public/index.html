@@ -683,7 +683,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .hero h1 { grid-column: 1; font-size: clamp(5rem, min(10vw, calc((100svh - 330px) / 1.8)), 10rem); }
   .hero-body { grid-column: 2; grid-row: 1; margin-top: .6em; }
   .hero .actions { margin-top: 24px; }
-  .hero-cta { display: none; } /* the header button is on screen from 960 px; below that it folds into the menu, so the hero keeps one */
 }
 /* ===== April layout (branch "april", Dec 11, 2026): the April 20 coming-soon page's arrangement applied to the whole site.
    Preview for comparison only. Desktop: headline left, intro right, a left label rail for every section, ruled columns. ===== */
@@ -718,6 +717,39 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .pillars, .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--card-line); border-bottom: 1px solid var(--card-line); }
   .pillars li, .steps li { border-top: 0; border-left: 1px solid var(--card-line); padding: 24px clamp(16px, 2vw, 28px) 28px; }
   .pillars li:first-child, .steps li:first-child { border-left: 0; padding-left: 0; }
+}
+
+/* April first screen, closer to the April 20 page: underlined "activated.", a ruled idea line on the right,
+   What We Do as the ruled three-column row under the hero (April's "In progress" row). */
+.hero h1::after { display: none; } /* the underline under "activated." is the one line here */
+.hero h1 em { text-decoration: underline; text-decoration-thickness: .035em; text-underline-offset: .14em; }
+.hero .actions { margin-top: 18px; }
+.idea-line { margin-top: clamp(24px, 3vw, 36px); max-width: 520px; }
+.idea-head { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--text);
+  font: 500 .6875rem/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.idea-head label { color: var(--text); }
+.idea-row { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--text); }
+.idea-row input { flex: 1; min-width: 0; min-height: 56px; padding: 0 4px; border: 0; background: transparent; color: var(--text); font: 400 1.0625rem/1.2 var(--font-body); }
+.idea-row input::placeholder { color: var(--muted); opacity: 1; }
+.idea-row input:focus { outline: none; }
+.idea-row:focus-within { box-shadow: 0 1px 0 0 var(--accent); }
+.idea-row button { flex: none; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--accent); font: 600 1rem/1 var(--font-body); cursor: pointer; }
+.hero { padding-bottom: clamp(24px, 4vh, 48px); }
+#services .services-grid .service-v .signoff { font-size: 1.125rem; }
+@media (min-width: 960px) {
+  html.idea-in-view .site-header .nav .btn { visibility: hidden; }
+  .hero h1 { font-size: clamp(4.5rem, min(9vw, calc((100svh - 470px) / 1.75)), 9rem); }
+  #services { padding: clamp(20px, 3vh, 36px) 0 clamp(40px, 5vw, 64px); }
+  #services .section-head h2 { grid-column: 1; grid-row: 2; font: 400 1.125rem/1.3 var(--font-display); color: var(--muted); margin: 10px 0 0; max-width: 14ch; }
+  #services .sec-label { grid-row: 1; }
+  #services .services-grid { grid-column: 2; grid-row: 1 / span 3; }
+  #services .services-grid .card { padding-top: 20px; padding-bottom: 22px; }
+  #services .service h3 { font-size: 1.375rem; margin: 8px 0 8px; }
+  #services .service p:not(.label):not(.signoff) { font-size: .9375rem; line-height: 1.5; }
+  #services .start-with { margin-top: 8px; }
+  #services .start-with a { min-height: 32px; }
+  #services .service-v { gap: 10px; }
+  #services .signoff { padding-left: 12px; }
 }
 </style>
 </head>
@@ -757,8 +789,11 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       <h1 id="hero-title">Ideas, <em>activated.</em></h1>
       <div class="hero-body" id="hero-body">
         <p class="lede" id="hero-lede">You have the idea, we bring it to life. <span class="then">Whether it's a new product or service, a community project or the next chapter of a business you already run.</span></p>
+        <form class="idea-line" id="idea-line" action="#idea">
+          <div class="idea-head"><label for="idea-q">What's Your Idea?</label></div>
+          <div class="idea-row"><input id="idea-q" type="text" placeholder="A few words is plenty" autocomplete="off" maxlength="300"><button type="submit">Start a project <span aria-hidden="true">&rarr;</span></button></div>
+        </form>
         <div class="actions">
-          <a class="btn hero-cta" href="#idea">What's Your Idea?</a>
           <a class="text-link" href="#proof">See the proof <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5"/></svg></a>
         </div>
     <div class="coin" id="coin" aria-hidden="true">
@@ -772,6 +807,38 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   </section>
 
   <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label sec-label">What We Do</p>
+        <h2 id="services-title">Three ways we give you your time back.</h2>
+      </div>
+      <div class="grid services-grid">
+        <article class="card service service-v">
+          <div>
+            <p class="label">01 · Customer experience and marketing</p>
+            <h3 id="svc-v">Meet <span class="v">V</span></h3>
+            <p><span class="v">V</span> is the AI assistant we build into your business. <span class="sub-line">It answers customers, follows up on leads and keeps your marketing on schedule, even when you're busy.</span></p>
+            <p class="start-with"><a href="#idea" data-need="customer-experience" aria-describedby="svc-v">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
+          </div>
+          <p class="signoff">Built by <em>Vega</em>. Run by <span class="v">V</span>.</p>
+        </article>
+        <article class="card service">
+          <p class="label">02 · Brand</p>
+          <h3 id="svc-brand">Brand builds</h3>
+          <p>We design your brand identity, online and offline, and put it everywhere your customers are already looking.</p>
+          <p class="start-with"><a href="#idea" data-need="brand" aria-describedby="svc-brand">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
+        </article>
+        <article class="card service">
+          <p class="label">03 · Growth</p>
+          <h3 id="svc-growth">Marketing &amp; partnership strategy</h3>
+          <p>For a growing business or a community project, we find where your people are, then build the campaigns and partnerships that bring them to you.</p>
+          <p class="start-with"><a href="#idea" data-need="marketing" aria-describedby="svc-growth">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="section proof" id="proof" aria-labelledby="proof-title">
     <div class="wrap">
@@ -906,37 +973,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 
   <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
 
-  <section class="section" id="services" aria-labelledby="services-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="label sec-label">What We Do</p>
-        <h2 id="services-title">Three ways we give you your time back.</h2>
-      </div>
-      <div class="grid services-grid">
-        <article class="card service service-v">
-          <div>
-            <p class="label">01 · Customer experience and marketing</p>
-            <h3 id="svc-v">Meet <span class="v">V</span></h3>
-            <p><span class="v">V</span> is the AI assistant we build into your business. <span class="sub-line">It answers customers, follows up on leads and keeps your marketing on schedule, even when you're busy.</span></p>
-            <p class="start-with"><a href="#idea" data-need="customer-experience" aria-describedby="svc-v">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
-          </div>
-          <p class="signoff">Built by <em>Vega</em>. Run by <span class="v">V</span>.</p>
-        </article>
-        <article class="card service">
-          <p class="label">02 · Brand</p>
-          <h3 id="svc-brand">Brand builds</h3>
-          <p>We design your brand identity, online and offline, and put it everywhere your customers are already looking.</p>
-          <p class="start-with"><a href="#idea" data-need="brand" aria-describedby="svc-brand">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
-        </article>
-        <article class="card service">
-          <p class="label">03 · Growth</p>
-          <h3 id="svc-growth">Marketing &amp; partnership strategy</h3>
-          <p>For a growing business or a community project, we find where your people are, then build the campaigns and partnerships that bring them to you.</p>
-          <p class="start-with"><a href="#idea" data-need="marketing" aria-describedby="svc-growth">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <div class="wrap"><p class="motto"><span class="upright">You decide.</span> <span class="motto-b">We do the work.</span></p></div>
 
@@ -1190,6 +1226,19 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       .filter(function (el) { return el && !el.value; })[0] || document.getElementById('f-name');
     if (first) first.focus({ preventScroll: true });
     loadTurnstile();
+  }
+
+  // April preview: the idea line in the hero carries its words into the form's message.
+  var ideaLine = document.getElementById('idea-line');
+  if (ideaLine) ideaLine.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = document.getElementById('idea-q').value.trim(), m = document.getElementById('f-message');
+    if (q && m && !m.value) m.value = q;
+    toForm();
+  });
+  // Only one "What's Your Idea?" on screen: the header button appears once the hero's idea line has scrolled away.
+  if (ideaLine && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { root.classList.toggle('idea-in-view', en[0].isIntersecting); }).observe(ideaLine);
   }
 
   // "Start with this" on each service: preselect what they need.
