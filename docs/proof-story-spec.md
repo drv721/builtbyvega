@@ -23,7 +23,7 @@ Inspired by Daniel's hand-drawn explainer video (9 slides), not a copy of it.
 - **Type:** headings in Instrument Serif, body in Instrument Sans, small labels and numbers in JetBrains Mono. All colors come from `tokens.css`.
 - **Format:** real text on the page, so Google, AI tools and screen readers can read every word. No video and no images of text.
 - **Layout:** a story player, one frame about one phone screen tall (decided Dec 11, replacing the stacked beats after Daniel found them far too long on mobile). Seven slides stack in the same frame, so the frame keeps the height of the tallest. On phones each slide is drawing, then text; from 900 px up they sit side by side. Under the frame: the tools line and the "not final art" caption.
-- **Motion:** the player starts when it is mostly on screen and plays once, about 65 seconds, then stops on the last slide with a Replay button. On each slide a small pencil draws the line drawing in real time, the stamp, heading and line follow, and the renders arrive with the words they belong to (the Sakura Bomber wipes in over its own sketch). Controls: back, pause or play, next, and seven progress dots. A tap on the slide pauses it; a sideways swipe moves between slides. It pauses when scrolled away or when the tab is hidden. With reduced motion on, there is no autoplay and no pencil: each slide shows complete, and the buttons move between them.
+- **Motion:** the player starts when it is mostly on screen and plays once, about 73 seconds, then stops on the last slide with a Replay button. On each slide a small pencil draws the line drawing in real time, the stamp, heading and line follow, and the renders arrive with the words they belong to (the Sakura Bomber wipes in over its own sketch). Controls: back, pause or play, next, and seven progress dots. A tap on the slide pauses it; a sideways swipe moves between slides. It pauses when scrolled away or when the tab is hidden. With reduced motion on, there is no autoplay and no pencil: each slide shows complete, and the buttons move between them.
 - **Weight:** no new libraries. Plain CSS and a few lines of JS.
 
 ## Words
@@ -124,8 +124,8 @@ Daniel asked for it to play like a video or slideshow when people scroll to it, 
 1. **11:31 AM · The Bronx.** Clock and phone drawn.
 2. **15 minutes.** Four concept tiles drawn.
 3. **The handoff.** A sketch, then the Shogun tee, hoodie, jersey (Firefly) and Shinobi snapback (Leonardo) arrive with tool tags.
-4. **Not in the brief.** The pencil draws the bomber, the Sakura Bomber render wipes in over it, then the women's kimono jacket (Leonardo) and men's kimono jersey (Firefly).
-5. **What AI got wrong.** Merciless tee (Leonardo) and sling bag (ChatGPT, Dan's direction).
+4. **Not in the brief.** The pencil draws the bomber, the Sakura Bomber render wipes in over it, holds about 3 seconds, then the women's kimono jacket (Leonardo) and men's kimono jersey (Firefly).
+5. **What AI got wrong.** The pencil sketches the sling bag, the final sling bag render (ChatGPT, Dan's direction) wipes in over it and holds, then the Merciless tee (Leonardo). The sketch shows the bag's shape only; it is not presented as an early AI version.
 6. **The tally.** Tally marks drawn, numbers count up (12, 5, 11, $0), the $0 note, then the transit tee (Gemini).
 7. **The point.** A lightbulb drawn, the close and the "What's Your Idea?" button.
 
