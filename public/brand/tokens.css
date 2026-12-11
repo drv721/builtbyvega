@@ -1,21 +1,22 @@
-/* Built by Vega brand tokens: one blue theme (Dec 9, 2026). Replaces the Ledger light and dark modes. */
+/* PAPER PREVIEW ONLY (branch "paper", Dec 11, 2026): oat paper version of the one-blue tokens, for Daniel to compare.
+   Not the brand: brand/tokens.css stays blue. Do not merge into rebuild or main without Daniel's decision. */
 /* Fonts (Google Fonts, SIL OFL 1.1): Instrument Serif (headings), Instrument Sans (body, buttons), JetBrains Mono (small labels) */
-/* Contrast measured on --bg: text 14.6:1, muted 8.3:1, accent 6.8:1, beige 10.7:1, email 8.3:1, field borders 3.9:1. Button text on --button 5.3:1. */
+/* Contrast measured on --bg: text 13.1:1, muted 6.3:1, accent 6.2:1, beige 5.3:1, email 7.0:1, field borders 3.7:1. Button text on --button 6.9:1. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Instrument Sans", Arial, sans-serif;
   --font-mono: "JetBrains Mono", Menlo, monospace;
 
-  --bg: #111A2B;          /* page, deep lake blue */
-  --text: #F1EADF;        /* oat text */
-  --muted: #A9B4C6;       /* secondary text */
-  --accent: #E48A6E;      /* labels, italic words, step numbers, links, place line */
-  --beige: #DAC9A6;       /* rules above pillars and steps, tag outlines, arrow button ring */
-  --button: #994639;      /* button fill */
-  --on-button: #F1EADF;   /* button text */
-  --email: #8AB4F8;       /* email links */
-  --line: #26344F;        /* hairlines */
-  --card-line: #3A4C6E;   /* card borders (cards have no fill) */
-  --field-line: #64789C;  /* form field borders */
+  --bg: #F1EADF;          /* oat paper */
+  --text: #2B211C;        /* espresso ink */
+  --muted: #5E5248;       /* secondary text */
+  --accent: #973421;      /* brick: labels, italic words, step numbers, links, place line */
+  --beige: #7A5A36;       /* tan ink: rules above pillars and steps, tag outlines, link underlines */
+  --button: #973421;      /* button fill */
+  --on-button: #FAF6EF;   /* button text */
+  --email: #2B4C8C;       /* email links */
+  --line: #D6C9B5;        /* hairlines */
+  --card-line: #C4B49C;   /* card borders (cards have no fill) */
+  --field-line: #857664;  /* form field borders */
 }
