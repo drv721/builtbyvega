@@ -1,6 +1,6 @@
-<!-- Repo copy of the brand book. The designed version is the claude.ai artifact; the HTML source is docs/brand-book.html. Not served. -->
+<!-- Text version of docs/brand-book.html, generated Dec 11, 2026. The HTML book is the reference; this copy is for search and AI tools. -->
 
-**Draft for Daniel's review, Dec 11, 2026.** The Ai & Shu colors, dark mode and logo colorways in this book are proposed and pending sign-off. The live site still uses the Dec 9 blue.
+**Approved by Daniel, Dec 11, 2026.** Sumi & Shu: three colors, light only, with one type scale. The site takes these colors when the one-a-paper preview goes live.
 
 Brand book
 
@@ -16,7 +16,7 @@ Positioning
 
 For small business owners and community projects in Chicago and New York City who have more ideas than hours, Built by Vega is the behind-the-scenes team that turns an idea into something real. Unlike a tool list or an agency retainer, we learn how your business runs first, put the plan in writing, and nothing goes out in your name without your OK.
 
-*Positioning statement. Internal; every clause comes from the site.*
+Positioning statement · internal, every clause from the site
 
 Who we serve
 
@@ -121,15 +121,13 @@ Voice and messaging
 
 ### Message order
 
-| Level | Line | Where it lives |
-|---|---|---|
-| Tagline | Ideas, activated. | Hero only. The italic word carries the accent. |
-| Promise | You have the idea, we bring it to life. | Directly under the tagline. |
-| Who it is for | Whether it's a new product or service, a community project or the next chapter of a business you already run. | Widens the door without listing industries. |
-| How we work | You're the expert at what you do. We're the experts behind it. | Our Approach heading. |
-| What we do | Three ways we give you your time back. | What We Do heading. |
-| Sign-off | You decide. We do the work. | Closes the services. |
-| Ask | What's Your Idea? | Every button. One ask, everywhere. |
+1.  TaglineIdeas, *activated.*Hero only. The italic word carries the accent.
+2.  PromiseYou have the idea, we bring it to life.Directly under the tagline.
+3.  Who it is forWhether it's a new product or service, a community project or the next chapter of a business you already run.Widens the door without listing industries.
+4.  How we workYou're the expert at what you do. We're the experts behind it.Our Approach heading.
+5.  What we doThree ways we give you your time back.What We Do heading.
+6.  Sign-offYou decide. We do the work.Closes the services.
+7.  AskWhat's Your Idea?Every button. One ask, everywhere.
 
 Words we own
 
@@ -172,11 +170,11 @@ Logo
 
 ## The Ledger seal: a printer's mark with two cities on the ring.
 
-Ring text reads *Built by Vega · Chicago · New York City*, Chicago first. The V is Instrument Serif italic, thickened. Four forms, one family. Shown here in the proposed Ai & Shu colorways.
+Ring text reads *Built by Vega · Chicago · New York City*, Chicago first. The V is Instrument Serif italic, thickened. Four forms, one family. Shown here in Sumi & Shu.
 
 **Lockup, day.** Headers, documents, proposals.
 
-**Lockup, night.** The same lockup turned over.
+**Lockup, smallest.** 140 px wide. Below that, use the seal or the mark.
 
 **Seal.** Footers, stamps, social avatars.
 
@@ -184,7 +182,7 @@ Ring text reads *Built by Vega · Chicago · New York City*, Chicago first. The 
 
 **Mark.** Under about 64 px, where ring text can't be read.
 
-**Seal, night.** Kinari ink, lifted vermilion rings.
+**Seal, smallest.** 64 px. Smaller than this, the ring text blurs.
 
 Clear space
 
@@ -196,11 +194,11 @@ Seal and stamp: 64 px or 18 mm. Below that, the mark. Lockup: 140 px wide.
 
 Files
 
-Master files live in `brand/logo/`. Day files on light grounds, night files on dark. Never redraw it in type or code.
+Master files live in `brand/logo/`. Sumi & Shu files are for the paper ground only; the site is light only. Never redraw it in type or code.
 
 ### Never
 
-Recolor it outside the two colorways.
+Recolor it outside sumi and shu on paper.
 
 Stretch, squash or rotate it.
 
@@ -208,55 +206,74 @@ Add shadows, glows, gradients or foil.
 
 Color
 
-## Ai & Shu: indigo ink and vermilion on unbleached cloth.
+## Sumi & Shu: three colors, and nothing else.
 
-A classic Japanese pairing, *ai* (indigo) and *shu* (vermilion), set on *kinari*, undyed cloth, with the restraint of a British printed program. By night the pair turns over: indigo becomes the page, the cloth becomes the ink, and vermilion stays the accent. One brand, two lights.
+The pairing of a Japanese seal: *sumi*, soft black ink, and *shu*, vermilion, on a warm silk-white paper, with the restraint of a British printed program. Light only. Every other shade on a page is sumi mixed into the paper, so the palette stays three colors.
 
-Kinari about 70%, Ai 20%, Shu 10%.
+Paper · about 93%
 
-Rough proportions on any layout. Vermilion is the one thing to look at: buttons, links, the italic word.
+Measured on the website, Dec 11: about 93% paper, 5% sumi, 2% vermilion. Text pages are mostly paper, and vermilion works because it is rare: buttons, links, the italic word. Social posts, proposal covers and signage use blocks of color instead; there, aim for 60% paper, 30% sumi, 10% vermilion.
 
-### Day
+### The palette
 
-| Name | Role | Hex | Use | Contrast |
-|---|---|---|---|---|
-| Kinari | Unbleached cloth | `#F2EDE3` | The page. Most of every layout. | decorative |
-| Ai | Indigo ink | `#1F2B47` | Headlines and body text. | 12.0:1 |
-| Shu | Vermilion | `#B03A1F` | Buttons, links, labels, the italic word. | 5.2:1 |
-| Second ink | Indigo | `#26416D` | Tags, outlines, email links. | 8.7:1 |
-| Quiet text | Slate | `#545A67` | Secondary lines and captions. | 5.9:1 |
-| Button text | Paper | `#FBF7EF` | Words on a vermilion button. | 5.7:1 on shu |
-| Hairline | Linen | `#DDD4C4` | Rules and the drafting columns. | decorative |
-| Card line | Flax | `#C6BBA7` | Card borders, rules over steps. | decorative |
-| Field line | Taupe | `#837968` | Form field borders. | 3.7:1 |
+- 
+  **Paper** Silk, lightened`#FEFCF8`
+  The page, button text and the stamp's V. Most of every layout.
+- 
+  **Sumi** Soft black ink`#1C1B1A`
+  Headlines, body text, tags, outlines.
 
-### Night
+  Contrast 16.8:1
+- 
+  **Shu** Vermilion`#B03A1F`
+  Buttons, links, labels, the italic word.
 
-| Name | Role | Hex | Use | Contrast |
-|---|---|---|---|---|
-| Indigo night | Page | `#141D36` | The page after dark. | decorative |
-| Kinari | Text | `#F2EDE3` | Headlines and body text. | 14.3:1 |
-| Shu, lifted | Accent | `#F07A55` | Links, labels, the italic word. | 6.1:1 |
-| Pale indigo | Second ink | `#A8BCE6` | Tags, outlines, email links. | 8.7:1 |
-| Quiet text | Mist | `#AEB5C4` | Secondary lines and captions. | 8.1:1 |
-| Button | Shu | `#B03A1F` | The same button as by day. | 5.7:1 with paper text |
-| Hairline | Deep | `#26314F` | Rules and drafting columns. | decorative |
-| Card line | Dusk | `#3A4770` | Card borders. | decorative |
-| Field line | Steel | `#6B7BA3` | Form field borders. | 4.0:1 |
+  Contrast 5.9:1
 
-Contrast is against that mode's page and meets WCAG 2.2 AA for its use: text and links above 4.5:1, field borders above 3:1. Hairlines and card lines are decoration and need no minimum. Buttons are identified by their own words.
+### Made from sumi
+
+Not extra colors: sumi mixed into the paper at set strengths, saved as fixed values so contrast never depends on what sits underneath.
+
+- 
+  **Quiet text** Sumi at 75%`#545352`
+  Secondary lines and captions.
+
+  Contrast 7.5:1
+- 
+  **Field line** Sumi at 55%`#82807E`
+  Form field borders.
+
+  Contrast 3.8:1
+- 
+  **Card line** Sumi at 28%`#BFBDBA`
+  Card borders, rules over steps.
+- 
+  **Hairline** Sumi at 14%`#DEDCD9`
+  Rules and the drafting columns.
+
+Never touch
+
+Sumi and shu never sit on each other. Vermilion text goes on paper, vermilion buttons carry paper text, and paper sits between the two.
+
+Why sumi
+
+The first ink was indigo. Blue sits opposite vermilion on the color wheel, and the two buzzed where they touch: the lockup and "Ideas, *activated.*" Black has no hue to fight with. Pure black was too hard on near-white paper, so the ink is a soft, slightly warm black. The paper went lighter but kept its warm undertone.
+
+Contrast is against the paper and meets WCAG 2.2 AA for its use: text and links above 4.5:1, field borders above 3:1. Hairlines and card lines are decoration and need no minimum. Buttons are identified by their own words.
 
 Type
 
 ## A serif that talks, a sans that works, a mono that labels.
 
-| Role | Face | Sample |
-|---|---|---|
-| Display | Instrument Serif | Ideas, *activated.* |
-| Headings | Instrument Serif | You see every step. |
-| Body | Instrument Sans | We combine real-world experience with the latest technology to build your behind-the-scenes team, so you can grow at your own pace. |
-| Labels | JetBrains Mono | 03 / 04 · HOW WE WORK |
-| Place line | Instrument Sans 600, wide tracking | CHICAGO · NEW YORK CITY |
+Display · Instrument SerifIdeas, *activated.*
+
+Headings · Instrument SerifYou see every step.
+
+Body · Instrument SansWe combine real-world experience with the latest technology to build your behind-the-scenes team, so you can grow at your own pace.
+
+Labels · JetBrains Mono03 / 04 · How we work
+
+Place line · Sans 600Chicago · New York City
 
 The V rule
 
@@ -266,9 +283,24 @@ No bold serif
 
 Instrument Serif has regular and italic only. Never fake a bold; use size and italic for emphasis.
 
-Sizes
+Licenses
 
-Body 16 to 17 px. Labels never under 11 px, always uppercase and spaced. All three faces are free under the SIL Open Font License.
+All three faces are free under the SIL Open Font License, served from Google Fonts.
+
+### One size per kind of text
+
+Three fonts, each used one way. Before Dec 11 the site had 87 style combinations; now each kind of text has one size.
+
+| Kind of text                      | Face                                        | Size on the website              |
+|-----------------------------------|---------------------------------------------|----------------------------------|
+| Hero                              | Instrument Serif                            | As large as the screen allows    |
+| Card titles                       | Instrument Serif                            | About 41 px on desktop           |
+| Subheads, the motto, the sign-off | Instrument Serif                            | 22 to 28 px, one size per screen |
+| Lead line                         | Instrument Sans                             | 19 px                            |
+| Body                              | Instrument Sans                             | 17 px                            |
+| Buttons                           | Instrument Sans 600                         | 16 px                            |
+| Small print                       | Instrument Sans                             | 14 px                            |
+| Labels, numbers, tags, card links | JetBrains Mono 500, uppercase, wide spacing | 12 px, ink or vermilion only     |
 
 Layout, details and motion
 
@@ -312,12 +344,42 @@ Applications
 
 Layouts to copy. The proposal uses Harbor Street Bakery, the made-up business from our sample dashboard.
 
-The web version shows each piece as a mockup. In short:
+Website
 
-- **Website, day and night.** Status tag "Taking new projects", the tagline, the promise, and the idea box with its "Start a project" button.
-- **Social posts, square.** A mono label, one serif claim with the italic word in vermilion ("From a random text to a brand concept in *12 hours.*"; "Four steps, *no surprises.*"), the address and the place line. Day and night versions.
-- **Email signature.** Dan Vega / Founder, Built by Vega / Chicago · New York City / dan@builtbyvega.com · builtbyvega.com, beside the small seal.
-- **Proposal cover.** "Brand refresh for Harbor Street Bakery, *in four steps.*" with the lockup and "Prepared by Built by Vega". Harbor Street Bakery is made up, from our sample dashboard.
+Taking new projects
+
+Ideas, *activated.*
+
+You have the idea, we bring it to life.
+
+A few words is plentyStart a project →
+
+Social post · square
+
+Proof of concept
+
+From a random text to a brand concept in *12 hours.*
+
+builtbyvega.comChicago · New York City
+
+Email signature
+
+Dan Vega
+
+Founder, Built by Vega
+
+Chicago · New York City
+
+dan@builtbyvega.com · builtbyvega.com
+
+Proposal cover
+
+A plan in writing
+
+Brand refresh for Harbor Street Bakery, *in four steps.*
+
+Prepared by Built by Vega  
+Sample · made-up business
 
 For clients
 
@@ -325,25 +387,25 @@ For clients
 
 This book is our own brand, run through our own process. A client's version follows the same four steps.
 
-1.  ### 01 A conversation
+1.  ### 01A conversation
 
     **Positioning and audience**
 
     Who you serve, what you solve, who else they could pick. Pages 2 and 3 of a book like this.
 
-2.  ### 02 A plan in writing
+2.  ### 02A plan in writing
 
     **Scope and decisions**
 
     What we will make, by when, and every open decision with its owner.
 
-3.  ### 03 The build
+3.  ### 03The build
 
     **Identity and voice**
 
     Logo, color, type, words and rules, tested on real pieces before they go live.
 
-4.  ### 04 The relationship
+4.  ### 04The relationship
 
     **A living book**
 
@@ -357,9 +419,7 @@ Status
 
 Open decisions
 
-- Approve Ai & Shu as the brand palette, with dark mode. Until then the live site stays on the Dec 9 blue.
-- Approve the Ai & Shu logo colorways and move them into the master brand files.
-- Pick one paper white for the solid stamp: the file uses \#FAF6EF, the buttons \#FBF7EF.
+- Move the Sumi & Shu colors and logo files into the master brand files, and update CLAUDE.md and DESIGN.md to match.
 - Confirm the values, objections and positioning statement in this book.
 - Add case studies with real results when ready (candidates: Laney Belle library app, Mets360, Southside Drops, R.E.D., My Plan).
 
@@ -379,6 +439,6 @@ Log
 
 - Dec 11, 2026
 
-  Ai & Shu palette and a matching dark mode proposed on the one-screen preview. This book drafted.
+  Ai & Shu proposed on the one-screen preview, then refined to Sumi & Shu: three colors, light only, a lighter warm paper and a soft black ink. One type scale across the site. This book drafted.
 
-*Chicago · New York City. Built by Vega brand book, version 1, draft.*
+Chicago · New York City · Built by Vega brand book · Version 1
