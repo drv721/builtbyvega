@@ -274,3 +274,4 @@ No copy changed, so index.md and llms.txt are unchanged.
 - How We Work on phones: the step words are back to full size; only the spacing tightens, more on shorter screens, so "Your dashboard" shows above the card's foot on every phone checked (iPhone SE through Pro Max, Galaxy, Pixel). On the iPhone SE alone the headline is smaller.
 - About card: "Close ×" sits where Next is on the other cards (phones and desktop).
 - Phones: the top bar stays at the top while the page scrolls.
+- Phones: the "Taking new projects" stamp is out of the hero; it lives in the footer only (Daniel, Dec 11).
