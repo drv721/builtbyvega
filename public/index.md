@@ -38,7 +38,7 @@ We combine real-world experience with the latest technology to build your behind
 
 Three ways we give you your time back.
 
-### 01. Customer experience and marketing: Meet V
+### 01. Customer experience & marketing: Meet V
 
 V is the AI assistant we build into your business. It answers customers, follows up on leads and keeps your marketing on schedule, even when you're busy.
 

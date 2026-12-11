@@ -868,6 +868,62 @@ dialog.panel .sec-label::before { content: none; }
   .tile { padding: 11px 0; min-height: 52px; align-items: center; }
   .site-footer .footer-row { padding-top: 20px; }
 }
+
+/* Dan, Dec 11 review */
+.site-header .menu-btn svg { display: block; width: 22px; height: 22px; flex: none; }
+.index { border-top: 0; }
+.pillars h3 { color: var(--accent); }
+dialog.panel .sec-label { display: none; } /* the bar already names the section */
+dialog.panel .service-v { gap: 14px; align-content: start; }
+dialog.panel .service-v .sub-line { display: inline; }
+@media (min-width: 960px) {
+  .index-row { grid-template-columns: minmax(0, 1fr); }
+  .services-grid .service .label { white-space: nowrap; letter-spacing: .1em; }
+  /* Every card fits one screen: tighter frame, no label rail, sizes tied to the screen height */
+  /* each card is as tall as its content, up to the screen, and rises from the bottom */
+  dialog.panel { top: auto; bottom: 0; height: auto; max-height: calc(100svh - 28px); margin: 0 auto; }
+  dialog.panel:focus { outline: none; }
+  dialog.panel #services .services-grid { border-bottom: 0; }
+  dialog.panel .service p { max-width: none; }
+  dialog.panel .service-v p { text-wrap: pretty; }
+  #approach .section-head p:not(.label) { margin-bottom: clamp(12px, 2.4vh, 24px); }
+  #proof .section-head p:not(.label) { margin-bottom: clamp(12px, 2vh, 20px); }
+  .panel-bar-row { min-height: 52px; }
+  .panel-foot-row { min-height: 60px; }
+  dialog.panel .section { border-top: 0; padding: clamp(18px, 3.2vh, 40px) 0 clamp(16px, 2.6vh, 32px); }
+  dialog.panel .section > .wrap:not(.contact) { display: block; }
+  dialog.panel .section-head { display: block; margin-bottom: clamp(14px, 2.6vh, 28px); }
+  dialog.panel .section > .wrap:not(.contact) .section-head > p:not(.label) { margin-bottom: 0; }
+  dialog.panel .section-head h2, dialog.panel .about h2, dialog.panel .contact-aside h2 { font-size: clamp(1.75rem, 4.6vh, 3rem); margin-bottom: 8px; }
+  dialog.panel .section-head.fit { width: auto; }
+  dialog.panel .motto { padding: clamp(10px, 2vh, 24px) 0 clamp(18px, 3vh, 36px); font-size: clamp(1.375rem, 3.4vh, 2.25rem); }
+  dialog.panel .pillars li, dialog.panel .steps li { padding-top: clamp(12px, 2vh, 20px); }
+  dialog.panel .pillars h3, dialog.panel .steps h3 { font-size: clamp(1.375rem, 3vh, 1.75rem); margin-bottom: 6px; }
+  dialog.panel .pillars p, dialog.panel .steps p { font-size: clamp(.9375rem, 2vh, 1.0625rem); line-height: 1.5; }
+  /* How We Work: the steps, then the dashboard beside its words */
+  #process .steps li { padding-bottom: clamp(12px, 2vh, 20px); }
+  #process .dash { margin-top: clamp(16px, 3vh, 36px); padding-top: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+  #process .dash h3 { font-size: clamp(1.5rem, 3.6vh, 2.25rem); }
+  #process .dash-text p:not(.label) { font-size: 1rem; }
+  #process .preview { max-height: calc(100svh - 28px - 52px - 60px - 330px); min-height: 180px; overflow: hidden; }
+  /* Proof: the player sized to what is left of the screen */
+  #proof .player { padding: clamp(12px, 2vh, 24px) clamp(16px, 2vw, 28px); }
+  #proof h2 { max-width: none; }
+  #proof .slide-art { width: min(100%, calc((100svh - 460px) * 5 / 3)); margin-inline: auto; }
+  /* About: photo and words share one height */
+  dialog.panel .about-body { grid-template-columns: auto minmax(0, 1fr); align-items: stretch; gap: clamp(28px, 3vw, 48px); }
+  dialog.panel .founder-photo { width: auto; height: 100%; max-height: 360px; aspect-ratio: 1; object-fit: cover; align-self: center; }
+  dialog.panel .about-text { align-self: center; }
+  /* The form: three short fields in a row */
+  dialog.panel .contact { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  dialog.panel .contact-aside { grid-column: 1; display: block; }
+  dialog.panel .contact > .card { grid-column: 2; }
+  dialog.panel #lead-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 16px; row-gap: clamp(10px, 1.8vh, 18px); }
+  dialog.panel #lead-form > * { grid-column: 1 / -1; margin: 0; }
+  dialog.panel #lead-form > .field:nth-child(-n+3) { grid-column: auto; }
+  dialog.panel #f-message { min-height: 0; height: clamp(64px, 12vh, 120px); }
+  dialog.panel .contact > .card { padding: clamp(16px, 2.6vh, 28px) clamp(18px, 2vw, 32px); }
+}
 </style>
 </head>
 <body>
@@ -888,7 +944,7 @@ dialog.panel .sec-label::before { content: none; }
       
     </button>
     <nav class="nav" id="menu" aria-label="Main">
-      <ul><li><a href="#proof"><span class="m-n">01</span>Proof of concept</a></li><li><a href="#approach"><span class="m-n">02</span>Our Approach</a></li><li><a href="#services"><span class="m-n">03</span>What We Do</a></li><li><a href="#process"><span class="m-n">04</span>How We Work</a></li><li><a href="#about"><span class="m-n">&middot;</span>About</a></li><li><a class="btn" href="#idea">What's Your Idea?</a></li></ul>
+      <ul><li><a href="#approach"><span class="m-n">01</span>Our Approach</a></li><li><a href="#services"><span class="m-n">02</span>What We Do</a></li><li><a href="#process"><span class="m-n">03</span>How We Work</a></li><li><a href="#proof"><span class="m-n">04</span>Proof of concept</a></li><li><a href="#about"><span class="m-n">&middot;</span>About</a></li><li><a class="btn" href="#idea">What's Your Idea?</a></li></ul>
     </nav>
   </div>
 </header>
@@ -906,9 +962,6 @@ dialog.panel .sec-label::before { content: none; }
           <div class="idea-head"><label for="idea-q">What's Your Idea?</label></div>
           <div class="idea-row"><input id="idea-q" type="text" placeholder="A few words is plenty" autocomplete="off" maxlength="300"><button type="submit">Start a project <span aria-hidden="true">&rarr;</span></button></div>
         </form>
-        <div class="actions">
-          <a class="text-link" href="#proof">See the proof <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5"/></svg></a>
-        </div>
     <div class="coin" id="coin" aria-hidden="true">
       <div class="coin-spin">
         <div class="coin-face coin-front"><img src="/brand/bbv-seal-solid-light.svg" alt="" width="120" height="120"></div>
@@ -941,12 +994,111 @@ dialog.panel .sec-label::before { content: none; }
 
   <nav class="index" aria-label="Sections">
     <div class="wrap index-row">
-      <div class="index-rail"><p class="label">Contents</p><p class="index-sub">No. 1 to 4</p></div>
-      <ol class="tiles"><li><a class="tile" href="#proof"><span class="tile-n">01</span><span class="tile-t">Proof of concept</span><span class="tile-d">From a random text to a brand concept in 12 hours.</span><span class="tile-tag">7 parts</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li><li><a class="tile" href="#approach"><span class="tile-n">02</span><span class="tile-t">Our Approach</span><span class="tile-d">You're the expert at what you do. We're the experts behind it.</span><span class="tile-tag">4 principles</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li><li><a class="tile" href="#services"><span class="tile-n">03</span><span class="tile-t">What We Do</span><span class="tile-d">Three ways we give you your time back.</span><span class="tile-tag">3 services</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li><li><a class="tile" href="#process"><span class="tile-n">04</span><span class="tile-t">How We Work</span><span class="tile-d">Four steps, no surprises.</span><span class="tile-tag">4 steps · dashboard</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li></ol>
+      <ol class="tiles"><li><a class="tile" href="#approach"><span class="tile-n">01</span><span class="tile-t">Our Approach</span><span class="tile-d">You're the expert at what you do. We're the experts behind it.</span><span class="tile-tag">4 principles</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li><li><a class="tile" href="#services"><span class="tile-n">02</span><span class="tile-t">What We Do</span><span class="tile-d">Three ways we give you your time back.</span><span class="tile-tag">3 services</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li><li><a class="tile" href="#process"><span class="tile-n">03</span><span class="tile-t">How We Work</span><span class="tile-d">Four steps, no surprises.</span><span class="tile-tag">4 steps · dashboard</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li><li><a class="tile" href="#proof"><span class="tile-n">04</span><span class="tile-t">Proof of concept</span><span class="tile-d">From a random text to a brand concept in 12 hours.</span><span class="tile-tag">7 parts</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li></ol>
     </div>
   </nav>
-<dialog class="panel" id="panel-proof" aria-labelledby="proof-title">
-  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">01 / 04 · Proof of concept</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
+<dialog class="panel" id="panel-approach" tabindex="-1" aria-labelledby="approach-title">
+  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">01 / 04 · Our Approach</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
+  <div class="panel-body">
+  <section class="section" id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="section-head fit">
+        <p class="label sec-label">Our Approach</p>
+        <h2 id="approach-title"><span class="sentence">You're the expert at what you do.</span> <span class="sentence">We're the experts behind it.</span></h2>
+        <p>We combine real-world experience with the latest technology <span class="sub-line">to build your <span class="nowrap">behind-the-scenes</span> team, so you can grow at your own pace.</span></p>
+      </div>
+      <ul class="pillars">
+        <li><h3>Partners, not vendors</h3><p>We learn how your business runs before we recommend anything. Your goals set the plan, not our tool list.</p></li>
+        <li><h3>Results you can see</h3><p>Every project starts with your definition of success: more leads, faster replies, hours back in your week. Then we measure against it.</p></li>
+        <li><h3>Technology as a tool</h3><p>AI earns a spot in your business only when it saves time or reaches more customers.</p></li>
+        <li><h3>People first</h3><p>You get a human touch, and nothing goes out in your name without your OK.</p></li>
+      </ul>
+    </div>
+  </section>
+  </div>
+  <div class="panel-foot"><div class="wrap panel-foot-row"><a class="panel-next" href="#services">Next: What We Do <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#idea">What's Your Idea?</a></div></div>
+</dialog>
+<dialog class="panel" id="panel-services" tabindex="-1" aria-labelledby="services-title">
+  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">02 / 04 · What We Do</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
+  <div class="panel-body">
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label sec-label">What We Do</p>
+        <h2 id="services-title">Three ways we give you your time back.</h2>
+      </div>
+      <div class="grid services-grid">
+        <article class="card service service-v">
+          <div>
+            <p class="label">01 · Customer experience &amp; marketing</p>
+            <h3 id="svc-v">Meet <span class="v">V</span></h3>
+            <p><span class="v">V</span> is the AI assistant we build into your business. <span class="sub-line">It answers customers, follows up on leads and keeps your marketing on schedule, even when you're busy.</span></p>
+          </div>
+          <p class="signoff">Built by <em>Vega</em>. Run by <span class="v">V</span>.</p>
+          <p class="start-with"><a href="#idea" data-need="customer-experience" aria-describedby="svc-v">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
+        </article>
+        <article class="card service">
+          <p class="label">02 · Brand</p>
+          <h3 id="svc-brand">Brand builds</h3>
+          <p>We design your brand identity, online and offline, and put it everywhere your customers are already looking.</p>
+          <p class="start-with"><a href="#idea" data-need="brand" aria-describedby="svc-brand">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
+        </article>
+        <article class="card service">
+          <p class="label">03 · Growth</p>
+          <h3 id="svc-growth">Marketing &amp; partnership strategy</h3>
+          <p>For a growing business or a community project, we find where your people are, then build the campaigns and partnerships that bring them to you.</p>
+          <p class="start-with"><a href="#idea" data-need="marketing" aria-describedby="svc-growth">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <div class="wrap"><p class="motto"><span class="upright">You decide.</span> <span class="motto-b">We do the work.</span></p></div>
+  </div>
+  <div class="panel-foot"><div class="wrap panel-foot-row"><a class="panel-next" href="#process">Next: How We Work <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#idea">What's Your Idea?</a></div></div>
+</dialog>
+<dialog class="panel" id="panel-process" tabindex="-1" aria-labelledby="process-title">
+  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">03 / 04 · How We Work</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
+  <div class="panel-body">
+  <section class="section" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label sec-label">How We Work</p>
+        <h2 id="process-title">Four steps, no surprises.</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="num">01</span><h3>A conversation</h3><p>We learn your business and where the work piles up.</p></li>
+        <li><span class="num">02</span><h3>A plan in writing</h3><p>Scope and timeline, agreed before any work starts.</p></li>
+        <li><span class="num">03</span><h3>The build</h3><p>Tested on real situations before it goes live.</p></li>
+        <li><span class="num">04</span><h3>The relationship</h3><p>Your success is vital to our mission, so our work evolves to meet the needs of your growing business.</p></li>
+      </ol>
+
+      <div class="dash">
+        <div class="dash-text">
+          <p class="label">Your dashboard</p>
+          <h3>You see every step.</h3>
+          <p>Every client receives a private dashboard detailing each step of the project: where it stands, what's next and what needs your OK.</p>
+          <a class="text-link" href="/sample-dashboard">See a sample dashboard<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <figure class="preview" role="img" aria-label="Sample dashboard for a made-up business, Harbor Street Bakery: one item needs the client's OK, and three projects sit at different stages." style="margin:0">
+          <div class="mini-bar"><span class="tag">Sample</span><span class="mini-dots-win"><i></i><i></i><i></i></span></div>
+          <div class="mini-app">
+            <div class="mini-rail"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg></span></div>
+            <div class="mini-main">
+              <p class="mini-kicker">Sample client dashboard</p>
+              <p class="mini-title">Harbor Street Bakery</p>
+              <div class="mini-needs"><p class="mini-needs-title">Needs your OK</p><p class="mini-needs-row"><span>Brand refresh: pick one of two logo colors</span><span>Waiting on you</span></p></div>
+              <div class="mini-cards"><div class="mini-card is-open"><span class="mini-stage"><span class="mini-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>03 · The build</span><span class="mini-name">Brand refresh</span></div><div class="mini-card"><span class="mini-stage"><span class="mini-dots"><i class="on"></i><i class="on"></i><i></i><i></i></span>02 · The plan</span><span class="mini-name">Online orders and replies</span></div><div class="mini-card"><span class="mini-stage"><span class="mini-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>04 · Live</span><span class="mini-name">Holiday email campaign</span></div></div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="panel-foot"><div class="wrap panel-foot-row"><a class="panel-next" href="#proof">Next: Proof of concept <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#idea">What's Your Idea?</a></div></div>
+</dialog>
+<dialog class="panel" id="panel-proof" tabindex="-1" aria-labelledby="proof-title">
+  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">04 / 04 · Proof of concept</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
   <div class="panel-body">
   <section class="section proof" id="proof" aria-labelledby="proof-title">
     <div class="wrap">
@@ -1061,109 +1213,9 @@ dialog.panel .sec-label::before { content: none; }
     </div>
   </section>
   </div>
-  <div class="panel-foot"><div class="wrap panel-foot-row"><a class="panel-next" href="#approach">Next: Our Approach <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#idea">What's Your Idea?</a></div></div>
-</dialog>
-<dialog class="panel" id="panel-approach" aria-labelledby="approach-title">
-  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">02 / 04 · Our Approach</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
-  <div class="panel-body">
-  <section class="section" id="approach" aria-labelledby="approach-title">
-    <div class="wrap">
-      <div class="section-head fit">
-        <p class="label sec-label">Our Approach</p>
-        <h2 id="approach-title"><span class="sentence">You're the expert at what you do.</span> <span class="sentence">We're the experts behind it.</span></h2>
-        <p>We combine real-world experience with the latest technology <span class="sub-line">to build your <span class="nowrap">behind-the-scenes</span> team, so you can grow at your own pace.</span></p>
-      </div>
-      <ul class="pillars">
-        <li><h3>Partners, not vendors</h3><p>We learn how your business runs before we recommend anything. Your goals set the plan, not our tool list.</p></li>
-        <li><h3>Results you can see</h3><p>Every project starts with your definition of success: more leads, faster replies, hours back in your week. Then we measure against it.</p></li>
-        <li><h3>Technology as a tool</h3><p>AI earns a spot in your business only when it saves time or reaches more customers.</p></li>
-        <li><h3>People first</h3><p>You get a human touch, and nothing goes out in your name without your OK.</p></li>
-      </ul>
-    </div>
-  </section>
-  </div>
-  <div class="panel-foot"><div class="wrap panel-foot-row"><a class="panel-next" href="#services">Next: What We Do <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#idea">What's Your Idea?</a></div></div>
-</dialog>
-<dialog class="panel" id="panel-services" aria-labelledby="services-title">
-  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">03 / 04 · What We Do</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
-  <div class="panel-body">
-  <section class="section" id="services" aria-labelledby="services-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="label sec-label">What We Do</p>
-        <h2 id="services-title">Three ways we give you your time back.</h2>
-      </div>
-      <div class="grid services-grid">
-        <article class="card service service-v">
-          <div>
-            <p class="label">01 · Customer experience and marketing</p>
-            <h3 id="svc-v">Meet <span class="v">V</span></h3>
-            <p><span class="v">V</span> is the AI assistant we build into your business. <span class="sub-line">It answers customers, follows up on leads and keeps your marketing on schedule, even when you're busy.</span></p>
-            <p class="start-with"><a href="#idea" data-need="customer-experience" aria-describedby="svc-v">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
-          </div>
-          <p class="signoff">Built by <em>Vega</em>. Run by <span class="v">V</span>.</p>
-        </article>
-        <article class="card service">
-          <p class="label">02 · Brand</p>
-          <h3 id="svc-brand">Brand builds</h3>
-          <p>We design your brand identity, online and offline, and put it everywhere your customers are already looking.</p>
-          <p class="start-with"><a href="#idea" data-need="brand" aria-describedby="svc-brand">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
-        </article>
-        <article class="card service">
-          <p class="label">03 · Growth</p>
-          <h3 id="svc-growth">Marketing &amp; partnership strategy</h3>
-          <p>For a growing business or a community project, we find where your people are, then build the campaigns and partnerships that bring them to you.</p>
-          <p class="start-with"><a href="#idea" data-need="marketing" aria-describedby="svc-growth">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
-        </article>
-      </div>
-    </div>
-  </section>
-  <div class="wrap"><p class="motto"><span class="upright">You decide.</span> <span class="motto-b">We do the work.</span></p></div>
-  </div>
-  <div class="panel-foot"><div class="wrap panel-foot-row"><a class="panel-next" href="#process">Next: How We Work <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#idea">What's Your Idea?</a></div></div>
-</dialog>
-<dialog class="panel" id="panel-process" aria-labelledby="process-title">
-  <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">04 / 04 · How We Work</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
-  <div class="panel-body">
-  <section class="section" id="process" aria-labelledby="process-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="label sec-label">How We Work</p>
-        <h2 id="process-title">Four steps, no surprises.</h2>
-      </div>
-      <ol class="steps">
-        <li><span class="num">01</span><h3>A conversation</h3><p>We learn your business and where the work piles up.</p></li>
-        <li><span class="num">02</span><h3>A plan in writing</h3><p>Scope and timeline, agreed before any work starts.</p></li>
-        <li><span class="num">03</span><h3>The build</h3><p>Tested on real situations before it goes live.</p></li>
-        <li><span class="num">04</span><h3>The relationship</h3><p>Your success is vital to our mission, so our work evolves to meet the needs of your growing business.</p></li>
-      </ol>
-
-      <div class="dash">
-        <div class="dash-text">
-          <p class="label">Your dashboard</p>
-          <h3>You see every step.</h3>
-          <p>Every client receives a private dashboard detailing each step of the project: where it stands, what's next and what needs your OK.</p>
-          <a class="text-link" href="/sample-dashboard">See a sample dashboard<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-        </div>
-        <figure class="preview" role="img" aria-label="Sample dashboard for a made-up business, Harbor Street Bakery: one item needs the client's OK, and three projects sit at different stages." style="margin:0">
-          <div class="mini-bar"><span class="tag">Sample</span><span class="mini-dots-win"><i></i><i></i><i></i></span></div>
-          <div class="mini-app">
-            <div class="mini-rail"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg></span></div>
-            <div class="mini-main">
-              <p class="mini-kicker">Sample client dashboard</p>
-              <p class="mini-title">Harbor Street Bakery</p>
-              <div class="mini-needs"><p class="mini-needs-title">Needs your OK</p><p class="mini-needs-row"><span>Brand refresh: pick one of two logo colors</span><span>Waiting on you</span></p></div>
-              <div class="mini-cards"><div class="mini-card is-open"><span class="mini-stage"><span class="mini-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>03 · The build</span><span class="mini-name">Brand refresh</span></div><div class="mini-card"><span class="mini-stage"><span class="mini-dots"><i class="on"></i><i class="on"></i><i></i><i></i></span>02 · The plan</span><span class="mini-name">Online orders and replies</span></div><div class="mini-card"><span class="mini-stage"><span class="mini-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>04 · Live</span><span class="mini-name">Holiday email campaign</span></div></div>
-            </div>
-          </div>
-        </figure>
-      </div>
-    </div>
-  </section>
-  </div>
   <div class="panel-foot"><div class="wrap panel-foot-row"><a class="panel-next" href="#about">Next: About <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#idea">What's Your Idea?</a></div></div>
 </dialog>
-<dialog class="panel" id="panel-about" aria-labelledby="about-title">
+<dialog class="panel" id="panel-about" tabindex="-1" aria-labelledby="about-title">
   <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">About</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
   <div class="panel-body">
   <section class="section about" id="about" aria-labelledby="about-title">
@@ -1183,7 +1235,7 @@ dialog.panel .sec-label::before { content: none; }
   </div>
   <div class="panel-foot"><div class="wrap panel-foot-row"><a class="btn" href="#idea">What's Your Idea?</a></div></div>
 </dialog>
-<dialog class="panel" id="panel-idea" aria-labelledby="idea-title">
+<dialog class="panel" id="panel-idea" tabindex="-1" aria-labelledby="idea-title">
   <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">What's Your Idea?</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
   <div class="panel-body">
   <section class="section" id="idea" aria-labelledby="idea-title">
@@ -1390,7 +1442,7 @@ dialog.panel .sec-label::before { content: none; }
   function panelOf(id) { var el = id && document.getElementById(id); return el ? el.closest('dialog.panel') : null; }
   function showPanel(p, id) {
     if (openP && openP !== p) { openP.classList.remove('is-in'); openP.close(); }
-    if (!p.open) { p.showModal(); void p.offsetWidth; }
+    if (!p.open) { p.showModal(); p.focus({ preventScroll: true }); void p.offsetWidth; }
     p.classList.add('is-in');
     openP = p; root.classList.add('has-panel');
     var t = document.getElementById(id), b = p.querySelector('.panel-body');
@@ -1658,7 +1710,7 @@ dialog.panel .sec-label::before { content: none; }
         inView = entries[0].isIntersecting;
         if (inView && !userPaused && !ended) play();
         else if (!inView && playing) pause(false);
-      }, { threshold: 0.6 }).observe(player);
+      }, { threshold: 0.3 }).observe(player);
       document.addEventListener('visibilitychange', function () {
         if (document.hidden && playing) pause(false);
         else if (!document.hidden && inView && !userPaused && !ended) play();
