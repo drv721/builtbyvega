@@ -385,8 +385,10 @@ main { counter-reset: sec; }
 
 /* Proof story: a story player. One frame; each part is drawn by a pencil, then the renders arrive. */
 .player { position: relative; border: 1px solid var(--card-line); border-radius: 16px; padding: clamp(16px, 3vw, 28px); }
-.slides { list-style: none; margin: 0; padding: 0; display: grid; }
-.slide { grid-area: 1 / 1; display: grid; gap: 40px; align-content: start; }
+.slides { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.slide { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-content: start; min-width: 0; }
+.slide > * { min-width: 0; }
+.slide-text { overflow-wrap: break-word; }
 html.js .slide { visibility: hidden; opacity: 0; transform: translateX(24px); transition: opacity .4s cubic-bezier(.2,.7,.2,1), transform .4s cubic-bezier(.2,.7,.2,1), visibility 0s .4s; }
 html.js .slide.is-current { visibility: visible; opacity: 1; transform: none; transition: opacity .4s cubic-bezier(.2,.7,.2,1), transform .4s cubic-bezier(.2,.7,.2,1), visibility 0s; }
 html.js .slide.is-left { transform: translateX(-24px); }
@@ -394,7 +396,7 @@ html:not(.js) .slide + .slide { margin-top: 32px; padding-top: 32px; border-top:
 @media (min-width: 900px) {
   .slide { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; align-items: center; }
 }
-.slide-art { position: relative; aspect-ratio: 5 / 3; }
+.slide-art { position: relative; aspect-ratio: 5 / 3; width: 100%; }
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--text); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; overflow: visible; transition: opacity .5s; }
 .ink .ink-accent { stroke: var(--accent); }
 .slide-art.is-faded .ink { opacity: .18; }
