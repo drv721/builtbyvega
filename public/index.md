@@ -8,7 +8,7 @@ The same words as https://builtbyvega.com/, in plain text.
 
 You have the idea, we bring it to life. Whether it's a new product or service, a community project or the next chapter of a business you already run.
 
-## Proof: From a joke to a brand concept in 12 hours.
+## Proof of concept: From a joke to a brand concept in 12 hours.
 
 Ideas don't wait for a meeting. This one started in a hospital waiting room.
 
