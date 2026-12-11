@@ -263,3 +263,9 @@ Daniel's notes, applied on desktop and phones:
 - How We Work: each step's number now sits on its title line, titles in the accent color, matching the other cards.
 - "Taking new projects" is now a link that opens the form (header and phone hero). Recommended by Claude; Daniel to confirm.
 No copy changed, so index.md and llms.txt are unchanged.
+
+## Dec 11, 2026: one-screen A, fourth review, phones (preview branch one-a-paper only)
+- Phones: About is out of the top bar (it stays in the menu).
+- Phone footer: the "Taking new projects" stamp (a link to the form) replaces the seal. The stamp also still opens the hero; Daniel to say whether to keep both.
+- How We Work card on phones: tighter steps, scaled to the screen height, so "Your dashboard" and its heading show above the card's foot on first open. Checked on iPhone SE, 12 mini, 11, 12, 14 Plus, 15, 15 Pro Max, Galaxy S8, S9+, S24, Pixel 5 and 7.
+- Light mode looking lighter on iPhone than desktop: the page color is the same value on both (#F2EDE3, measured). The difference is the screens (brightness, True Tone, panel type). No color changed.

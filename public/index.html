@@ -1032,6 +1032,40 @@ a.status:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
   /* Small phones: "Next" alone; the card's name stays for screen readers */
   .panel-next .pn-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* Dan, Dec 11 fourth review (iPhone) */
+.foot-status { display: none; }
+@media (max-width: 959px) {
+  /* No About in the bar (it stays in the menu) */
+  .head-about { display: none; }
+  .header-row > .menu-btn, html.js .site-header .menu-btn { margin-left: auto; }
+  /* Footer: the "Taking new projects" stamp in place of the seal */
+  .site-footer .footer-row img { display: none; }
+  .foot-status { display: inline-flex; align-items: center; min-height: 32px; padding: 5px 9px 5px 8px; border: 1px solid var(--accent); color: var(--accent); font: 500 .6875rem/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+  .foot-status::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border-radius: 50%; background: var(--accent); }
+  /* How We Work: tighter steps so "Your dashboard" shows above the card's foot */
+  dialog.panel #process.section { padding-top: 20px; }
+  dialog.panel #process .section-head { margin-bottom: 12px; }
+  dialog.panel #process .steps li { padding: 10px 0 12px; }
+  dialog.panel #process .steps h3 { margin-bottom: 2px; }
+  dialog.panel #process .steps p { font-size: .9375rem; line-height: 1.45; }
+  dialog.panel #process .dash { margin-top: 18px; padding-top: 0; }
+}
+@media (max-width: 959px) and (max-height: 700px) {
+  /* Shorter phones: tighter still, so the dashboard heading peeks above the foot */
+  dialog.panel #process.section { padding-top: 14px; }
+  dialog.panel #process .section-head h2 { font-size: 2rem; margin-bottom: 0; }
+  dialog.panel #process .steps li { padding: 8px 0 9px; }
+  dialog.panel #process .steps h3 { font-size: 1.25rem; }
+  dialog.panel #process .steps p { font-size: .875rem; line-height: 1.4; }
+  dialog.panel #process .dash { margin-top: 14px; }
+}
+@media (max-width: 959px) and (max-height: 600px) {
+  dialog.panel #process .section-head h2 { font-size: 1.75rem; }
+  dialog.panel #process .section-head { margin-bottom: 8px; }
+  dialog.panel #process .steps li { padding: 6px 0 7px; }
+  dialog.panel #process .steps h3 { font-size: 1.125rem; }
+}
 </style>
 </head>
 <body>
@@ -1407,6 +1441,7 @@ a.status:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 <footer class="site-footer">
   <div class="wrap footer-row">
     <img src="/brand/bbv-seal-light-aishu.svg" data-night="/brand/bbv-seal-dark-aishu.svg" alt="Built by Vega seal" width="120" height="120">
+    <a class="status foot-status" href="#idea">Taking new projects</a>
     <p class="place">Chicago · New York City</p>
     <div class="meta">
       <a class="email" href="mailto:dan@builtbyvega.com">dan@builtbyvega.com</a>
