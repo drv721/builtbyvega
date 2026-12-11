@@ -301,3 +301,9 @@ No copy changed, so index.md and llms.txt are unchanged.
 - Share image and icons (Daniel, Dec 11): `public/og.png` redrawn in Sumi & Shu, same layout and words as before. Browser tab icon is now the coin back without lettering, with a paper fill so it reads on dark tab bars (`bbv-favicon-aishu.svg`, 32 px PNG). Home screen icon is the full coin back on paper (`bbv-seal-light-aishu-180.png`); the search engine logo uses the 512 px version. The old navy icon files stay in place but are no longer linked.
 - Hero (Daniel, Dec 11): "Ideas, activated." is 20% smaller at every screen size (each hero font-size rule multiplied by .8). Panels still fit; phone second screen and dashboard label checks unchanged.
 - Brand book cover uses the light seal (outlined) instead of the solid stamp.
+
+### Dec 11, 2026: live, then docs updated
+- Daniel's go: one-a-paper fast-forwarded into main (603cc26 to 8ba6841); Workers Builds production build succeeded. builtbyvega.com is now the one-screen layout in Sumi & Shu.
+- Docs brought in line with the live site at Daniel's ask ("update docs"): CLAUDE.md, DESIGN.md (rewritten), docs/rebuild-spec.md (structure, design rules, theme decision) and the master brand folder. brand/tokens.css now holds Sumi & Shu and matches public/brand/tokens.css; brand/logo gains the Sumi & Shu masters (lockup, seal, solid stamp, mark, tab icon, PNGs); the Ledger and blue files and the Dec 9 one-pager are marked retired in brand/README.md and kept for reference.
+- public/index.md: the proof story moved after How We Work to match the tile order on the page. No words changed.
+- Found while making the lockup master: the header's inline lockup gives the wordmark paths two style attributes, so browsers drop the second one (the same-color stroke that thickens the letters). The master file is fixed; the live header still draws the letters slightly thinner than the artwork. Waiting on Daniel.

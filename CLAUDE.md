@@ -1,5 +1,5 @@
 # CLAUDE.md: builtbyvega.com build conventions
-> Updated 2026-12-10: the rebuild is live on builtbyvega.com since Dec 10 (main = production). Dec 9 design update: one blue theme, Chicago first. Source of truth for scope and copy: `docs/rebuild-spec.md`. Source of truth for look: `brand/` and `DESIGN.md`.
+> Updated 2026-12-11: the rebuild is live on builtbyvega.com since Dec 10 (main = production). Since Dec 11 the live site is the one-screen layout with panel cards, in Sumi & Shu (three colors, light only) with one type scale. Source of truth for scope and copy: `docs/rebuild-spec.md`. Source of truth for look: `brand/`, `DESIGN.md` and the brand book `docs/brand-book.html`.
 
 ## What this is
 Built by Vega (builtbyvega.com). The site's job: a reputation builder and verifier first, a lead generator second. Proof first, sales second.
@@ -7,7 +7,7 @@ Built by Vega (builtbyvega.com). The site's job: a reputation builder and verifi
 ## Read first, every session
 1. `docs/rebuild-spec.md`: page structure, copy, voice, lead form, SEO. Brand, copy and voice there are locked.
 2. `brand/README.md` and `brand/tokens.css`: the final logo, colors and type. Use them as is.
-3. `DESIGN.md`: how the brand is applied on the site.
+3. `DESIGN.md`: how the brand is applied on the site. The brand book (`docs/brand-book.html`, words in `docs/brand-book.md`) is the full reference; it is also a private Claude artifact Daniel can share.
 4. `REBUILD.md`: the decision log. Append to it at the end of each session.
 
 ## Project structure
@@ -29,11 +29,13 @@ Docs (CLAUDE.md, DESIGN.md, REBUILD.md, README.md, docs/, brand/) live at the re
 
 ## Brand in one screen (details in DESIGN.md)
 - Fonts: Instrument Serif (headings), Instrument Sans (body, buttons), JetBrains Mono (small labels). Syne, EB Garamond and Inter are out.
-- Colors: one blue theme (page #111A2B), only the variables in `brand/tokens.css`. Never hard-code a hex value in the page. No light or dark mode, no periwinkle.
+- Colors: Sumi & Shu, light only: paper #FEFCF8, sumi ink #1C1B1A, Shu vermilion #B03A1F, plus four fixed mixes of sumi into paper. Only the variables in `brand/tokens.css`. Never hard-code a hex value in the page. No dark mode, no toggle; pages declare `color-scheme: only light`.
 - Type: every "V" is upright Instrument Serif, even inside sans text.
 - Place order: Chicago first, then New York City, everywhere. The place line matches the lockup's line (Instrument Sans 600, wide tracking, accent).
-- Logo: dark-background files only. Seal lockup in the header, small mark under about 64 px, seal in the footer, solid mark as the favicon (Daniel, Dec 10).
-- Feel: modern with a heritage look. Compact, printed-program spacing (Dec 11), thin rules, numbered sections, outlined cards with no fill. No gradients, no glows.
+- Logo: the `*-light-aishu` files, on paper only. Seal lockup in the header (its seal turns as the coin), small mark under about 64 px, seal in the footer, solid Shu stamp as the coin's face and thank-you stamp. Tab icon: the small mark with a paper fill; iPhone home screen: the full seal on paper (Daniel, Dec 11).
+- Type: one size per kind of text (`--t-*` variables at the end of the page's stylesheet); don't add new sizes.
+- Feel: modern with a heritage look, a printed program on warm paper. Thin rules, numbered sections, outlined cards with no fill, square corners. No gradients, no glows, no shadows.
+- Layout: the landing fits one screen; sections open as panel cards (native `<dialog>`) from a row of four tiles. Every card must fit one screen with no scroll on desktop (check 1280x720, 1440x800, 1920x1080).
 
 ## Copy and voice rules
 - Write as "we". Avoid "I" wherever possible. Daniel's bio is written about him by name.
@@ -45,7 +47,7 @@ Docs (CLAUDE.md, DESIGN.md, REBUILD.md, README.md, docs/, brand/) live at the re
 - Any copy change in `index.html` is made in `index.md` (and `llms.txt` if it touches the summary) in the same commit. Never show AI tools content that people cannot see.
 
 ## Theme
-One blue theme since Dec 9, 2026. No light mode, no device-based switch, no toggle. Both pages link an unchanged copy of tokens.css (`public/brand/tokens.css`); color values are never repeated in a page (see DESIGN.md).
+Sumi & Shu, light only, since Dec 11, 2026 (it replaced the Dec 9 blue theme). No dark mode, no device-based switch, no toggle. Both pages link an unchanged copy of tokens.css (`public/brand/tokens.css`); color values are never repeated in a page (see DESIGN.md).
 
 ## Running locally
 Page only:

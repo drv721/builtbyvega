@@ -1,33 +1,36 @@
 # DESIGN.md: builtbyvega.com
-> Updated 2026-12-09 for the Dec 9 design update: one blue theme, Chicago first, new sections.
-> Read with `brand/README.md`, `brand/tokens.css`, `brand/bbv-brand-one-pager.png` and `docs/rebuild-spec.md` (section "Design rules"). If this file and those disagree, those win.
+> Updated 2026-12-11: Sumi & Shu (three colors, light only), one type scale, and the one-screen layout with panel cards, all live since Dec 11.
+> Read with `brand/README.md`, `brand/tokens.css`, `docs/brand-book.html` and `docs/rebuild-spec.md` (section "Design rules"). If this file and those disagree, those win. The Dec 9 blue version of this file is in git history (commit 603cc26).
 
 ## Principles
 - Proof first, sales second. The page exists to verify a reputation, then to collect leads.
-- Modern with a heritage look: printed-program density (Dec 11), thin rules, numbered sections ("No. 1"), ledger rows on phones, outlined cards on lake blue. Sections are 48 to 76 px apart on desktop, 52 px on phones.
-- No gradients, no glows. Motion is limited to the few moves listed under "Signature details".
+- Modern with a heritage look: a printed program on warm paper. Thin rules, numbered sections, outlined cards with no fill, square corners, faint drafting columns behind everything.
+- No gradients, no glows, no shadows. Motion is limited to the few moves listed under "Signature details".
 - Brand, copy and voice are locked by the spec. Audits and skills may suggest changes to colors, fonts, logo or copy; those go into REBUILD.md as notes and are not applied.
 
-## Color
-One theme. There is no light mode, no dark mode and no toggle (Daniel: "blue will be the default"). Use only the CSS variables from `brand/tokens.css`; never hard-code a hex value in a page.
+## Color: Sumi & Shu
+Three colors, light only (Daniel, Dec 11). There is no dark mode and no toggle. Both pages declare `color-scheme: only light` (meta tag and CSS), Chrome's documented opt-out from forced darkening; Samsung Internet may still darken pages on its own. Use only the CSS variables from `brand/tokens.css`; never hard-code a hex value in a page.
 
 | Variable | Value | Use |
 |---|---|---|
-| `--bg` | #111A2B | page |
-| `--text` | #F1EADF | body and headings |
-| `--muted` | #A9B4C6 | secondary text |
-| `--accent` | #E48A6E | labels, italic words, step numbers, links, place line, focus ring |
-| `--beige` | #DAC9A6 | Our Approach pillar headings, tag outlines, arrow button ring, V card top rule |
-| `--button` | #994639 | button fill |
-| `--on-button` | #F1EADF | button text |
-| `--email` | #8AB4F8 | email links |
-| `--line` | #26344F | hairlines |
-| `--card-line` | #3A4C6E | card borders, rules above pillars and steps |
-| `--field-line` | #64789C | form field borders |
+| `--bg` | #FEFCF8 | paper: the page (Silk #FCFAF2 lightened 50% with white) |
+| `--text` | #1C1B1A | sumi: body, headings, outlines, tags, email links |
+| `--accent` | #B03A1F | Shu: labels, italic words, numbers, links, place line, focus ring |
+| `--button` | #B03A1F | button fill |
+| `--on-button` | #FEFCF8 | button text |
+| `--muted` | #545352 | secondary text (sumi 75% into paper) |
+| `--field-line` | #82807E | form field borders (sumi 55%) |
+| `--card-line` | #BFBDBA | card borders, rules (sumi 28%) |
+| `--line` | #DEDCD9 | hairlines, drafting columns (sumi 14%) |
+| `--beige`, `--email` | #1C1B1A | kept as names so older rules still work; both are sumi now |
 
-Cards have no fill. No periwinkle anywhere.
+Every value after the first three is sumi mixed into the paper at a set strength and saved as a fixed color. Cards have no fill.
 
-Contrast on #111A2B: text 14.6:1, muted 8.3:1, accent 6.8:1, beige 10.7:1, email 8.3:1, field borders 3.9:1, button text on rust 5.3:1. The rust fill against the page is 2.7:1. Decision from the Dec 9 audit: keep the fill, no ring. WCAG 1.4.11 asks 3:1 for what is needed to identify a control; a button that carries its own text label is identified by that text, so its edge does not need 3:1. The accent focus ring (6.8:1) covers keyboard users.
+Contrast on the paper: text 16.8:1, muted 7.5:1, Shu 5.9:1, field borders 3.8:1, button text on Shu 5.9:1. Accessibility scan (axe): 0 violations on both pages.
+
+Measured share of color on screen: about 93% paper, 5% ink, 2% vermilion. A 60/30/10 split is for block layouts like social posts and print, not this page.
+
+Why sumi: indigo ink buzzed beside vermilion where the two touch (the lockup, "Ideas, activated."); black has no hue, so it does not compete. Pure black was too harsh on near-white paper.
 
 `public/brand/tokens.css` is an unchanged copy of `brand/tokens.css`. If one changes, copy it again; never edit the copy.
 
@@ -38,77 +41,81 @@ Google Fonts, SIL OFL 1.1.
 |---|---|---|
 | Headings, logo | Instrument Serif | regular and italic; there is no bold, never fake one |
 | Body, buttons | Instrument Sans | |
-| Small labels, data | JetBrains Mono | uppercase, letter-spaced, accent color |
+| Small labels, data | JetBrains Mono | uppercase, letter-spaced, ink or vermilion only |
 | Place line | Instrument Sans 600 | uppercase, wide tracking, accent; matches the lockup's line |
 
-Every "V" is upright Instrument Serif, even inside sans text (class `.v`). Syne, EB Garamond and Inter are out. Exactly one h1 (the hero).
+One size per kind of text (Daniel, Dec 11), set as variables at the end of the page's stylesheet:
 
-While the brand fonts load, Georgia and Arial resized to the Instrument metrics stand in (`@font-face` rules at the top of the page styles), so text barely moves when the fonts arrive.
+| Variable | Size | Used for |
+|---|---|---|
+| (hero) | sized by the screen, 20% smaller since Dec 11 | "Ideas, activated." only |
+| `--t-sub` | 22 to 28 px | serif subheads, landing rows, motto, sign-off, dashboard heading |
+| `--t-body` | 17 px | body text everywhere |
+| `--t-btn` | 16 px, 600 | buttons |
+| `--t-small` | 14 px | footer and small print |
+| `--t-label` | 12 px, .14em spacing | every mono label |
+
+Every "V" is upright Instrument Serif, even inside sans text (class `.v`). Syne, EB Garamond and Inter are out. Exactly one h1 (the hero). While the brand fonts load, Georgia and Arial resized to the Instrument metrics stand in, so text barely moves when the fonts arrive.
 
 ## Logo
-Master files in `brand/logo/`, all Chicago first. The site uses copies in `public/brand/`, dark-background versions only.
+Master files in `brand/logo/` (the `*-light-aishu` files; "aishu" in the names is historical). The site uses copies in `public/brand/`. Sumi & Shu files go on the paper ground only.
 
 | Place | File |
 |---|---|
-| Header | `bbv-lockup-dark.svg` (seal plus wordmark), inlined in the page as an unchanged copy; where the header coin shows, it covers the copy's seal exactly |
-| Below about 64 px | `bbv-mark-dark.svg` (sample dashboard top bar) |
-| Hero coin | front `bbv-seal-solid-dark.svg`, back `bbv-seal-dark.svg` |
-| Thank-you stamp | `bbv-seal-solid-dark.svg` |
-| Footer | `bbv-seal-dark.svg` |
-| Favicon | `bbv-mark-solid-dark.svg` (copper circle, navy V) plus PNGs made from it: `-32.png`, `-180.png` (on the page blue, for iPhone home screens) and `-512.png` (also the Organization logo in structured data). Daniel chose it on Dec 10 over the brand's rust `favicon.svg`, which used a color the site does not. |
-| Open Graph image | `public/og.png`, 1200 x 630, lockup and hero line on #111A2B |
+| Header | the lockup, inlined in the page and colored from tokens.css; the master is `bbv-lockup-light-aishu.svg`. Its seal turns as the coin (see below) |
+| Coin | front `bbv-seal-solid-light-aishu.svg` (solid Shu stamp), back `bbv-seal-light-aishu.svg` |
+| Thank-you stamp | `bbv-seal-solid-light-aishu.svg` |
+| Footer | `bbv-seal-light-aishu.svg` |
+| Below about 64 px | `bbv-mark-light-aishu.svg` (no ring text) |
+| Browser tab | `bbv-favicon-aishu.svg` plus `-32.png`: the small mark with a paper fill inside the ring, so it reads on dark tab bars (Daniel, Dec 11) |
+| iPhone home screen | `bbv-seal-light-aishu-180.png`: the full coin back on paper |
+| Structured data logo | `bbv-seal-light-aishu-512.png` |
+| Open Graph image | `public/og.png`, 1200 x 630, lockup and hero line on paper |
 
-Never redraw, recolor or rebuild the logo in CSS or text.
+Smallest sizes: lockup 140 px wide, seal 64 px; below that, the mark. Never redraw, recolor or rebuild the logo in CSS or text.
+
+## Layout: one screen and panel cards
+- Landing (desktop): fits one screen with no page scroll. Header, the hero (headline on the left, intro and idea line on the right), then a ruled row of four section tiles: 01 Our Approach, 02 What We Do, 03 How We Work, 04 Proof of concept. Each tile has a number, title, one line and a small tag ("4 principles", "3 services", "4 steps · dashboard", "7 parts").
+- Each tile opens its section as a card over the screen (a native `<dialog class="panel">`). Every card opens at the same size with its content centered, and fits one screen with no scroll (checked at 1280x720, 1440x800, 1920x1080). The section name shows once, in the card's bar. Cards have Back and Next links; About ends with "Close ×".
+- Closing: Esc, the × button, a click outside, a swipe down on the bar, and the phone's Back button (each card adds a history entry). A shared link such as `/#process` opens that card.
+- Phones: the top bar stays at the top; the hero, then the section rows and footer fill exactly one screen below it (a script measures the bar and footer). Cards are full-height sheets with the close button on top and Next pinned at the bottom.
+- Header: lockup, the "Taking new projects" stamp (an outlined Shu tag that links to the form), "About", and a menu button listing every section. On phones About lives in the menu and the stamp in the footer.
+- Hero: "Ideas, *activated.*" with "activated." in Shu and underlined, the two intro lines, and the idea line: the label "What's Your Idea?", a field ("A few words is plenty") and a "Start a project" button that carries the words into the form.
+- Footer: seal (the stamp on phones), "Taking new projects", the place line, email, year.
+- Background: drafting columns, 12 hairlines across the page (6 below 700 px) in `--line` at 26%.
 
 ## Components
-- Buttons: square corners (2 px), `--button` fill, `--on-button` text, Instrument Sans. Main label everywhere: "What's Your Idea?" (with the question mark, Daniel Dec 9).
-- Arrow button: 52 px circle, `--beige` ring, down arrow, goes to Our Approach.
-- Cards: outline only, `--card-line` border, square corners (Dec 11 heritage refinement; the story player, renders, photo and fields are square too); the V card adds a 3 px `--beige` top rule.
-- Pillars and steps: a `--card-line` rule on top (was `--beige` until Daniel asked for quieter lines, Dec 10), mono accent number or label. The four Our Approach pillar headings are `--beige` to break up the white (Daniel, Dec 10).
-- Tags ("Sample"): mono, `--beige` outline.
-- Links: accent with underline; email links in `--email`. Never color alone.
-- Rules: 1 px `--line`. Section dividers are off (Dec 11): the page background carries the structure instead.
-- Background: drafting columns like the April 2026 coming-soon page, 12 hairlines across the page (6 below 700 px) in `--line` at 26% (halved Dec 11 after the first preview).
-- Dateline: a small mono line above the header, "Taking new projects" with an accent dot, then "Chicago · New York City" (phones show the status only).
-- Hero: fits the first screen on desktop (headline sized by screen width and height, up to 11rem) on two lines, smaller subhead, a filled "What's Your Idea?" plus a "See the proof" text link, and a big pale upright V behind it on the right (`--line` at 34%, decorative, hidden from screen readers).
+- Buttons: Shu fill, paper text, Instrument Sans 600, square corners (2 px).
+- Cards: outline only, `--card-line` border, square corners.
+- Labels: mono, uppercase, 12 px, ink or Shu.
+- Tags and the status stamp: mono, outlined.
+- Links: Shu with underline; email links in ink with underline. Never color alone.
+- Rules: 1 px `--line` or `--card-line`.
 
-## Page structure (locked by the spec)
-1. Sticky header: lockup, Our Approach, What We Do, How We Work, About, "What's Your Idea?" button. Below 960 px the links fold into a Menu button. Where there is no hero coin, the lockup's seal turns as the coin.
-2. Hero: "Ideas, *activated.*", the two lines of copy, "What's Your Idea?" and the "See the proof" link, the pale V, the coin.
-3. Our Approach: four pillars.
-4. What We Do: three cards (V card first), "Start with this" links, closing line.
-5. How We Work: four steps, then the dashboard block linking to /sample-dashboard.
-6. About: "Meet the founder", Daniel's three paragraphs about Dan Vega by name, with his headshot (on `--line` blue, 14 px radius, 1 px `--card-line` border like the cards; 220 px, beside the text from 800 px, above it on phones).
-7. What's Your Idea?: lead form plus "Or write to" email link.
-8. Footer: seal, "Chicago · New York City" place line, email, year.
-
-`/sample-dashboard` (file `public/sample-dashboard.html`) is a separate read-only page for the made-up Harbor Street Bakery, marked "Sample" throughout and set to noindex.
+## Proof of concept (story player)
+The Southside Drops story plays as a compact slideshow inside its card: line drawings drawn in with a moving pencil, then the text, then the AI renders, about 6 s per slide. It starts when the card first opens, plays once and stops with Replay. Pause and play, Back and Next, swipe, and progress dots. It pauses on touch, when hidden and when the tab is in the background. With reduced motion there is no autoplay and no pencil: finished drawings and plain crossfades. Facts and words are fixed by `docs/proof-story-spec.md`.
 
 ## The coin
-- Two sides: the solid stamp in front, the seal on the back. It turns once every 6 s at an even speed, without pauses. With reduced motion it stands still, front facing.
-- A small script places it (Daniel, Dec 9 proofing): horizontally halfway between the right edge of the hero text (headline, paragraph and buttons) and the side of the page; vertically halfway between the top of the headline and the bottom of the buttons. Up to 264 px wide (300 until Dec 11) and shrunk until it is at least 28 px from every line of text. If it would be smaller than 132 px, there is no hero coin: the seal in the header becomes the same turning coin instead (Daniel, Dec 10): solid stamp in front, seal on the back, one even turn every 6 s, laid exactly over the lockup's seal. Always the case below 700 px. With reduced motion the header keeps the still seal.
-- On screens 700 px and wider it stays hidden until placed, so nothing below jumps.
-- The spec says copper foil. The brand bans gradients and glows, so the coin uses the seal files' flat colors with no foil sheen.
+Two sides: the solid Shu stamp in front, the outlined seal on the back. It is the lockup's seal in the header, turning once every 6 s at an even speed, without pauses. There is no hero coin. With reduced motion it stands still. Flat colors, no foil sheen.
 
-## Signature details (approved by Daniel Dec 9, 2026; restyled in blue)
-- Drafting lines: on load a vertical guide at the text edge and a horizontal guide under the headline draw in; section dividers draw left to right as they come into view. Without JavaScript they are simply shown.
-- "Start with this": a link on each service card that jumps to the form with the matching need already picked.
+## Signature details
+- Drafting lines: on load, a vertical guide at the text edge draws in. Without JavaScript it simply shows.
 - Stamp: the solid seal presses onto the thank-you card after a lead is sent.
-- Current section: the header link for the section in view is underlined in accent (`aria-current="location"`).
 - With reduced motion, each appears in its final state with no movement.
-- Dropped: the hero idea box and the slide-in compact bar (Dec 9 update), the clocks strip (Daniel's Dec 9 proofing).
 
 ## Voice
 - "We", not "I". Daniel's bio is in third person by name.
 - No em dashes.
 - Never invent results, quotes, numbers or logos.
-- V is named only in the What We Do block.
+- V is named only in the What We Do card.
 
 ## Motion and access
 - Respect `prefers-reduced-motion`.
 - Hover styles live inside `@media (hover: hover) and (pointer: fine)` so a tap never leaves a stuck hover.
-- Skip link, visible accent focus ring, sticky header accounted for with `scroll-padding-top`.
-- Phones (below 600 px): 28 px side margins, type a step smaller (body 16 px, hero 48 px, section headings 32 px), 80 px between sections, smaller header lockup (56 px), tighter card padding, the contact form sits on the page without a card around it, and the dashboard preview drops its icon rail and stacks its project cards.
+- Skip link, visible Shu focus ring, focus moves into each card and back to its tile on close.
 - Landmarks: header, main, footer. Every piece of content sits in one.
-- Touch first; tap targets at least 44 px.
+- Touch first; tap targets at least 44 px; form fields at least 16 px text so iPhone Safari does not zoom.
 - Alt text on every image; decorative ones empty.
+
+## Sample dashboard
+`/sample-dashboard` (file `public/sample-dashboard.html`) is a separate read-only page for the made-up Harbor Street Bakery, marked "Sample" throughout and set to noindex. Same tokens, same light-only setting, same icons.

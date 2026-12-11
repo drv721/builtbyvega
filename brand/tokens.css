@@ -1,21 +1,23 @@
-/* Built by Vega brand tokens: one blue theme (Dec 9, 2026). Replaces the Ledger light and dark modes. */
+/* Built by Vega brand tokens: Sumi & Shu, approved Dec 11, 2026. Three colors, light only: paper, sumi black ink and Shu vermilion. Replaces the Dec 9 blue theme. */
 /* Fonts (Google Fonts, SIL OFL 1.1): Instrument Serif (headings), Instrument Sans (body, buttons), JetBrains Mono (small labels) */
-/* Contrast measured on --bg: text 14.6:1, muted 8.3:1, accent 6.8:1, beige 10.7:1, email 8.3:1, field borders 3.9:1. Button text on --button 5.3:1. */
+/* The palette is the first three values below. Every other value is sumi mixed into the paper at a set strength, saved as a fixed color.
+   Contrast on --bg: text 16.8:1, muted 7.5:1, accent 5.9:1, field borders 3.8:1, button text 5.9:1 on Shu. */
 :root {
-  color-scheme: dark;
+  color-scheme: only light;
   --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Instrument Sans", Arial, sans-serif;
   --font-mono: "JetBrains Mono", Menlo, monospace;
 
-  --bg: #111A2B;          /* page, deep lake blue */
-  --text: #F1EADF;        /* oat text */
-  --muted: #A9B4C6;       /* secondary text */
-  --accent: #E48A6E;      /* labels, italic words, step numbers, links, place line */
-  --beige: #DAC9A6;       /* rules above pillars and steps, tag outlines, arrow button ring */
-  --button: #994639;      /* button fill */
-  --on-button: #F1EADF;   /* button text */
-  --email: #8AB4F8;       /* email links */
-  --line: #26344F;        /* hairlines */
-  --card-line: #3A4C6E;   /* card borders (cards have no fill) */
-  --field-line: #64789C;  /* form field borders */
+  --bg: #FEFCF8;          /* paper: Silk lightened 50% */
+  --text: #1C1B1A;        /* sumi, soft black ink */
+  --accent: #B03A1F;      /* shu, vermilion: labels, italic words, links */
+
+  --muted: #545352;       /* sumi at 75%: secondary text */
+  --beige: #1C1B1A;       /* tags, rules, outlines: sumi */
+  --button: #B03A1F;      /* button fill: Shu */
+  --on-button: #FEFCF8;   /* button text: paper */
+  --email: #1C1B1A;       /* email links: sumi */
+  --line: #DEDCD9;        /* sumi at 14%: hairlines */
+  --card-line: #BFBDBA;   /* sumi at 28%: card borders */
+  --field-line: #82807E;  /* sumi at 55%: form field borders */
 }
