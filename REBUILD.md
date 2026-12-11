@@ -269,3 +269,8 @@ No copy changed, so index.md and llms.txt are unchanged.
 - Phone footer: the "Taking new projects" stamp (a link to the form) replaces the seal. The stamp also still opens the hero; Daniel to say whether to keep both.
 - How We Work card on phones: tighter steps, scaled to the screen height, so "Your dashboard" and its heading show above the card's foot on first open. Checked on iPhone SE, 12 mini, 11, 12, 14 Plus, 15, 15 Pro Max, Galaxy S8, S9+, S24, Pixel 5 and 7.
 - Light mode looking lighter on iPhone than desktop: the page color is the same value on both (#F2EDE3, measured). The difference is the screens (brightness, True Tone, panel type). No color changed.
+
+## Dec 11, 2026: one-screen A, fifth review (preview branch one-a-paper only)
+- How We Work on phones: the step words are back to full size; only the spacing tightens, more on shorter screens, so "Your dashboard" shows above the card's foot on every phone checked (iPhone SE through Pro Max, Galaxy, Pixel). On the iPhone SE alone the headline is smaller.
+- About card: "Close ×" sits where Next is on the other cards (phones and desktop).
+- Phones: the top bar stays at the top while the page scrolls.

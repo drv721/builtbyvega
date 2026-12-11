@@ -1048,23 +1048,28 @@ a.status:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
   dialog.panel #process .section-head { margin-bottom: 12px; }
   dialog.panel #process .steps li { padding: 10px 0 12px; }
   dialog.panel #process .steps h3 { margin-bottom: 2px; }
-  dialog.panel #process .steps p { font-size: .9375rem; line-height: 1.45; }
   dialog.panel #process .dash { margin-top: 18px; padding-top: 0; }
 }
 @media (max-width: 959px) and (max-height: 700px) {
-  /* Shorter phones: tighter still, so the dashboard heading peeks above the foot */
-  dialog.panel #process.section { padding-top: 14px; }
-  dialog.panel #process .section-head h2 { font-size: 2rem; margin-bottom: 0; }
-  dialog.panel #process .steps li { padding: 8px 0 9px; }
-  dialog.panel #process .steps h3 { font-size: 1.25rem; }
-  dialog.panel #process .steps p { font-size: .875rem; line-height: 1.4; }
-  dialog.panel #process .dash { margin-top: 14px; }
+  /* Shorter phones: less space between the steps (the words stay full size) */
+  dialog.panel #process.section { padding-top: 12px; }
+  dialog.panel #process .section-head { margin-bottom: 6px; }
+  dialog.panel #process .steps li { padding: 7px 0 9px; }
+  dialog.panel #process .dash { margin-top: 12px; }
 }
 @media (max-width: 959px) and (max-height: 600px) {
-  dialog.panel #process .section-head h2 { font-size: 1.75rem; }
-  dialog.panel #process .section-head { margin-bottom: 8px; }
+  /* The smallest phones (iPhone SE): a smaller headline only */
+  dialog.panel #process .section-head h2 { font-size: 1.75rem; margin-bottom: 0; }
   dialog.panel #process .steps li { padding: 6px 0 7px; }
-  dialog.panel #process .steps h3 { font-size: 1.125rem; }
+  dialog.panel #process .steps p { line-height: 1.4; }
+  dialog.panel #process .steps h3 { margin-bottom: 0; }
+}
+/* About card: Close where Next would be */
+.panel-done { border: 0; background: transparent; padding: 0; cursor: pointer; touch-action: manipulation; }
+.panel-done > span[aria-hidden] { font-size: 1rem; line-height: 1; }
+/* Phones: the top bar stays put while the page scrolls */
+@media (max-width: 959px) {
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); }
 }
 </style>
 </head>
@@ -1376,7 +1381,7 @@ a.status:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
     </div>
   </section>
   </div>
-  <div class="panel-foot"><div class="wrap panel-foot-row"><div class="panel-steps"><a class="panel-prev" href="#proof"><span aria-hidden="true">&larr;</span><span class="pp-t">Back: Proof of concept</span></a></div><a class="btn" href="#idea">What's Your Idea?</a></div></div>
+  <div class="panel-foot"><div class="wrap panel-foot-row"><div class="panel-steps"><a class="panel-prev" href="#proof"><span aria-hidden="true">&larr;</span><span class="pp-t">Back: Proof of concept</span></a><button class="panel-next panel-done" type="button">Close <span aria-hidden="true">&times;</span></button></div><a class="btn" href="#idea">What's Your Idea?</a></div></div>
 </dialog>
 <dialog class="panel" id="panel-idea" tabindex="-1" aria-labelledby="idea-title">
   <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">What's Your Idea?</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
@@ -1649,6 +1654,7 @@ a.status:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
   [].forEach.call(document.querySelectorAll('dialog.panel'), function (p) {
     p.addEventListener('cancel', function (e) { e.preventDefault(); closePanel(); });
     p.querySelector('.panel-close').addEventListener('click', closePanel);
+    var done = p.querySelector('.panel-done'); if (done) done.addEventListener('click', closePanel);
     p.addEventListener('click', function (e) { if (e.target === p) closePanel(); });
     // Swipe down on the bar to close (phones). The x button is always there too.
     var bar = p.querySelector('.panel-bar'), y0 = null, dy = 0;
