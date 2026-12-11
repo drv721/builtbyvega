@@ -924,6 +924,31 @@ dialog.panel .service-v .sub-line { display: inline; }
   dialog.panel #f-message { min-height: 0; height: clamp(64px, 12vh, 120px); }
   dialog.panel .contact > .card { padding: clamp(16px, 2.6vh, 28px) clamp(18px, 2vw, 32px); }
 }
+
+/* Dan, Dec 11 second review */
+.head-status .status { padding: 6px 10px 6px 9px; border: 1px solid var(--accent); color: var(--accent); font-weight: 500; }
+.head-status .status::before { vertical-align: 1px; }
+.head-status { align-items: center; }
+/* The idea line in one family: label and button in small spaced capitals, the field in plain text */
+.idea-head, .idea-head label { font: 600 .75rem/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; }
+.idea-row button { font: 600 .8125rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
+@media (min-width: 960px) {
+  .brand-link .lockup { height: 75px; }
+  /* Tiles: the small tag sits on one line across all four */
+  .tiles li .tile, .tiles li:first-child .tile { grid-template-rows: auto auto 1fr auto; align-content: stretch; }
+  .tile-n { grid-row: 1; } .tile-t { grid-row: 2; } .tile-go { grid-row: 2; }
+  .tile-d { grid-row: 3; align-self: start; }
+  .tile-tag { grid-row: 4; align-self: end; }
+  /* Every card opens at the same size; its content sits in the middle */
+  dialog.panel { height: calc(100svh - 28px); }
+  dialog.panel .panel-body { display: flex; flex-direction: column; }
+  dialog.panel .panel-body > :first-child { margin-top: auto; }
+  dialog.panel .panel-body > :last-child { margin-bottom: auto; }
+  /* Headlines and intros run on one line where they fit */
+  dialog.panel .section-head h2 { max-width: none; }
+  dialog.panel .section-head.fit .sentence, dialog.panel .section-head.fit .sub-line { display: inline; }
+  dialog.panel .section-head.fit p:not(.label) { width: auto; min-width: 0; max-width: none; }
+}
 </style>
 </head>
 <body>
@@ -1442,7 +1467,8 @@ dialog.panel .service-v .sub-line { display: inline; }
   function panelOf(id) { var el = id && document.getElementById(id); return el ? el.closest('dialog.panel') : null; }
   function showPanel(p, id) {
     if (openP && openP !== p) { openP.classList.remove('is-in'); openP.close(); }
-    if (!p.open) { p.showModal(); p.focus({ preventScroll: true }); void p.offsetWidth; }
+    var first = !p.open;
+    if (first) { p.showModal(); p.focus({ preventScroll: true }); void p.offsetWidth; p.dispatchEvent(new Event('panelopen')); }
     p.classList.add('is-in');
     openP = p; root.classList.add('has-panel');
     var t = document.getElementById(id), b = p.querySelector('.panel-body');
@@ -1525,6 +1551,11 @@ dialog.panel .service-v .sub-line { display: inline; }
   (function () {
     var player = document.getElementById('player');
     if (!player) return;
+    // In a closed card the drawings are not laid out, and Safari cannot measure their lines then. Start on the first open.
+    var card = player.closest('dialog');
+    if (card && !card.open) card.addEventListener('panelopen', function once() { card.removeEventListener('panelopen', once); start(); });
+    else start();
+    function start() {
     var slides = [].slice.call(player.querySelectorAll('.slide'));
     var dots = [].slice.call(player.querySelectorAll('.dot'));
     var pencil = player.querySelector('.pencil');
@@ -1535,7 +1566,9 @@ dialog.panel .service-v .sub-line { display: inline; }
     var parts = slides.map(function (el) {
       var svg = el.querySelector('.ink');
       var strokes = [].slice.call(svg.querySelectorAll('path, rect, circle')).map(function (s) {
-        var len = s.getTotalLength ? s.getTotalLength() : 100;
+        var len = 0;
+        try { len = s.getTotalLength(); } catch (e) {}
+        if (!(len > 0)) len = 100;
         s.style.strokeDasharray = len + ' ' + len;
         return { el: s, len: len };
       });
@@ -1715,6 +1748,7 @@ dialog.panel .service-v .sub-line { display: inline; }
         if (document.hidden && playing) pause(false);
         else if (!document.hidden && inView && !userPaused && !ended) play();
       });
+    }
     }
   })();
 
