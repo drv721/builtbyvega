@@ -1,6 +1,6 @@
 # Proof story spec: Southside Drops
 
-> Draft 3, Dec 10, 2026. Daniel's answers to draft 1 and the handoff notes from the original Claude chat (`murakami_chat.md`, supplied by Daniel) are folded in. Nothing here is built yet. Facts come only from the Southside Drops concept page (repo `drv721/murakami`, `index.html`, Aug 2026), that handoff, and Daniel. Anything marked **Daniel to confirm** stays out until he says yes.
+> Draft 3, Dec 10, 2026. Daniel's answers to draft 1 and the handoff notes from the original Claude chat (`murakami_chat.md`, supplied by Daniel) are folded in. Built on the `rebuild` branch Dec 11 for preview; not live. Facts come only from the Southside Drops concept page (repo `drv721/murakami`, `index.html`, Aug 2026), that handoff, and Daniel. Anything marked **Daniel to confirm** stays out until he says yes.
 
 ## Why
 
@@ -38,7 +38,7 @@ Then five beats. Each one has a time stamp label, a short heading, a line or two
 
 **1. 11:31 PM · The Bronx**
 - Heading: *A ballgame on mute.*
-- Text: "A late night in a hospital waiting room. A broadcaster gave a new player a nickname, and a friend in Pennsylvania texted: "We should trademark Southside Shogun." He was joking. Probably."
+- Text: "A broadcaster gave a new player a nickname, and a friend in Pennsylvania texted: "We should trademark Southside Shogun." He was joking. Probably."
 - Drawing: a wall clock at 11:31 and a phone with a text bubble.
 
 **2. 15 minutes**

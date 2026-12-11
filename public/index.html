@@ -377,6 +377,63 @@ html.js .draft-rule:not(.is-drawn)::after { opacity: 0; }
 .pillars p, .steps p { color: var(--muted); }
 .steps .num { display: block; font: 500 .8125rem/1 var(--font-mono); letter-spacing: .1em; color: var(--accent); margin-bottom: 14px; }
 
+/* Proof story: a drawn story, then flip cards from sketch to render */
+.sketch { display: block; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: var(--text); overflow: visible; }
+.beat-art .sketch { stroke-width: 1; }
+.tally-marks { stroke-width: 1.5 !important; }
+.sketch .accent { stroke: var(--accent); }
+.beats { list-style: none; margin: 0; padding: 0; }
+.beat { display: grid; gap: 24px; padding: clamp(32px, 5vw, 48px) 0; border-top: 1px solid var(--line); }
+.beat-art { max-width: 360px; width: 100%; }
+.beat-stamp { font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.beat h3 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); margin-bottom: 12px; }
+.beat-text p:not(.beat-stamp) { color: var(--muted); max-width: 52ch; }
+.beat-text p + p { margin-top: .8em; }
+@media (min-width: 900px) {
+  .beat { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+}
+html.js .beat .sketch { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1); }
+html.js .beat:not(.is-drawn) .sketch { stroke-dashoffset: 1; }
+html.js .beat .beat-text { transition: opacity .5s .5s, transform .5s .5s cubic-bezier(.2,.7,.2,1); }
+html.js .beat:not(.is-drawn) .beat-text { opacity: 0; transform: translateY(8px); }
+.tally-marks { max-width: 240px; }
+.tally { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 8px 0 16px; }
+@media (min-width: 560px) { .tally { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tally div { display: flex; flex-direction: column-reverse; gap: 4px; border-top: 1px solid var(--card-line); padding-top: 12px; }
+.tally dt { font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tally dd { margin: 0; font: 400 clamp(2.25rem, 5vw, 3rem)/1 var(--font-mono); color: var(--text); }
+.tally-note { font-size: .9375rem; }
+
+/* Sketch-to-render slider (Sakura Bomber) */
+.compare { position: relative; aspect-ratio: 1; border: 1px solid var(--card-line); border-radius: 14px; overflow: hidden; touch-action: pan-y; cursor: ew-resize; -webkit-user-select: none; user-select: none; }
+.compare-sketch { position: absolute; inset: 12%; width: 76%; height: 76%; }
+.compare-render { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 1px; background: var(--accent); }
+.compare-label { display: block; margin-top: 14px; font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.compare-range { display: block; width: 100%; margin: 8px 0 0; min-height: 44px; accent-color: var(--accent); }
+
+/* Flip cards */
+.renders-head { margin: clamp(48px, 7vw, 72px) 0 24px; display: grid; gap: 8px; }
+.renders-head h3 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
+.renders-head p { color: var(--muted); }
+.renders { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+@media (min-width: 700px) { .renders { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .renders { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.flip { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; perspective: 900px; border-radius: 14px; }
+.flip-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.4,0,.2,1); }
+.flip[aria-pressed="true"] .flip-inner { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; display: grid; place-items: center; border: 1px solid var(--card-line); border-radius: 14px; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.flip-front .sketch { width: 70%; }
+.flip-back { transform: rotateY(180deg); }
+.flip-back img { width: 100%; height: 100%; object-fit: cover; }
+@media (hover: hover) { .flip:hover .flip-face { border-color: var(--field-line); } }
+.render-name { margin-top: 10px; font-size: .9375rem; line-height: 1.35; }
+.render-meta { margin-top: 4px; font: 500 .6875rem/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.renders-note { margin-top: 24px; font-size: .875rem; color: var(--muted); max-width: 60ch; }
+.proof-close { margin-top: clamp(48px, 7vw, 72px); display: grid; gap: 24px; justify-items: start; }
+.proof-close p { font: 400 clamp(1.5rem, 3vw, 2rem)/1.25 var(--font-display); max-width: 34ch; border-left: 1px solid var(--card-line); padding-left: 20px; }
+@media (prefers-reduced-motion: reduce) { .flip-inner { transform-style: flat; } .flip[aria-pressed="true"] .flip-front { visibility: hidden; } .flip[aria-pressed="false"] .flip-back { visibility: hidden; } .flip[aria-pressed="true"] .flip-inner { transform: none; } .flip-back { transform: none; } }
+
 /* What We Do: outlined cards, no fill */
 .card {
   border: 1px solid var(--card-line);
@@ -595,7 +652,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
         <p class="lede" id="hero-lede">You have the idea, we bring it to life. <span class="then">Whether it's a new product or service, a community project or the next chapter of a business you already run.</span></p>
         <div class="actions">
           <a class="btn" href="#idea">What's Your Idea?</a>
-          <a class="arrow-btn" href="#approach" aria-label="Go to Our Approach">
+          <a class="arrow-btn" href="#proof" aria-label="Go to the proof story">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5"/></svg>
           </a>
         </div>
@@ -605,6 +662,195 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       <div class="coin-spin">
         <div class="coin-face coin-front"><img src="/brand/bbv-seal-solid-dark.svg" alt="" width="120" height="120"></div>
         <div class="coin-face coin-back"><img src="/brand/bbv-seal-dark.svg" alt="" width="120" height="120"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="draft-rule" aria-hidden="true"></div></div>
+
+  <section class="section proof" id="proof" aria-labelledby="proof-title">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="sk-tee" viewBox="0 0 120 120"><path pathLength="1" d="M44 20 L28 27 L12 42 L22 54 L32 47 L32 106 L88 106 L88 47 L98 54 L108 42 L92 27 L76 20 Q60 34 44 20 Z"/><path pathLength="1" d="M46 21 Q60 30 74 21"/></symbol><symbol id="sk-hoodie" viewBox="0 0 120 120"><path pathLength="1" d="M42 24 L27 30 L14 74 L13 98 L24 99 L32 60 L32 106 L88 106 L88 60 L96 99 L107 98 L106 74 L93 30 L78 24"/><path pathLength="1" d="M42 24 Q40 6 60 5 Q80 6 78 24 Q60 40 42 24 Z"/><path pathLength="1" d="M44 84 L76 84 L82 102 L38 102 Z"/><path pathLength="1" d="M55 34 L54 50 M65 34 L66 50"/></symbol><symbol id="sk-jersey" viewBox="0 0 120 120"><path pathLength="1" d="M44 16 L35 20 Q38 40 28 47 L30 107 L90 107 L92 47 Q82 40 85 20 L76 16 L60 40 Z"/><path pathLength="1" d="M48 17 L60 34 L72 17"/></symbol><symbol id="sk-cap" viewBox="0 0 120 120"><path pathLength="1" d="M22 74 Q22 32 60 30 Q98 32 98 74 Z"/><path pathLength="1" d="M22 74 Q8 78 6 88 Q38 94 62 80"/><path pathLength="1" d="M60 30 L60 74 M40 36 Q34 52 36 74 M80 36 Q86 52 84 74"/><circle pathLength="1" cx="60" cy="28" r="3"/></symbol><symbol id="sk-bomber" viewBox="0 0 120 120"><path pathLength="1" d="M42 20 L26 27 L14 72 L12 96 L24 97 L32 58 L32 102 L88 102 L88 58 L96 97 L108 96 L106 72 L94 27 L78 20 Q60 32 42 20 Z"/><path pathLength="1" d="M60 28 L60 102"/><path pathLength="1" d="M32 96 L88 96 M12 90 L24 91 M96 91 L108 90"/><path pathLength="1" d="M44 21 Q60 36 76 21"/></symbol><symbol id="sk-robe" viewBox="0 0 120 120"><path pathLength="1" d="M42 16 L20 22 L6 60 L30 66 L34 46 L34 108 L86 108 L86 46 L90 66 L114 60 L100 22 L78 16"/><path pathLength="1" d="M42 16 L60 60 L78 16"/><path pathLength="1" d="M34 66 L86 66 M34 76 L86 76"/></symbol><symbol id="sk-shirt" viewBox="0 0 120 120"><path pathLength="1" d="M44 18 L26 26 L12 46 L24 56 L32 50 L32 106 L88 106 L88 50 L96 56 L108 46 L94 26 L76 18 L60 30 Z"/><path pathLength="1" d="M60 30 L60 106"/><circle pathLength="1" cx="60" cy="46" r="1.5"/><circle pathLength="1" cx="60" cy="66" r="1.5"/><circle pathLength="1" cx="60" cy="86" r="1.5"/></symbol><symbol id="sk-bag" viewBox="0 0 120 120"><path pathLength="1" d="M42 34 Q42 26 50 26 L70 26 Q78 26 78 34 L80 104 Q80 110 74 110 L46 110 Q40 110 40 104 Z"/><path pathLength="1" d="M50 26 Q30 12 40 4 M70 26 Q78 12 70 4"/><path pathLength="1" d="M44 50 L76 50"/><path pathLength="1" d="M42 62 L78 98 M42 80 L68 106 M58 54 L80 76 M42 98 L64 76"/></symbol></defs></svg>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Proof</p>
+        <h2 id="proof-title">From a joke to a brand concept in 12 hours.</h2>
+        <p>Ideas don't wait for a meeting. This one started in a hospital waiting room.</p>
+      </div>
+      <ol class="beats">
+          <li class="beat">
+            <div class="beat-art"><svg class="sketch" viewBox="0 0 200 120" aria-hidden="true"><circle pathLength="1" cx="62" cy="60" r="38"/><path pathLength="1" d="M62 26 L62 31 M62 89 L62 94 M28 60 L33 60 M91 60 L96 60"/><path pathLength="1" class="accent" d="M62 60 L52 42"/><path pathLength="1" class="accent" d="M62 60 L60 92"/><rect pathLength="1" x="124" y="20" width="54" height="88" rx="8"/><path pathLength="1" class="accent" d="M132 40 L170 40 L170 60 L142 60 L136 66 L136 60 L132 60 Z"/><path pathLength="1" d="M140 47 L162 47 M140 53 L156 53"/></svg></div>
+            <div class="beat-text">
+              <p class="beat-stamp">01 · 11:31 PM · The Bronx</p>
+              <h3>A ballgame on mute.</h3>
+              <p>A broadcaster gave a new player a nickname, and a friend in Pennsylvania texted: &ldquo;We should trademark Southside Shogun.&rdquo; He was joking. Probably.</p>
+            </div>
+          </li>
+          <li class="beat">
+            <div class="beat-art"><svg class="sketch" viewBox="0 0 200 120" aria-hidden="true"><rect pathLength="1" x="16" y="16" width="38" height="40" rx="3"/><rect pathLength="1" x="62" y="16" width="38" height="40" rx="3"/><rect pathLength="1" x="16" y="64" width="38" height="40" rx="3"/><rect pathLength="1" x="62" y="64" width="38" height="40" rx="3"/><path pathLength="1" d="M108 60 L128 60 M122 54 L128 60 L122 66"/><path pathLength="1" class="accent" d="M136 38 L186 38 L186 72 L154 72 L144 82 L146 72 L136 72 Z"/><path pathLength="1" class="accent" d="M152 46 L152 58 M161 46 L161 58 M170 46 L170 58 M152 64 L152 65 M161 64 L161 65 M170 64 L170 65"/></svg></div>
+            <div class="beat-text">
+              <p class="beat-stamp">02 · 15 minutes</p>
+              <h3>One prompt. Four pieces of concept art.</h3>
+              <p>Dan asked ChatGPT for a few designs. Fifteen minutes later, the friend wrote back: &ldquo;BRO. This is actually REAL.&rdquo; That text is when a joke became a thought experiment.</p>
+            </div>
+          </li>
+          <li class="beat">
+            <div class="beat-art"><svg class="sketch" viewBox="0 0 200 120" aria-hidden="true"><rect pathLength="1" x="28" y="22" width="56" height="40" rx="3"/><rect pathLength="1" x="20" y="34" width="56" height="40" rx="3"/><rect pathLength="1" x="12" y="46" width="56" height="40" rx="3"/><path pathLength="1" d="M92 64 L118 64 M112 58 L118 64 L112 70"/><path pathLength="1" d="M128 28 L182 28 L182 50 L142 50 L134 58 L136 50 L128 50 Z"/><path pathLength="1" class="accent" d="M140 62 L190 62 L190 88 L180 88 L184 96 L172 88 L140 88 Z"/><path pathLength="1" class="accent" d="M148 71 L182 71 M148 79 L172 79"/></svg></div>
+            <div class="beat-text">
+              <p class="beat-stamp">03 · The handoff</p>
+              <h3>Where one tool ran out, another took over.</h3>
+              <p>More products, both colorways, hats, hoodies, jerseys. ChatGPT kept up until it didn't. Claude came in, not for the images but for the thinking.</p>
+            </div>
+          </li>
+          <li class="beat">
+            <div class="beat-art"><div class="compare" id="compare" style="--pos: 50%">
+                <svg class="sketch compare-sketch" viewBox="0 0 120 120" aria-hidden="true"><use href="#sk-bomber"/><path pathLength="1" class="accent" d="M60 92 L60 70 M60 78 Q50 70 44 62 M60 74 Q70 66 76 58 M44 62 Q40 56 46 54 M76 58 Q82 54 78 50"/></svg>
+                <img class="compare-render" src="/images/southside/sakura-bomber.webp" alt="AI concept render: Sakura Bomber, black satin with an embroidered cherry blossom tree on the back" loading="lazy" decoding="async" width="800" height="800">
+                <span class="compare-line" aria-hidden="true"></span>
+              </div>
+              <label class="compare-label" for="compare-range">Drag from sketch to render</label>
+              <input class="compare-range" id="compare-range" type="range" min="0" max="100" value="50" aria-valuetext="Half sketch, half render"></div>
+            <div class="beat-text">
+              <p class="beat-stamp">04 · Not in the brief</p>
+              <h3>The best idea came out of the conversation.</h3>
+              <p>A silk bomber jacket: 80s ballpark satin meets the Japanese sukajan. Nobody asked for it. It came out of talking the idea through.</p>
+            </div>
+          </li>
+          <li class="beat">
+            <div class="beat-art"><svg class="sketch" viewBox="0 0 200 120" aria-hidden="true"><rect pathLength="1" x="50" y="8" width="100" height="104" rx="4"/><path pathLength="1" d="M86 22 L74 27 L64 38 L71 46 L78 41 L78 100 L122 100 L122 41 L129 46 L136 38 L126 27 L114 22 Q100 32 86 22 Z"/><path pathLength="1" class="accent" d="M84 58 L90 50 L96 60 L102 50 L108 60 L114 50 L118 56 M84 74 L92 66 L98 76 L106 66 L112 76 L118 68"/></svg></div>
+            <div class="beat-text">
+              <p class="beat-stamp">05 · What AI got wrong</p>
+              <h3>Fast isn't the same as finished.</h3>
+              <p>The tools invented lettering, put sleeves on a sleeveless jersey and added models when told not to. Free credits ran out mid-project. The sling bag took several rounds of Dan's own direction before it looked right. AI made it fast. Judgment made it good.</p>
+            </div>
+          </li>
+          <li class="beat beat-tally">
+            <div class="beat-art"><svg class="sketch tally-marks" viewBox="0 0 140 64" aria-hidden="true"><path pathLength="1" d="M10 14 L10 50"/><path pathLength="1" d="M19 14 L19 50"/><path pathLength="1" d="M28 14 L28 50"/><path pathLength="1" d="M37 14 L37 50"/><path pathLength="1" class="accent" d="M5 44 L42 20"/><path pathLength="1" d="M62 14 L62 50"/><path pathLength="1" d="M71 14 L71 50"/><path pathLength="1" d="M80 14 L80 50"/><path pathLength="1" d="M89 14 L89 50"/><path pathLength="1" class="accent" d="M57 44 L94 20"/><path pathLength="1" d="M114 14 L114 50"/><path pathLength="1" d="M123 14 L123 50"/></svg></div>
+            <div class="beat-text">
+              <p class="beat-stamp">06 · The tally</p>
+              <h3>What one session made.</h3>
+              <dl class="tally">
+                <div><dt>Hours</dt><dd>12</dd></div>
+                <div><dt>Concept lines</dt><dd>5</dd></div>
+                <div><dt>AI renders</dt><dd>11</dd></div>
+                <div><dt>New spend</dt><dd>$0</dd></div>
+              </dl>
+              <p class="tally-note">$0 in new spend: it used the ChatGPT and Claude plans Dan already had. Five concept lines, each with its own colors, products and drop date.</p>
+              <p>ChatGPT for the spark. Claude for strategy, the deck and the code. Adobe Firefly and Leonardo for most of the renders. Gemini for the transit tee. ChatGPT again for the sling bag, built over several rounds of Dan's direction. Dan hadn't heard of Firefly or Leonardo before that night. Claude suggested them.</p>
+            </div>
+          </li>
+      </ol>
+
+      <div class="renders-head">
+        <h3>The renders</h3>
+        <p>Tap a sketch to see what the AI made of it.</p>
+      </div>
+      <ul class="renders">
+          <li class="render">
+            <button class="flip" type="button" aria-pressed="false" aria-label="Show the render: Shogun graphic tee">
+              <span class="flip-inner">
+                <span class="flip-face flip-front"><svg class="sketch" viewBox="0 0 120 120" aria-hidden="true"><use href="#sk-tee"/></svg></span>
+                <span class="flip-face flip-back"><img src="/images/southside/shogun-tee.webp" alt="AI concept render: Shogun graphic tee" loading="lazy" decoding="async" width="800" height="800"></span>
+              </span>
+            </button>
+            <p class="render-name">Shogun graphic tee</p>
+            <p class="render-meta">Shogun · Firefly</p>
+          </li>
+          <li class="render">
+            <button class="flip" type="button" aria-pressed="false" aria-label="Show the render: Shogun hoodie, front and back">
+              <span class="flip-inner">
+                <span class="flip-face flip-front"><svg class="sketch" viewBox="0 0 120 120" aria-hidden="true"><use href="#sk-hoodie"/></svg></span>
+                <span class="flip-face flip-back"><img src="/images/southside/shogun-hoodie.webp" alt="AI concept render: Shogun hoodie, front and back" loading="lazy" decoding="async" width="800" height="800"></span>
+              </span>
+            </button>
+            <p class="render-name">Shogun hoodie, front and back</p>
+            <p class="render-meta">Shogun · Firefly</p>
+          </li>
+          <li class="render">
+            <button class="flip" type="button" aria-pressed="false" aria-label="Show the render: Shogun sleeveless jersey, front and back">
+              <span class="flip-inner">
+                <span class="flip-face flip-front"><svg class="sketch" viewBox="0 0 120 120" aria-hidden="true"><use href="#sk-jersey"/></svg></span>
+                <span class="flip-face flip-back"><img src="/images/southside/shogun-jersey.webp" alt="AI concept render: Shogun sleeveless jersey, front and back" loading="lazy" decoding="async" width="800" height="800"></span>
+              </span>
+            </button>
+            <p class="render-name">Shogun sleeveless jersey, front and back</p>
+            <p class="render-meta">Shogun · Firefly</p>
+          </li>
+          <li class="render">
+            <button class="flip" type="button" aria-pressed="false" aria-label="Show the render: Shinobi mask-eye snapback">
+              <span class="flip-inner">
+                <span class="flip-face flip-front"><svg class="sketch" viewBox="0 0 120 120" aria-hidden="true"><use href="#sk-cap"/></svg></span>
+                <span class="flip-face flip-back"><img src="/images/southside/shinobi-snapback.webp" alt="AI concept render: Shinobi mask-eye snapback" loading="lazy" decoding="async" width="800" height="800"></span>
+              </span>
+            </button>
+            <p class="render-name">Shinobi mask-eye snapback</p>
+            <p class="render-meta">Shinobi · Leonardo</p>
+          </li>
+          <li class="render">
+            <button class="flip" type="button" aria-pressed="false" aria-label="Show the render: Merciless kanji-stack tee">
+              <span class="flip-inner">
+                <span class="flip-face flip-front"><svg class="sketch" viewBox="0 0 120 120" aria-hidden="true"><use href="#sk-tee"/></svg></span>
+                <span class="flip-face flip-back"><img src="/images/southside/merciless-tee.webp" alt="AI concept render: Merciless kanji-stack tee" loading="lazy" decoding="async" width="800" height="800"></span>
+              </span>
+            </button>
+            <p class="render-name">Merciless kanji-stack tee</p>
+            <p class="render-meta">Merciless · Leonardo</p>
+          </li>
+          <li class="render">
+            <button class="flip" type="button" aria-pressed="false" aria-label="Show the render: Sakura Bomber, front and back">
+              <span class="flip-inner">
+                <span class="flip-face flip-front"><svg class="sketch" viewBox="0 0 120 120" aria-hidden="true"><use href="#sk-bomber"/></svg></span>
+                <span class="flip-face flip-back"><img src="/images/southside/sakura-bomber.webp" alt="AI concept render: Sakura Bomber, front and back" loading="lazy" decoding="async" width="800" height="800"></span>
+              </span>
+            </button>
+            <p class="render-name">Sakura Bomber, front and back</p>
+            <p class="render-meta">Cherry Blossom · Leonardo</p>
+          </li>
+          <li class="render">
+            <button class="flip" type="button" aria-pressed="false" aria-label="Show the render: Cherry Blossom women's kimono jacket">
+              <span class="flip-inner">
+                <span class="flip-face flip-front"><svg class="sketch" viewBox="0 0 120 120" aria-hidden="true"><use href="#sk-robe"/></svg></span>
+                <span class="flip-face flip-back"><img src="/images/southside/blossom-kimono-jacket.webp" alt="AI concept render: Cherry Blossom women's kimono jacket" loading="lazy" decoding="async" width="800" height="800"></span>
+              </span>
+            </button>
+            <p class="render-name">Cherry Blossom women's kimono jacket</p>
+            <p class="render-meta">Cherry Blossom · Leonardo</p>
+          </li>
+          <li class="render">
+            <button class="flip" type="button" aria-pressed="false" aria-label="Show the render: Cherry Blossom men's kimono jersey">
+              <span class="flip-inner">
+                <span class="flip-face flip-front"><svg class="sketch" viewBox="0 0 120 120" aria-hidden="true"><use href="#sk-shirt"/></svg></span>
+                <span class="flip-face flip-back"><img src="/images/southside/blossom-kimono-jersey.webp" alt="AI concept render: Cherry Blossom men's kimono jersey" loading="lazy" decoding="async" width="800" height="800"></span>
+              </span>
+            </button>
+            <p class="render-name">Cherry Blossom men's kimono jersey</p>
+            <p class="render-meta">Cherry Blossom · Firefly</p>
+          </li>
+          <li class="render">
+            <button class="flip" type="button" aria-pressed="false" aria-label="Show the render: Nippon sling bag">
+              <span class="flip-inner">
+                <span class="flip-face flip-front"><svg class="sketch" viewBox="0 0 120 120" aria-hidden="true"><use href="#sk-bag"/></svg></span>
+                <span class="flip-face flip-back"><img src="/images/southside/nippon-sling-bag.webp" alt="AI concept render: Nippon sling bag" loading="lazy" decoding="async" width="800" height="800"></span>
+              </span>
+            </button>
+            <p class="render-name">Nippon sling bag</p>
+            <p class="render-meta">Nippon · ChatGPT, Dan's direction</p>
+          </li>
+          <li class="render">
+            <button class="flip" type="button" aria-pressed="false" aria-label="Show the render: Nippon transit tee">
+              <span class="flip-inner">
+                <span class="flip-face flip-front"><svg class="sketch" viewBox="0 0 120 120" aria-hidden="true"><use href="#sk-tee"/></svg></span>
+                <span class="flip-face flip-back"><img src="/images/southside/nippon-transit-tee.webp" alt="AI concept render: Nippon transit tee" loading="lazy" decoding="async" width="800" height="800"></span>
+              </span>
+            </button>
+            <p class="render-name">Nippon transit tee</p>
+            <p class="render-meta">Nippon · Gemini</p>
+          </li>
+      </ul>
+      <p class="renders-note">AI concept renders. Lettering and kanji are AI-generated, unverified and not final art.</p>
+
+      <div class="proof-close">
+        <p>It never launched. It didn't have to. It showed how fast an idea becomes something real, with the right partner asking the right questions. That's the work we do for you.</p>
+        <a class="btn" href="#idea">What's Your Idea?</a>
       </div>
     </div>
   </section>
@@ -926,6 +1172,30 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     });
   });
 
+  // Proof story: flip cards and the sketch-to-render slider.
+  document.querySelectorAll('.flip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', b.getAttribute('aria-label').replace(on ? 'Show the render' : 'Show the sketch', on ? 'Show the sketch' : 'Show the render'));
+    });
+  });
+  var cmp = document.getElementById('compare'), rng = document.getElementById('compare-range');
+  if (cmp && rng) {
+    function setPos(v) {
+      v = Math.max(0, Math.min(100, Math.round(v)));
+      rng.value = v; cmp.style.setProperty('--pos', v + '%');
+      rng.setAttribute('aria-valuetext', v === 0 ? 'All sketch' : v === 100 ? 'All render' : v + ' percent render');
+    }
+    rng.addEventListener('input', function () { setPos(+rng.value); });
+    var dragging = false;
+    function fromEvent(e) { var r = cmp.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width * 100); }
+    cmp.addEventListener('pointerdown', function (e) { dragging = true; cmp.setPointerCapture(e.pointerId); fromEvent(e); });
+    cmp.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
+    cmp.addEventListener('pointerup', function () { dragging = false; });
+    cmp.addEventListener('pointercancel', function () { dragging = false; });
+  }
+
   if ('IntersectionObserver' in window) {
     // Mark the section in view in the menu.
     var links = document.querySelectorAll('.nav a[href^="#"]:not(.btn)');
@@ -947,13 +1217,14 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-drawn'); drawer.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -12% 0px' });
     document.querySelectorAll('.draft-rule').forEach(function (r) { drawer.observe(r); });
+    document.querySelectorAll('.beat').forEach(function (b) { drawer.observe(b); });
 
     var io = new IntersectionObserver(function (entries) {
       if (entries.some(function (en) { return en.isIntersecting; })) { loadTurnstile(); io.disconnect(); }
     }, { rootMargin: '600px 0px' });
     io.observe(form);
   } else {
-    document.querySelectorAll('.draft-rule').forEach(function (r) { r.classList.add('is-drawn'); });
+    document.querySelectorAll('.draft-rule, .beat').forEach(function (r) { r.classList.add('is-drawn'); });
     loadTurnstile();
   }
   form.addEventListener('focusin', loadTurnstile);

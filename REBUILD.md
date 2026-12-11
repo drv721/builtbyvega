@@ -195,6 +195,9 @@ Smallest shippable slice: stage-1 landing, single-file, deployable. Soft budget:
 - Founder photo added (reverses the launch-day "no photo"). From Daniel's sharpest original, background removed and replaced with `--line` blue (his pick of three brand blues), 800 px JPEG. Also added as the Person image in structured data. `index.md` updated in the same commit.
 - Proof story: `docs/proof-story-spec.md`, a drawn story of the Southside Drops concept (a joke turned into a brand concept in 12 hours with AI tools) for under the hero. In review; not built. Decided: it is presented only as a concept that never launched, here and in any demo (Daniel, Dec 10).
 
+### 2026-12-11 (proof story, preview)
+- Built the proof story from `docs/proof-story-spec.md` on the branch: section `#proof` under the hero (hero arrow now points to it), five drawn beats that draw in on scroll, a sketch-to-render slider on the Sakura Bomber, a tally, ten flip cards (sketch to render) with product, concept and tool, the "not final art" caption, and the close. Renders are WebP in `public/images/southside/` (about 210 KB total). `index.md` updated. Checks: axe clean, no overflow at 320 px, reduced motion swaps without spinning, slider works by keyboard. Pushed as a preview version for Daniel to try on his iPhone; not deployed.
+
 ## Rebuild plan (phases, stop for review after each)
 - [x] 1. Repo cleanup
 - [x] 2. Sections in spec order, case studies as placeholder cards, light and dark modes with saved toggle
