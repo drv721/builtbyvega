@@ -308,7 +308,7 @@ main:focus { outline: none; }
 /* Hero */
 .hero { position: relative; overflow: hidden; padding: clamp(32px, 6vh, 72px) 0 clamp(40px, 7vh, 80px); }
 .hero-inner { position: relative; }
-.hero h1 { position: relative; z-index: 1; width: fit-content; max-width: 100%; font-size: clamp(4.5rem, min(14vw, calc((100svh - 430px) / 1.8)), 11rem); line-height: .86; letter-spacing: -0.025em; }
+.hero h1 { position: relative; z-index: 1; width: fit-content; max-width: 100%; font-size: calc((clamp(4.5rem, min(14vw, calc((100svh - 430px) / 1.8)), 11rem)) * .8); line-height: .86; letter-spacing: -0.025em; }
 .hero h1 em { display: block; }
 .hero h1 em { font-style: italic; color: var(--accent); }
 .hero-body { position: relative; z-index: 1; margin-top: clamp(28px, 4vw, 40px); }
@@ -322,7 +322,7 @@ main:focus { outline: none; }
 .lede { max-width: 44ch; font-size: clamp(1.0625rem, 1.6vw, 1.1875rem); line-height: 1.5; }
 .lede .then { display: block; margin-top: .5em; color: var(--muted); text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: clamp(28px, 4vw, 40px); }
-@media (max-width: 299px) { .hero h1 { font-size: calc((100vw - 40px) / 3.6); } }
+@media (max-width: 299px) { .hero h1 { font-size: calc((calc((100vw - 40px) / 3.6)) * .8); } }
 
 /* Drafting lines: thin construction lines that overshoot where they cross */
 .draft { position: absolute; z-index: 0; background: var(--line); pointer-events: none; }
@@ -623,7 +623,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   body { font-size: 1rem; }
   .wrap { padding-left: 28px; padding-right: 28px; }
   .draft-v { left: 18px; }
-  .hero h1 { font-size: calc((100vw - 56px) / 3.75); }
+  .hero h1 { font-size: calc((calc((100vw - 56px) / 3.75)) * .8); }
   .lede { font-size: 1.0625rem; }
   .section { padding: 52px 0; }
   .section-head { margin-bottom: 28px; }
@@ -680,7 +680,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 @media (min-width: 960px) {
   .hero-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 5vw, 80px); align-items: start; }
-  .hero h1 { grid-column: 1; font-size: clamp(5rem, min(10vw, calc((100svh - 330px) / 1.8)), 10rem); }
+  .hero h1 { grid-column: 1; font-size: calc((clamp(5rem, min(10vw, calc((100svh - 330px) / 1.8)), 10rem)) * .8); }
   .hero-body { grid-column: 2; grid-row: 1; margin-top: .6em; }
   .hero .actions { margin-top: 24px; }
 }
@@ -736,7 +736,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .idea-row button { flex: none; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--accent); font: 600 1rem/1 var(--font-body); cursor: pointer; }
 .hero { padding-bottom: clamp(24px, 4vh, 48px); }
 @media (min-width: 960px) {
-  .hero h1 { font-size: clamp(4.5rem, min(9vw, calc((100svh - 470px) / 1.75)), 9rem); }
+  .hero h1 { font-size: calc((clamp(4.5rem, min(9vw, calc((100svh - 470px) / 1.75)), 9rem)) * .8); }
 }
 
 /* ===== One-screen preview (Dec 11, 2026): the landing fits one screen like the April 20 page; the sections
@@ -801,7 +801,7 @@ html.has-panel, html.has-panel body { overflow: hidden; }
 /* Phones and tablets: a short contents page; panels are full-height sheets with the controls at the bottom */
 @media (max-width: 959px) {
   .head-about { margin-left: auto; }
-  .hero h1 { font-size: clamp(3.5rem, 17vw, 5.5rem); }
+  .hero h1 { font-size: calc((clamp(3.5rem, 17vw, 5.5rem)) * .8); }
   .hero .lede { font-size: 1rem; }
   .idea-line { margin-top: 20px; }
   .idea-head { font-size: .6875rem; }
@@ -849,7 +849,7 @@ html.has-panel, html.has-panel body { overflow: hidden; }
   main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .hero { flex: 1; min-height: 0; display: flex; align-items: center; }
   .hero-inner { width: 100%; }
-  .hero h1 { font-size: clamp(4rem, min(9vw, calc((100svh - 420px) / 1.85)), 9rem); }
+  .hero h1 { font-size: calc((clamp(4rem, min(9vw, calc((100svh - 420px) / 1.85)), 9rem)) * .8); }
 }
 
 /* In a panel the bar carries the number, so the printed "No." is dropped there */
@@ -857,7 +857,7 @@ dialog.panel .sec-label::before { content: none; }
 .site-header .nav a[aria-current] { text-decoration: none; } /* no scroll position to mark on a one-screen page */
 @media (max-width: 959px) {
   .hero { padding: 18px 0 18px; }
-  .hero h1 { font-size: clamp(3.25rem, 15vw, 5rem); }
+  .hero h1 { font-size: calc((clamp(3.25rem, 15vw, 5rem)) * .8); }
   .hero .lede { font-size: 1rem; line-height: 1.45; }
   .hero .lede .then { display: block; margin-top: 6px; font-size: .9375rem; }
   .idea-line { margin-top: 16px; }
