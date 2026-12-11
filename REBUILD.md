@@ -276,3 +276,10 @@ No copy changed, so index.md and llms.txt are unchanged.
 - Phones: the top bar stays at the top while the page scrolls.
 - Phones: the "Taking new projects" stamp is out of the hero; it lives in the footer only (Daniel, Dec 11).
 - Phones: the contents rows and footer now fill exactly one screen below the hero; the rows grow to fit each phone (Daniel, Dec 11). The script measures the top bar and footer heights for this.
+
+## 2026-12-11: brand book, draft 1
+- Daniel asked for a brand book for the site, readable by him and by potential clients as an example of how a brand build starts.
+- The designed version is a private claude.ai page (Daniel shares it when he chooses). Repo copies: `docs/brand-book.md` (words and tables) and `docs/brand-book.html` (the same page as the artifact). Both are under docs/, so neither is served.
+- Sections: positioning, five values (each with what it costs us), voice and message order, logo, Ai & Shu color with contrast numbers, type, layout and motion, applications, the four-step brand build, and open decisions.
+- Marked pending Daniel's sign-off: the Ai & Shu palette and dark mode, the values, objections and positioning statement, logo clear space (a quarter of the seal's width) and smallest sizes (64 px seal, 140 px lockup), and one paper white for the solid stamp (#FAF6EF in the file, #FBF7EF on buttons).
+- No site files changed.
