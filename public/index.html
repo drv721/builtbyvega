@@ -1137,21 +1137,28 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       var read = words * WORD + 1000;
       var dur = Math.max(media, read);
       var hold = shots.length ? (dur - shotStart - 400) / shots.length : 0;
+      // No render coming: the pencil keeps drawing for the whole slide.
+      if (!shots.length && !wipe) {
+        var k = (dur - 600) / draw;
+        strokes.forEach(function (st) { st.start *= k; st.dur *= k; });
+        draw = dur - 600;
+      }
       return { hold: hold, el: el, svg: svg, art: el.querySelector('.slide-art'), text: el.querySelector('.slide-text'), strokes: strokes, draw: draw, shots: shots, wipe: wipe,
                counts: [].slice.call(el.querySelectorAll('[data-count]')), dur: dur };
     });
 
     var cur = 0, t = 0, playing = false, userPaused = false, inView = false, ended = false, last = 0, raf = 0;
 
-    function placePencil(p, s, frac) {
-      var len = s.len * frac;
-      var pt = s.el.getPointAtLength(len);
+    function tipAt(s, frac) {
+      var pt = s.el.getPointAtLength(s.len * frac);
       var m = s.el.getScreenCTM(), box = player.getBoundingClientRect();
-      if (!m) return;
-      var x = pt.x * m.a + pt.y * m.c + m.e - box.left;
-      var y = pt.x * m.b + pt.y * m.d + m.f - box.top;
-      pencil.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y - 40).toFixed(1) + 'px)';
+      if (!m) return null;
+      return { x: pt.x * m.a + pt.y * m.c + m.e - box.left, y: pt.x * m.b + pt.y * m.d + m.f - box.top };
     }
+    function movePencil(pt) {
+      if (pt) pencil.style.transform = 'translate(' + pt.x.toFixed(1) + 'px,' + (pt.y - 40).toFixed(1) + 'px)';
+    }
+    function placePencil(p, s, frac) { movePencil(tipAt(s, frac)); }
 
     // Draw part i at time tt (ms into the part). tt = Infinity shows it complete.
     function paint(i, tt) {
@@ -1162,6 +1169,19 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
         s.el.style.visibility = f > 0 ? '' : 'hidden';
         if (f > 0 && f < 1) { pen = true; placePencil(p, s, f); }
       });
+      // Between strokes, the pencil glides from where one line ended to where the next begins.
+      if (!pen) {
+        for (var k = 1; k < p.strokes.length; k++) {
+          var a = p.strokes[k - 1], b = p.strokes[k];
+          if (tt >= a.start + a.dur && tt < b.start) {
+            var g = (tt - a.start - a.dur) / (b.start - a.start - a.dur);
+            g = g * g * (3 - 2 * g);
+            var pa = tipAt(a, 1), pb = tipAt(b, 0);
+            if (pa && pb) { pen = true; movePencil({ x: pa.x + (pb.x - pa.x) * g, y: pa.y + (pb.y - pa.y) * g - Math.sin(g * Math.PI) * 10 }); }
+            break;
+          }
+        }
+      }
       p.text.classList.toggle('is-in', tt >= 150);
       var after = tt - p.draw - 300;
       var faded = false;
