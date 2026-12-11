@@ -1115,7 +1115,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     var pencil = player.querySelector('.pencil');
     var playBtn = document.getElementById('p-play');
     var list = document.getElementById('slides');
-    var SPEED = 260, HOP = 90, DRAW_MIN = 1400, DRAW_MAX = 2600, SHOT = 2600, WIPE = 1200, WORD = 200;
+    var SPEED = 260, HOP = 90, DRAW_MIN = 1400, DRAW_MAX = 2600, SHOT = 2600, WIPE = 1200, WIPE_HOLD = 3200, WORD = 200;
 
     var parts = slides.map(function (el) {
       var svg = el.querySelector('.ink');
@@ -1132,7 +1132,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
       var shots = [].slice.call(el.querySelectorAll('[data-shot]'));
       var wipe = el.querySelector('[data-wipe]');
       var words = el.querySelector('.slide-text').textContent.trim().split(/\s+/).length;
-      var shotStart = draw + 300 + (wipe ? WIPE + 900 : 0);
+      var shotStart = draw + 300 + (wipe ? WIPE + WIPE_HOLD : 0);
       var media = shotStart + shots.length * SHOT + 400;
       var read = words * WORD + 1000;
       var dur = Math.max(media, read);
@@ -1195,7 +1195,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           pencil.style.transform = 'translate(' + (r.left - box.left + r.width * w).toFixed(1) + 'px,' + (r.top - box.top + r.height * (0.35 + 0.3 * Math.sin(w * 12)) - 40).toFixed(1) + 'px)';
         }
         if (w > 0) faded = true;
-        after -= WIPE + 900;
+        after -= WIPE + WIPE_HOLD;
       }
       var shown = -1;
       if (p.shots.length && after >= 0) shown = Math.min(p.shots.length - 1, Math.floor(after / p.hold));
