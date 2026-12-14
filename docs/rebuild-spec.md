@@ -9,7 +9,7 @@ The site's job, in Daniel's words: "a reputation builder / verifier and as a lea
 ## Where things stand (Dec 11, 2026)
 
 - **Live:** builtbyvega.com, deployed Dec 10 from `main` and redesigned Dec 11 (one screen plus cards, Sumi & Shu) by Workers Builds (Cloudflare Worker `builtbyvega`, static assets from `public/`, no build step). Every push to `main` deploys to production; other branches upload preview versions. Deploys need Daniel's go.
-- **Lead form:** working end to end (D1, email, Turnstile, rate limit) as of Dec 10; the Dec 11 redesign did not change the form code, and a test lead from a phone on the new design is still to be sent. See Lead form below and `docs/cloudflare-setup.md`.
+- **Lead form:** working end to end (D1, email, Turnstile, rate limit). Tested on the Dec 11 redesign: Daniel's test lead arrived (confirmed Dec 14). See Lead form below and `docs/cloudflare-setup.md`.
 - **Search:** sitemap read by Google Search Console and Bing Webmaster Tools; indexing requested Dec 10. www.builtbyvega.com redirects (301) to builtbyvega.com.
 - **Measurement:** Cloudflare Web Analytics (no cookies). A monthly AI visibility check (`docs/ai-visibility-check.md`) with a reminder on the 1st.
 
