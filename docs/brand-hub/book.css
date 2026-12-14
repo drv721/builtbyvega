@@ -246,3 +246,5 @@ td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:t
  .stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}
  .stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";color:var(--muted);font-size:.85rem}
 }
+.foot .back{font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media (hover:hover) and (pointer:fine){.foot .back:hover{color:var(--accent)}}

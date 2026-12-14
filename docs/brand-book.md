@@ -1,6 +1,6 @@
 <!-- Text version of docs/brand-book.html, generated Dec 11, 2026. The HTML book is the reference; this copy is for search and AI tools. -->
 
-**Approved by Daniel, Dec 11, 2026.** Sumi & Shu: three colors, light only, with one type scale. The site takes these colors when the one-a-paper preview goes live.
+**Replaced Dec 14, 2026** by the brand book at builtbyvega.com/brand/ (source: docs/brand-hub). Kept as history.
 
 Brand book
 

@@ -512,6 +512,9 @@ html.js .player-bar { display: flex; align-items: center; gap: 4px; margin-top: 
 .dash-text p:not(.label) { color: var(--muted); max-width: 44ch; }
 .dash-text .text-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-weight: 600; }
 .dash-text .text-link svg { width: 1em; height: 1em; margin-left: .4em; }
+.svc-sample { margin-top: 12px; font-weight: 500; }
+.svc-sample svg { width: 1em; height: 1em; margin-left: .4em; }
+.svc-sample + .start-with { margin-top: 0; }
 .preview { position: relative; border: 1px solid var(--card-line); border-radius: 0; overflow: hidden; }
 .mini-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .mini-dots-win { display: inline-flex; gap: 5px; }
@@ -1203,6 +1206,7 @@ dialog.panel .about-text p { color: var(--muted); }
           <p class="label">02 · Brand</p>
           <h3 id="svc-brand">Brand builds</h3>
           <p>We design your brand identity, online and offline, and put it everywhere your customers are already looking.</p>
+          <a class="text-link svc-sample" href="/brand/">See our own brand book<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
           <p class="start-with"><a href="#idea" data-need="brand" aria-describedby="svc-brand">Start with this<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></p>
         </article>
         <article class="card service">
@@ -1464,6 +1468,7 @@ dialog.panel .about-text p { color: var(--muted); }
     <p class="place">Chicago · New York City</p>
     <div class="meta">
       <a class="email" href="mailto:dan@builtbyvega.com">dan@builtbyvega.com</a>
+      <a class="email" href="/brand/">Brand book</a>
       <span>© <span id="year">2026</span> Built by Vega</span>
     </div>
   </div>

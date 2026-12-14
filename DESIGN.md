@@ -1,6 +1,6 @@
 # DESIGN.md: builtbyvega.com
 > Updated 2026-12-11: Sumi & Shu (three colors, light only), one type scale, and the one-screen layout with panel cards, all live since Dec 11.
-> Read with `brand/README.md`, `brand/tokens.css`, `docs/brand-book.html` and `docs/rebuild-spec.md` (section "Design rules"). If this file and those disagree, those win. The Dec 9 blue version of this file is in git history (commit 603cc26).
+> Read with `brand/README.md`, `brand/tokens.css`, the brand book (`public/brand/index.html`, live at /brand/) and `docs/rebuild-spec.md` (section "Design rules"). If this file and those disagree, those win. The Dec 9 blue version of this file is in git history (commit 603cc26).
 
 ## Principles
 - Proof first, sales second. The page exists to verify a reputation, then to collect leads.
@@ -24,7 +24,7 @@ Three colors, light only (Daniel, Dec 11). There is no dark mode and no toggle. 
 | `--line` | #DEDCD9 | hairlines, drafting columns (sumi 14%) |
 | `--beige`, `--email` | #1C1B1A | kept as names so older rules still work; both are sumi now |
 
-Every value after the first three is sumi mixed into the paper at a set strength and saved as a fixed color. Cards have no fill.
+Every value after the first three is sumi mixed into the paper at a set strength and saved as a fixed color. Cards have no fill. The one filled area allowed: a single solid Shu block with paper text per page, as at the top of the brand book (Daniel, Dec 14). Sumi and Shu still never touch.
 
 Contrast on the paper: text 16.8:1, muted 7.5:1, Shu 5.9:1, field borders 3.8:1, button text on Shu 5.9:1. Accessibility scan (axe): 0 violations on both pages.
 

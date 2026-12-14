@@ -9,6 +9,7 @@ Built by Vega helps small businesses and community projects with customer experi
 - [Home, as plain text](https://builtbyvega.com/index.md): everything on the home page: approach, services, how we work, founder, contact
 - [Home](https://builtbyvega.com/): the same page for people
 - [Sample client dashboard](https://builtbyvega.com/sample-dashboard): a read-only example with a made-up business and data
+- [Brand book](https://builtbyvega.com/brand/): our own brand guidelines (logo, color, type, voice), a sample of what a client gets
 
 ## Contact
 

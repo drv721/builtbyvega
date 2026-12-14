@@ -163,12 +163,12 @@ const v=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Pro
 b.classList.add('done');document.getElementById('live').textContent=v+' copied';setTimeout(()=>b.classList.remove('done'),1400)})});
 const subs=[...document.querySelectorAll('.sub')];const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){x.target.closest('.view').querySelectorAll('.side .on ul a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+x.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});
 subs.forEach(s=>io.observe(s));
-document.querySelectorAll('.m-menu a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));const views=[...document.querySelectorAll('.view')];
+document.querySelectorAll('.m-menu a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));const views=[...document.querySelectorAll('.view')];const T0=document.title;
 function route(){const h=decodeURIComponent(location.hash.slice(1));const el=h?document.getElementById(h):null;
 const v=(el&&(el.classList.contains('view')?el:el.closest('.view')))||document.getElementById('home');
 views.forEach(x=>x.hidden=x!==v);
 document.querySelectorAll('.top nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.view===v.id));
-document.title=v.dataset.title||'Built by Vega brand book';
+document.title=v.dataset.title||T0;
 if(!el||el===v)window.scrollTo(0,0);else requestAnimationFrame(()=>el.scrollIntoView());}
 addEventListener('hashchange',route);route();
 </script></body></html>

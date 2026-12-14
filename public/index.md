@@ -33,6 +33,8 @@ Built by Vega. Run by V.
 
 We design your brand identity, online and offline, and put it everywhere your customers are already looking.
 
+See our own brand book: https://builtbyvega.com/brand/
+
 ### 03. Growth: Marketing & partnership strategy
 
 For a growing business or a community project, we find where your people are, then build the campaigns and partnerships that bring them to you.
