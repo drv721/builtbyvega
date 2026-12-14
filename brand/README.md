@@ -1,7 +1,7 @@
 # Built by Vega brand (Ledger in brick), chosen Dec 8, 2026
 
 - Logo: the Ledger seal (ring text "BUILT BY VEGA · CHICAGO · NEW YORK CITY ·", centered between the two rings; thickened italic V centered on its ink; lockup line "CHICAGO · NEW YORK CITY") with the "Built by Vega" wordmark, Vega in italic. Version 2, chosen Dec 9, 2026. Alternate: solid brick stamp. Place order changed to Chicago first on Dec 9, 2026 at Daniel's ask.
-- Colors: Sumi & Shu since Dec 11, 2026 (live the same day). Three colors, light only: paper #FEFCF8, sumi black ink #1C1B1A, Shu vermilion #B03A1F. Every other value in tokens.css is sumi mixed into the paper at a set strength. Full table and contrast numbers in DESIGN.md; the brand book is docs/brand-book.html. The Dec 9 blue theme is retired.
+- Colors: Sumi & Shu since Dec 11, 2026 (live the same day). Three colors, light only: paper #FEFCF8, sumi black ink #1C1B1A, Shu vermilion #B03A1F. Every other value in tokens.css is sumi mixed into the paper at a set strength. Full table and contrast numbers in DESIGN.md; the brand book is at builtbyvega.com/brand/ (source: docs/brand-hub/build.py). The Dec 9 blue theme is retired.
 - Fonts: Instrument Serif (display), Instrument Sans (body), JetBrains Mono (code). All SIL OFL 1.1; license texts for the two Instrument fonts are in this folder.
 
 logo/ (SVG, text outlined, transparent background)
@@ -26,4 +26,4 @@ logo/png/: favicon 32, 180, 512; seals at 1024; lockups at 2000 wide
 "light" files go on light backgrounds, "dark" files on dark backgrounds. The retired blue site used the "dark" files.
 
 Instrument Serif has no bold weight; the V is the italic letter with its outline thickened by a same-color stroke.
-- bbv-brand-one-pager.png / .pdf / .svg: one-page summary of the Dec 9 logo, colors and type. Retired with the blue theme; the brand book (docs/brand-book.html) replaces it.
+- bbv-brand-one-pager.png / .pdf / .svg: one-page summary of the Dec 9 logo, colors and type. Retired with the blue theme; the brand book at builtbyvega.com/brand/ replaces it (the Dec 11 book, docs/brand-book.html, is kept as history).
