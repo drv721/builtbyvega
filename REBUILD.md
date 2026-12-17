@@ -336,3 +336,9 @@ No copy changed, so index.md and llms.txt are unchanged.
 - Shinobi: 忍 becomes 忍び (the word, not the single character) in real type: the Shinobi kanji chip on the case study, and the Shinobi tile and product heading on the store. び added to the Noto Sans JP subset. The snapback render has two drawn, garbled characters on its side; left as is.
 - AI first take: src/idea.js has Daniel's new instructions (community first, real people as the story, partners, rituals, earned attention, honest seeds; never a name or a promised result; three worked examples). Nothing else in the file changed. Still off: no key, no daily cap, migration 0002 not applied.
 - Left alone at Daniel's word: 南側 in the logo, 速 on the Shinobi line, the $45 price.
+
+### Dec 17, 2026: Privacy page (branch privacy, not live)
+- New page public/privacy/index.html at /privacy/, written by hand. Daniel's copy word for word; the effective date stays the visible placeholder [DATE THE PAGE GOES LIVE] until he gives the date with his go. Contact address on the page: privacy@builtbyvega.com.
+- Look: the home page's tokens.css link, Google Fonts link, header lockup, footer (seal on desktop, the "Taking new projects" stamp on phones) and type scale (--t-* plus the section title size). One readable column on the twelve-column sheet. Indexable, canonical https://builtbyvega.com/privacy/, added to sitemap.xml.
+- Footer link "Privacy" after "Brand book" on the home page (index.md lists it with the form and email) and on the Southside Drops case study (through build.py). The store concept gets none: it collects nothing. The brand book gets none for the same reason, for now.
+- Copy facts that need Daniel before go-live: nothing in the code deletes form messages after 30 days (D1 or the inbox); privacy@builtbyvega.com must exist and reach him; the live pages carry no Cloudflare Web Analytics beacon in their HTML.

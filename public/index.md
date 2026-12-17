@@ -83,3 +83,4 @@ Let's find the work you shouldn't be doing yourself.
 
 - Form: https://builtbyvega.com/#idea
 - Email: dan@builtbyvega.com
+- Privacy: https://builtbyvega.com/privacy/
