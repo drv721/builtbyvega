@@ -86,8 +86,8 @@ img{max-width:100%;height:auto;display:block}
 .open .btn.ghost{background:transparent;color:var(--on-button)}
 @media (max-width:860px){.open .in{grid-template-columns:1fr}}
 
-/* The home plate and bat: drawn in code, Shogun palette */
-.stage{position:relative;aspect-ratio:4/3;background:var(--l-bg);color:var(--l-ink);border:1px solid var(--l-rule);overflow:hidden;cursor:pointer;touch-action:manipulation}
+/* The home plate: drawn in code, Shogun palette */
+.stage{position:relative;aspect-ratio:4/3;background:var(--l-bg);color:var(--l-ink);border:1px solid var(--l-rule);overflow:hidden}
 .stage .tag{position:absolute;left:18px;top:14px;font:500 .72rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--l-mute)}
 .stage .tag b{color:var(--l-ink);font-weight:500}
 .scene{position:absolute;inset:0;perspective:900px;perspective-origin:50% 30%}
@@ -96,21 +96,9 @@ img{max-width:100%;height:auto;display:block}
 .plate i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 50%,50% 100%,0 50%);background:var(--l-rule)}
 .plate i:nth-child(n+4){background:var(--l-mute)}
 .plate i:last-child{background:var(--l-ink)}
-.bat{position:absolute;left:27%;top:52%;width:58%;height:auto;transform-origin:3% 50%;transform:rotate(-112deg);overflow:visible}
-.bat .wood{fill:var(--l-mute)}.bat .grip{fill:var(--l-acc)}.bat .knob{fill:var(--l-ink)}
-.crack{position:absolute;left:62%;top:46%;width:13%;opacity:0;stroke:var(--l-acc);stroke-width:3;stroke-linecap:round;fill:none}
-.stage .again{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 14px;background:transparent;color:var(--l-ink);border:1px solid var(--l-mute);font:500 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-.stage .again:active{border-color:var(--l-acc)}
 .stage.play .plate{animation:plate .9s cubic-bezier(.2,.8,.2,1) both}
-.stage.play .bat{animation:swing 1.15s .35s cubic-bezier(.45,.05,.2,1) both}
-.stage.play .crack{animation:crack .5s 1s ease-out both}
-.stage.done .bat{transform:rotate(104deg)}
 @keyframes plate{from{transform:rotateX(64deg) rotateZ(-48deg)}to{transform:rotateX(64deg) rotateZ(-14deg)}}
-@keyframes swing{0%{transform:rotate(-112deg)}35%{transform:rotate(-128deg)}62%{transform:rotate(0deg)}100%{transform:rotate(104deg)}}
-@keyframes crack{0%{opacity:0;transform:scale(.6)}25%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
-@media (prefers-reduced-motion:reduce){.stage .bat,.stage.done .bat{transform:rotate(0deg);animation:none!important}.stage .plate,.stage .crack{animation:none!important}.stage .again{display:none}.stage{cursor:default}}
-html:not(.js) .stage .again{display:none}
-html:not(.js) .stage .bat{transform:rotate(0deg)}
+@media (prefers-reduced-motion:reduce){.stage .plate{animation:none!important}}
 
 /* The five lines: each slide keeps its own palette */
 .lines-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
@@ -225,13 +213,10 @@ textarea.input{min-height:132px;resize:vertical}
     </div>
     <div class="stage l-shogun" id="stage">
       <p class="tag"><b>Southside Drops</b> · Home plate</p>
-      <div class="scene" role="img" aria-label="Drawing of a home plate with a bat swinging across it, in black, silver and red">
+      <div class="scene" role="img" aria-label="Drawing of a home plate in black, silver and red">
         <div class="dirt"></div>
         <div class="plate"><i style="transform:translateZ(0)"></i><i style="transform:translateZ(2px)"></i><i style="transform:translateZ(4px)"></i><i style="transform:translateZ(6px)"></i><i style="transform:translateZ(8px)"></i><i style="transform:translateZ(10px)"></i><i style="transform:translateZ(12px)"></i></div>
-        <svg class="bat" viewBox="0 0 400 24" aria-hidden="true" focusable="false"><ellipse class="knob" cx="8" cy="12" rx="7" ry="9"/><rect class="grip" x="12" y="8.5" width="96" height="7"/><path class="wood" d="M108 8.5 C160 8.5 196 3 250 2.5 L388 2 Q398 2 398 12 Q398 22 388 22 L250 21.5 C196 21 160 15.5 108 15.5 Z"/></svg>
-        <svg class="crack" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 2v9M20 29v9M2 20h9M29 20h9M7 7l6 6M27 27l6 6M33 7l-6 6M13 27l-6 6"/></svg>
       </div>
-      <button class="again" type="button" id="again">Swing again</button>
     </div>
   </div>
 </section>
@@ -501,23 +486,11 @@ textarea.input{min-height:132px;resize:vertical}
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Home plate and bat: swing once when the stage comes into view; tap or "Swing again" replays.
+  // Home plate: settles into place once when the stage comes into view.
   var stage = document.getElementById('stage');
-  var again = document.getElementById('again');
-  function swing() {
-    if (reduce.matches) return;
-    stage.classList.remove('play', 'done');
-    void stage.offsetWidth; // restart the animation
-    stage.classList.add('play');
-  }
-  stage.addEventListener('animationend', function (e) {
-    if (e.animationName === 'swing') { stage.classList.remove('play'); stage.classList.add('done'); }
-  });
-  again.addEventListener('click', function (e) { e.stopPropagation(); swing(); });
-  stage.addEventListener('click', swing);
-  if ('IntersectionObserver' in window) {
+  if (!reduce.matches && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { io.disconnect(); swing(); }
+      if (es[0].isIntersecting) { io.disconnect(); stage.classList.add('play'); }
     }, { threshold: 0.5 });
     io.observe(stage);
   }

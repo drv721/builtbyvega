@@ -444,7 +444,7 @@ html:not(.js) .shot, html:not(.js) .wipe { position: relative; left: 0; width: a
 .slide-line { color: var(--muted); max-width: 52ch; }
 html.js .slide-text > * { opacity: 0; transform: translateY(6px); transition: opacity .45s, transform .45s cubic-bezier(.2,.7,.2,1); }
 html.js .slide.is-current .slide-text.is-in > * { opacity: 1; transform: none; }
-html.js .slide.is-current .slide-text.is-in > .slide-line, html.js .slide.is-current .slide-text.is-in > .btn, html.js .slide.is-current .slide-text.is-in > .slide-acts { transition-delay: .25s; }
+html.js .slide.is-current .slide-text.is-in > .slide-line, html.js .slide.is-current .slide-text.is-in > .btn { transition-delay: .25s; }
 .slide-text .btn { margin-top: 18px; }
 .tally { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 4px 0 14px; }
 .tally div { display: flex; flex-direction: column-reverse; gap: 4px; border-top: 1px solid var(--card-line); padding-top: 10px; }
@@ -472,10 +472,12 @@ html.js .player-bar { display: flex; align-items: center; gap: 4px; margin-top: 
 .dot span::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(var(--fill, 0)); }
 .dot.is-past span::after { transform: none; }
 @media (max-width: 380px) { .dot { width: 18px; } .dots { gap: 4px; } }
+.player-bar .case-link { display: inline-flex; align-items: center; min-height: 44px; margin-left: 20px; color: var(--accent); font-weight: 600; }
+html:not(.js) .player-bar { display: flex; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+html:not(.js) .player-bar .pbtn, html:not(.js) .player-bar .dots { display: none; }
+html:not(.js) .player-bar .case-link { margin-left: 0; }
+@media (max-width: 640px) { html.js .player-bar { flex-wrap: wrap; } .pbtn { flex-shrink: 0; } .dots { flex: 1 1 0; min-width: 0; margin-left: 12px; } .dot { flex: 1 1 0; width: auto; min-width: 0; } .player-bar .case-link { order: 3; flex-basis: 100%; margin-left: 0; } }
 .renders-note { margin-top: 16px; font-size: .875rem; color: var(--muted); max-width: 72ch; }
-.slide-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 18px; }
-.slide-acts .btn { margin-top: 0; }
-.slide-acts .case-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; }
 
 /* What We Do: outlined cards, no fill */
 .card {
@@ -1366,7 +1368,7 @@ dialog.panel .about-text p { color: var(--muted); }
               <h3>It never launched. It didn't have to.</h3>
               
               <p class="slide-line">It showed how fast an idea becomes something real, with the right partner asking the right questions. That's the work we do for you.</p>
-              <div class="slide-acts"><a class="btn" href="#idea">What's Your Idea?</a><a class="case-link" href="/southside-drops/">Read the full case study</a></div>
+              <a class="btn" href="#idea">What's Your Idea?</a>
             </div>
           </li>
         </ol>
@@ -1375,6 +1377,7 @@ dialog.panel .about-text p { color: var(--muted); }
           <button class="pbtn" type="button" id="p-prev" aria-label="Previous part"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
           <button class="pbtn" type="button" id="p-play" aria-label="Play the story"><svg class="i-play" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11"/></svg><svg class="i-replay" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4M4.5 3.5v3h3"/></svg></button>
           <button class="pbtn" type="button" id="p-next" aria-label="Next part"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+          <a class="case-link" href="/southside-drops/">Read the full case study</a>
           <div class="dots" id="p-dots"><button class="dot" type="button" aria-label="Go to part 1"><span></span></button><button class="dot" type="button" aria-label="Go to part 2"><span></span></button><button class="dot" type="button" aria-label="Go to part 3"><span></span></button><button class="dot" type="button" aria-label="Go to part 4"><span></span></button><button class="dot" type="button" aria-label="Go to part 5"><span></span></button><button class="dot" type="button" aria-label="Go to part 6"><span></span></button><button class="dot" type="button" aria-label="Go to part 7"><span></span></button></div>
         </div>
       </div>
