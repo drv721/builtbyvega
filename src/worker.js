@@ -10,10 +10,15 @@
 //   5. save to D1 (binding DB, table leads)
 //   6. email the lead through the send_email binding (LEAD_EMAIL) to env.LEAD_TO
 //
+// GET/POST /api/idea: the AI closer on /southside-drops (src/idea.js). Off until its secrets exist.
+//
 // Secret (Worker runtime secret, never committed):
 //   TURNSTILE_SECRET  Turnstile secret key
 // Plain setting in wrangler.jsonc:
 //   LEAD_TO           address that receives leads (dan@builtbyvega.com)
+
+import { verifyTurnstile, json, str } from "./shared.js";
+import { handleIdea } from "./idea.js";
 
 const NEEDS = {
   "customer-experience": "Customer experience",
@@ -26,12 +31,12 @@ const NEEDS = {
 const LIMITS = { name: 120, email: 200, business: 160, message: 2000 };
 const MAX_BODY_BYTES = 16 * 1024;
 const FROM = { email: "forms@builtbyvega.com", name: "builtbyvega.com form" };
-const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/lead") return handleLead(request, env, ctx);
+    if (url.pathname === "/api/idea") return handleIdea(request, env);
     if (url.pathname.startsWith("/api/")) return json({ ok: false, error: "not_found" }, 404);
     return env.ASSETS.fetch(request);
   },
@@ -120,22 +125,6 @@ async function handleLead(request, env, ctx) {
   return json({ ok: true });
 }
 
-async function verifyTurnstile(token, ip, env) {
-  if (!env.TURNSTILE_SECRET) return { success: false, "error-codes": ["missing-secret"] };
-  const body = { secret: env.TURNSTILE_SECRET, response: token, idempotency_key: crypto.randomUUID() };
-  if (ip) body.remoteip = ip;
-  try {
-    // TURNSTILE_VERIFY_URL exists only for local testing (.dev.vars). Production uses SITEVERIFY.
-    const res = await fetch(env.TURNSTILE_VERIFY_URL || SITEVERIFY, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    return await res.json();
-  } catch (e) {
-    return { success: false, "error-codes": ["internal-error"] };
-  }
-}
 
 function buildEmail(lead, to, id) {
   const need = NEEDS[lead.need];
@@ -165,19 +154,10 @@ function buildEmail(lead, to, id) {
   };
 }
 
-function str(v) {
-  return typeof v === "string" ? v : "";
-}
 // Single-line field: trim, drop control characters and line breaks, cap length.
 function clean(v, max) {
   return str(v).replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max);
 }
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-}
-function json(data, status = 200, headers = {}) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...headers },
-  });
 }

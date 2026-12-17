@@ -1,0 +1,21 @@
+/* Southside Drops concept palettes. These belong to the concept, not to Built by Vega.
+   Used by /southside-drops (the five line slides) and /southside-drops/shop (the store brand).
+   Built by Vega colors come only from /brand/tokens.css; nothing here is a Built by Vega color. */
+
+/* The five lines. Each slide sets --l-bg, --l-ink, --l-mute (secondary text) and --l-acc. */
+.l-shogun    { --l-bg: #0b0b0c; --l-ink: #f4f4f2; --l-mute: #b9bcc1; --l-acc: #e03a3e; --l-rule: #3a3b3f; } /* black, silver, white, red */
+.l-merciless { --l-bg: #0e0607; --l-ink: #f6ecea; --l-mute: #cfaaa6; --l-acc: #e2333c; --l-rule: #3f1d20; } /* black and crimson */
+.l-blossom   { --l-bg: #fbf2f3; --l-ink: #1d1416; --l-mute: #5e4a4e; --l-acc: #a8344f; --l-rule: #e6cfd3; } /* white, blossom pink, black satin */
+.l-shinobi   { --l-bg: #26282d; --l-ink: #eceef1; --l-mute: #adb1b8; --l-acc: #ff5a5e; --l-rule: #44474e; } /* gunmetal with red eyes */
+.l-nippon    { --l-bg: #0b0a08; --l-ink: #f6f1e3; --l-mute: #c4b99c; --l-acc: #d9b443; --l-rule: #39332a; } /* black and gold */
+
+/* The store brand, built from the Shogun palette: black, silver, white, one red slash. */
+.sd {
+  --sd-black: #0a0a0b;
+  --sd-coal: #151517;
+  --sd-silver: #c3c6cb;
+  --sd-steel: #8d9198;
+  --sd-white: #f7f7f5;
+  --sd-line: #2c2d31;
+  --sd-slash: #e03a3e; /* the one red: the slash, and nothing else */
+}

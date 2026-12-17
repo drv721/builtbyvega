@@ -67,6 +67,8 @@ The renders shown on the page (AI concept renders; lettering and kanji are AI-ge
 
 It never launched. It didn't have to. It showed how fast an idea becomes something real, with the right partner asking the right questions. That's the work we do for you.
 
+Read the full case study: https://builtbyvega.com/southside-drops/
+
 ## Meet the founder
 
 Dan Vega is a career marketer, specializing in branding, marketing, partnerships, customer acquisition & social impact. Combining his decades of experience with the latest tools and resources, Dan builds programs and campaigns that just make sense.

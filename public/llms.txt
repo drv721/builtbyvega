@@ -10,6 +10,8 @@ Built by Vega helps small businesses and community projects with customer experi
 - [Home](https://builtbyvega.com/): the same page for people
 - [Sample client dashboard](https://builtbyvega.com/sample-dashboard): a read-only example with a made-up business and data
 - [Brand book](https://builtbyvega.com/brand/): our own brand guidelines (logo, color, type, voice), a sample of what a client gets
+- [Southside Drops case study](https://builtbyvega.com/southside-drops/): a spec streetwear concept built with AI tools in 12 hours; a concept, not licensed by or affiliated with MLB, the Chicago White Sox or Munetaka Murakami
+- [Southside Drops store concept](https://builtbyvega.com/southside-drops/shop/): the same concept shown as a store; nothing is for sale
 
 ## Contact
 
