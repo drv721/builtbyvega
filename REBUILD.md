@@ -332,7 +332,7 @@ No copy changed, so index.md and llms.txt are unchanged.
 - Southside Drops went live Dec 16 (Chicago time): main fast-forwarded to 63a2c2a, Cloudflare version fb2322b0 at 100%.
 
 ### Dec 17, 2026: Southside Drops fixes after go-live (preview)
-- Jersey number: Murakami wears No. 5 with the White Sox, so the Shogun jersey render's 55 now reads 5. No copy, alt text or product name said 55. The fix keeps one of the render's own silver 5s, centered, over fabric copied from lower on the same jersey; no AI image tool. The front chest still has a garbled AI patch that starts with a 5.
+- Jersey number: Murakami wears No. 5 with the White Sox, so the Shogun jersey render's 55 now reads 5. No copy, alt text or product name said 55. The fix keeps one of the render's own silver 5s, centered, over fabric copied from lower on the same jersey; no AI image tool. The front chest still has a garbled AI patch that starts with a 5. Daniel approved the edited render on Dec 17 (keep the 5).
 - Shinobi: 忍 becomes 忍び (the word, not the single character) in real type: the Shinobi kanji chip on the case study, and the Shinobi tile and product heading on the store. び added to the Noto Sans JP subset. The snapback render has two drawn, garbled characters on its side; left as is.
 - AI first take: src/idea.js has Daniel's new instructions (community first, real people as the story, partners, rituals, earned attention, honest seeds; never a name or a promised result; three worked examples). Nothing else in the file changed. Still off: no key, no daily cap, migration 0002 not applied.
 - Left alone at Daniel's word: 南側 in the logo, 速 on the Shinobi line, the $45 price.
