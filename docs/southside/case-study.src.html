@@ -86,19 +86,10 @@ img{max-width:100%;height:auto;display:block}
 .open .btn.ghost{background:transparent;color:var(--on-button)}
 @media (max-width:860px){.open .in{grid-template-columns:1fr}}
 
-/* The home plate: drawn in code, Shogun palette */
-.stage{position:relative;aspect-ratio:4/3;background:var(--l-bg);color:var(--l-ink);border:1px solid var(--l-rule);overflow:hidden}
-.stage .tag{position:absolute;left:18px;top:14px;font:500 .72rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--l-mute)}
-.stage .tag b{color:var(--l-ink);font-weight:500}
-.scene{position:absolute;inset:0;perspective:900px;perspective-origin:50% 30%}
-.dirt{position:absolute;left:50%;top:66%;width:78%;aspect-ratio:2.6/1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--l-rule)}
-.plate{position:absolute;left:50%;top:62%;width:34%;aspect-ratio:1/1;margin-left:-17%;margin-top:-17%;transform-style:preserve-3d;transform:rotateX(64deg) rotateZ(-14deg)}
-.plate i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 50%,50% 100%,0 50%);background:var(--l-rule)}
-.plate i:nth-child(n+4){background:var(--l-mute)}
-.plate i:last-child{background:var(--l-ink)}
-.stage.play .plate{animation:plate .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes plate{from{transform:rotateX(64deg) rotateZ(-48deg)}to{transform:rotateX(64deg) rotateZ(-14deg)}}
-@media (prefers-reduced-motion:reduce){.stage .plate{animation:none!important}}
+/* The Southside Drops logo on its own black (Shogun palette, from concept.css) */
+.mark-tile{background:var(--sd-black);border:1px solid var(--sd-line);aspect-ratio:4/3;display:grid;place-items:center;padding:clamp(28px,6vw,64px)}
+.mark-tile img{width:100%;height:auto;display:block}
+@media (max-width:860px){.mark-tile{aspect-ratio:auto;padding:44px 32px}}
 
 /* The five lines: each slide keeps its own palette */
 .lines-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
@@ -211,12 +202,8 @@ textarea.input{min-height:132px;resize:vertical}
         <a class="btn ghost" href="#lines">The five lines</a>
       </div>
     </div>
-    <div class="stage l-shogun" id="stage">
-      <p class="tag"><b>Southside Drops</b> · Home plate</p>
-      <div class="scene" role="img" aria-label="Drawing of a home plate in black, silver and red">
-        <div class="dirt"></div>
-        <div class="plate"><i style="transform:translateZ(0)"></i><i style="transform:translateZ(2px)"></i><i style="transform:translateZ(4px)"></i><i style="transform:translateZ(6px)"></i><i style="transform:translateZ(8px)"></i><i style="transform:translateZ(10px)"></i><i style="transform:translateZ(12px)"></i></div>
-      </div>
+    <div class="mark-tile sd">
+      <img src="/southside-drops/logo.svg" width="1026" height="367" alt="Southside Drops logo: a red seal with the kanji 南側 beside the words Southside Drops">
     </div>
   </div>
 </section>
@@ -485,15 +472,6 @@ textarea.input{min-height:132px;resize:vertical}
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  // Home plate: settles into place once when the stage comes into view.
-  var stage = document.getElementById('stage');
-  if (!reduce.matches && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { io.disconnect(); stage.classList.add('play'); }
-    }, { threshold: 0.5 });
-    io.observe(stage);
-  }
 
   // The closer. The lead form posts to /api/lead (src/worker.js). When /api/idea is on
   // (Claude API key and daily cap set in Cloudflare), "Get a first take" appears as well.
