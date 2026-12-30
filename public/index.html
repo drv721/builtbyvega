@@ -1114,7 +1114,7 @@ dialog.panel .about-text p { color: var(--muted); }
 /* December 30 visual review: use the modal's serif headline / sans intro hierarchy. */
 .hero .hero-intro { max-width: 100%; }
 .hero-intro h2 { font: 400 clamp(1.75rem, 4.6vh, 3rem)/1.05 var(--font-display); letter-spacing: -.01em; text-wrap: balance; }
-.hero-intro p { margin-top: 12px; font: 400 var(--t-body)/1.5 var(--font-body); color: var(--muted); max-width: 52ch; text-wrap: pretty; }
+.hero-intro p { margin-top: 12px; font: 400 var(--t-body)/1.5 var(--font-body); color: var(--muted); max-width: 52ch; text-wrap: balance; }
 dialog.panel #services .section-head { margin-bottom: clamp(20px, 3vh, 32px); }
 dialog.panel #services .service { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 10px; align-content: start; }
 dialog.panel #services .service .label { font: 500 .875rem/1.35 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); text-wrap: balance; white-space: normal; }
@@ -1131,8 +1131,10 @@ dialog.panel #services .motto { font-style: normal; }
 #process .dash-text h3 { margin: 0; }
 #process .dash-text p:not(.label) { max-width: none; }
 #process .dash-text .text-link { width: fit-content; margin: 0; }
-#proof .section-head p:not(.label) { max-width: none; text-wrap: pretty; }
+#proof .section-head p:not(.label) { max-width: none; text-wrap: balance; }
+dialog.panel .about-text p:last-of-type { text-wrap: balance; }
 @media (min-width: 960px) {
+  dialog.panel .section-head p:not(.label) { max-width: none; }
   dialog.panel #services .services-grid { grid-template-rows: auto auto auto 1fr auto; row-gap: 10px; }
   dialog.panel #services .service { grid-row: span 5; grid-template-rows: subgrid; padding-block: 22px; }
   dialog.panel #services .service:last-child { padding-right: 0; }
@@ -1143,11 +1145,17 @@ dialog.panel #services .motto { font-style: normal; }
 @media (max-width: 959px) {
   .hero-intro h2 { font-size: clamp(1.75rem, 6.8vw, 2.5rem); }
   .hero-intro p { font-size: var(--t-body); }
+  dialog.panel .section-head p:not(.label) { text-wrap: balance; }
   dialog.panel #services .services-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
   dialog.panel #services .service { padding: 20px 0; border: 0; border-top: 1px solid var(--card-line); }
-  dialog.panel #services .service .start-with a { min-height: 36px; }
+  dialog.panel #services .service .start-with a { display: inline-flex; align-items: center; min-height: 44px; }
   dialog.panel #services .v-preview { display: block; }
   dialog.panel #services .v-preview h3 { margin-bottom: 8px; }
+}
+@media (max-width: 429px) {
+  .panel-foot-row { gap: 8px; }
+  .panel-steps { gap: 8px; }
+  .panel-foot .btn { padding-inline: 12px; font-size: .875rem; }
 }
 </style>
 </head>
