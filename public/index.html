@@ -1157,6 +1157,18 @@ dialog.panel .about-text p:last-of-type { text-wrap: balance; }
   .panel-steps { gap: 8px; }
   .panel-foot .btn { padding-inline: 12px; font-size: .875rem; }
 }
+
+/* Mobile: let visitors explore the section list before the conversation prompt. */
+.mobile-idea-slot { display: none; }
+@media (max-width: 959px) {
+  .index { min-height: 0; padding-bottom: 0; }
+  .index-row { padding-bottom: 0; }
+  .tiles li { flex: none; }
+  .mobile-idea-slot { display: block; padding-block: 26px 28px; }
+  .mobile-idea-slot .idea-line { margin: 0; max-width: none; }
+  .mobile-idea-slot .idea-head { padding-bottom: 8px; }
+}
+
 </style>
 </head>
 <body>
@@ -1232,6 +1244,7 @@ dialog.panel .about-text p:last-of-type { text-wrap: balance; }
       <ol class="tiles"><li><a class="tile" href="#approach"><span class="tile-n">01</span><span class="tile-t">Our Approach</span><span class="tile-d">Timeless by design. Forward by nature.</span><span class="tile-tag">4 principles</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li><li><a class="tile" href="#services"><span class="tile-n">02</span><span class="tile-t">What We Do</span><span class="tile-d">From your first idea to your next stage of growth.</span><span class="tile-tag">3 services</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li><li><a class="tile" href="#process"><span class="tile-n">03</span><span class="tile-t">How We Work</span><span class="tile-d">Great work starts with a conversation.</span><span class="tile-tag">4 steps · dashboard</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li><li><a class="tile" href="#proof"><span class="tile-n">04</span><span class="tile-t">Our Work</span><span class="tile-d">Ideas in action.</span><span class="tile-tag">7 parts</span><span class="tile-go" aria-hidden="true">&rarr;</span></a></li></ol>
     </div>
   </nav>
+  <div class="mobile-idea-slot wrap" id="mobile-idea-slot"></div>
 <dialog class="panel" id="panel-approach" tabindex="-1" aria-labelledby="approach-title">
   <div class="panel-bar"><div class="wrap panel-bar-row"><span class="panel-grip" aria-hidden="true"></span><p class="panel-label">01 / 04 · Our Approach</p><button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></div>
   <div class="panel-body">
@@ -1752,6 +1765,20 @@ dialog.panel .about-text p:last-of-type { text-wrap: balance; }
 
   // April preview: the idea line in the hero carries its words into the form's message.
   var ideaLine = document.getElementById('idea-line');
+  // The same form is moved rather than duplicated, preserving field values and all event handlers.
+  if (ideaLine) {
+    var home = document.createComment('conversation form desktop position');
+    ideaLine.before(home);
+    var mobileIdeaSlot = document.getElementById('mobile-idea-slot');
+    var ideaMobile = window.matchMedia('(max-width: 959px)');
+    function placeIdea() {
+      if (ideaMobile.matches) mobileIdeaSlot.appendChild(ideaLine);
+      else home.after(ideaLine);
+    }
+    placeIdea();
+    if (ideaMobile.addEventListener) ideaMobile.addEventListener('change', placeIdea);
+    else ideaMobile.addListener(placeIdea);
+  }
   if (ideaLine) ideaLine.addEventListener('submit', function (e) {
     e.preventDefault();
     var q = document.getElementById('idea-q').value.trim(), m = document.getElementById('f-message');
