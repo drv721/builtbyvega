@@ -6,53 +6,77 @@ The same words as https://builtbyvega.com/, in plain text.
 
 ## Ideas, activated.
 
-You have the idea, we bring it to life. Whether it's a new product or service, a community project or the next chapter of a business you already run.
+Big-brand thinking for small businesses and nonprofits.
+
+We find opportunities, build brands, create experiences and put technology to work so you can spend more time doing what you do best.
+
+What are you working on?
+
+Tell us about your idea, your business or something that's getting in your way.
+
+[Start a conversation](https://builtbyvega.com/#idea) · [Explore our work](https://builtbyvega.com/#proof)
 
 ## Our Approach
 
-You're the expert at what you do. We're the experts behind it.
+Timeless by design. Forward by nature.
 
-We combine real-world experience with the latest technology to build your behind-the-scenes team, so you can grow at your own pace.
+Good ideas are grounded in what we know, inspired by what's possible and built to last.
 
-- **Partners, not vendors.** We learn how your business runs before we recommend anything. Your goals set the plan, not our tool list.
-- **Results you can see.** Every project starts with your definition of success: more leads, faster replies, hours back in your week. Then we measure against it.
-- **Technology as a tool.** AI earns a spot in your business only when it saves time or reaches more customers.
-- **People first.** You get a human touch, and nothing goes out in your name without your OK.
+- **Understand first.** We start by listening, researching and asking the right questions. Your goals shape our recommendations.
+- **Build with purpose.** We develop ideas, strategies and experiences around the people you're trying to reach and the results you want to achieve.
+- **Innovate thoughtfully.** We're not afraid to try something new. But technology, trends and tools must earn their place.
+- **Grow together.** We measure what matters, learn from what works and adapt as your business evolves. You remain in control.
 
 ## What We Do
 
-Three ways we give you your time back.
+From your first idea to your next stage of growth.
 
-### 01. Customer experience & marketing: Meet V
+Start wherever you are. We can help with one challenge or bring all three together.
 
-V is the AI assistant we build into your business. It answers customers, follows up on leads and keeps your marketing on schedule, even when you're busy.
+### Build it.
 
-Built by Vega. Run by V.
+I have an idea. Help me make it real.
 
-### 02. Brand: Brand builds
-
-We design your brand identity, online and offline, and put it everywhere your customers are already looking.
+We turn ideas into brands, products, experiences and digital solutions with a clear purpose and a personality of their own.
 
 See our own brand book: https://builtbyvega.com/brand/
 
-### 03. Growth: Marketing & partnership strategy
+### Grow it.
 
-For a growing business or a community project, we find where your people are, then build the campaigns and partnerships that bring them to you.
+I've built something. Help me reach more people.
+
+We develop marketing strategies, campaigns, partnerships and experiences that connect you with the right people.
+
+### Streamline it.
+
+I'm spending too much time doing everything myself.
+
+We find smarter ways to manage everyday work, improve customer experiences and make technology work for your business.
+
+### Meet V.
+
+Our AI assistant, currently in development, is designed to help coordinate projects, support marketing and manage everyday tasks, with people guiding the decisions.
 
 You decide. We do the work.
 
 ## How We Work
 
-Four steps, no surprises.
+Great work starts with a conversation.
 
-1. **A conversation.** We learn your business and where the work piles up.
-2. **A plan in writing.** Scope and timeline, agreed before any work starts.
-3. **The build.** Tested on real situations before it goes live.
-4. **The relationship.** Your success is vital to our mission, so our work evolves to meet the needs of your growing business.
+Every business is different. Our process gives us direction without limiting what's possible.
 
-**You see every step.** Every client receives a private dashboard detailing each step of the project: where it stands, what's next and what needs your OK. See a sample dashboard: https://builtbyvega.com/sample-dashboard
+1. **Discover.** We get to know your business, your audience, your challenges and your ambitions. We research before we recommend.
+2. **Plan.** Together, we agree on what success looks like, what we'll deliver, how much it will cost and when it will be ready.
+3. **Build.** We bring the ideas to life, test them, refine them and make sure they work before going live.
+4. **Evolve.** We learn from the results, look for new opportunities and adapt as your needs change.
 
-## Proof of concept: From a random text to a brand concept in 12 hours.
+**No guessing. No surprises.** You'll know where things stand, what's next and what needs your approval. Explore a sample client dashboard: https://builtbyvega.com/sample-dashboard
+
+## Our Work
+
+Ideas in action.
+
+### From a random text to a brand concept in 12 hours.
 
 Ideas don't wait for a meeting. This one started in a hospital waiting room.
 
@@ -65,22 +89,32 @@ Ideas don't wait for a meeting. This one started in a hospital waiting room.
 
 The renders shown on the page (AI concept renders; lettering and kanji are AI-generated, unverified and not final art): Shogun graphic tee (Firefly), Shogun hoodie (Firefly), Shogun sleeveless jersey (Firefly), Shinobi mask-eye snapback (Leonardo), Sakura Bomber (Leonardo), Cherry Blossom women's kimono jacket (Leonardo), Cherry Blossom men's kimono jersey (Firefly), Merciless kanji-stack tee (Leonardo), Nippon sling bag (ChatGPT, Dan's direction), Nippon transit tee (Gemini).
 
-It never launched. It didn't have to. It showed how fast an idea becomes something real, with the right partner asking the right questions. That's the work we do for you.
+**More than a creative experiment.** Southside Drops shows how a conversation can become a fully imagined brand, product collection and digital experience. It was a concept, not a commercial launch. What mattered was seeing the possibilities and bringing them to life.
 
-Read the full case study: https://builtbyvega.com/southside-drops/
+Explore the full case study: https://builtbyvega.com/southside-drops/
 
-## Meet the founder
+## Meet the founder.
 
-Dan Vega is a career marketer, specializing in branding, marketing, partnerships, customer acquisition & social impact. Combining his decades of experience with the latest tools and resources, Dan builds programs and campaigns that just make sense.
+Dan Vega has spent decades finding opportunities, solving problems and bringing ideas to life through branding, marketing, partnerships and customer experiences.
 
-A native of NYC, Dan now calls Chicago home and is devoted to allowing small business owners and nonprofits to focus on what they do best, serving their communities.
+His career spans national brands, local communities and nonprofit organizations, including T-Mobile and Welcome.US.
 
-In his spare time, Dan is a passionate NY Mets fan, sharing his thoughts and opinions on his [Substack](https://substack.com/@metboogie).
+Born and raised in the Bronx and now based in Chicago, Dan created Built by Vega to bring that experience to small businesses and nonprofits that don't have the resources of a big brand but have ambitions of their own.
 
-## What's Your Idea?
+He believes the best ideas come from curiosity, collaboration and the willingness to look at things differently.
 
-Let's find the work you shouldn't be doing yourself.
+### Beyond the work.
 
-- Form: https://builtbyvega.com/#idea
+A lifelong Mets fan, Dan also explores his passion for baseball through his writing on [Substack](https://substack.com/@metboogie).
+
+## Let's talk about what's possible.
+
+An idea, a challenge or something you haven't quite figured out yet. You don't need a polished brief to start a conversation.
+
+Tell us what you're working on.
+
+A new idea · An existing business · A community project · Something else
+
+- [Start a conversation](https://builtbyvega.com/#idea)
 - Email: dan@builtbyvega.com
 - Privacy: https://builtbyvega.com/privacy/
