@@ -1157,6 +1157,66 @@ dialog.panel .about-text p:last-of-type { text-wrap: balance; }
   .panel-steps { gap: 8px; }
   .panel-foot .btn { padding-inline: 12px; font-size: .875rem; }
 }
+
+/* Mobile editorial alternative. Desktop keeps the existing native dialogs. */
+@media (max-width: 959px) {
+  html.mobile-reading { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h, 84px) + 12px); }
+  html.mobile-reading .hero { padding-block: 30px 20px; }
+  html.mobile-reading .hero h1 { font-size: clamp(3.5rem, 16vw, 6rem); }
+  html.mobile-reading .hero-intro h2 { font-size: clamp(1.875rem, 7.5vw, 2.75rem); }
+  html.mobile-reading .hero-intro p { text-wrap: pretty; }
+  html.mobile-reading .index { display: block; min-height: 0; padding-bottom: 30px; }
+  html.mobile-reading .index-row { display: block; }
+  html.mobile-reading .tiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid var(--card-line); }
+  html.mobile-reading .tiles li { display: block; min-width: 0; }
+  html.mobile-reading .tiles li .tile { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px; min-height: 70px; padding: 10px 8px 12px 0; border-top: 0; border-bottom: 1px solid var(--card-line); align-content: center; }
+  html.mobile-reading .tiles li:nth-child(even) .tile { padding-inline: 12px 0; border-left: 1px solid var(--card-line); }
+  html.mobile-reading .tile-t { grid-column: 1; font-size: 1.25rem; }
+  html.mobile-reading .tile-n { grid-column: 1; font-size: .6875rem; }
+  html.mobile-reading .tile-go { grid-column: 2; grid-row: 2; font-size: .95rem; }
+  html.mobile-reading .section { padding: clamp(32px, 7vw, 56px) 0; border-top: 1px solid var(--card-line); }
+  html.mobile-reading .section-head { display: grid; gap: 12px; margin-bottom: 24px; }
+  html.mobile-reading .section-head.fit { width: auto; }
+  html.mobile-reading .section-head.fit p:not(.label) { width: auto; min-width: 0; }
+  html.mobile-reading .section-head h2, html.mobile-reading .about h2, html.mobile-reading .contact-aside h2 { font-size: clamp(2.1rem, 8vw, 3.4rem); max-width: none; line-height: 1.08; }
+  html.mobile-reading #approach-title { font-size: clamp(2.1rem, 8vw, 3.4rem); }
+  html.mobile-reading .sec-label { display: block; color: var(--accent); }
+  html.mobile-reading .sec-label::before { content: none; }
+  html.mobile-reading .pillars, html.mobile-reading .steps { gap: 0; grid-template-columns: minmax(0,1fr); }
+  html.mobile-reading .pillars li, html.mobile-reading .steps li { padding: 15px 0; border-top: 1px solid var(--line); }
+  html.mobile-reading .pillars li:last-child, html.mobile-reading .steps li:last-child { border-bottom: 0; }
+  html.mobile-reading .pillars h3, html.mobile-reading .steps h3 { font-size: 1.625rem; margin-bottom: 6px; }
+  html.mobile-reading .pillars p, html.mobile-reading .steps p { font-size: var(--t-body); }
+  html.mobile-reading .services-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  html.mobile-reading .service { padding: 20px; display: grid; gap: 8px; background: var(--bg); }
+  html.mobile-reading .service .label { font: 500 .875rem/1.35 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); white-space: normal; }
+  html.mobile-reading .service h3 { font-size: 2rem; margin: 0; }
+  html.mobile-reading .service .service-need { font-weight: 600; color: var(--text); margin: 0; }
+  html.mobile-reading .service .start-with { margin: 0; }
+  html.mobile-reading .v-preview { display: block; margin-top: 24px; padding: 18px 0 0; }
+  html.mobile-reading .v-preview h3 { font-size: 1.75rem; margin-bottom: 8px; }
+  html.mobile-reading .motto { padding: 20px 0 28px; border-bottom: 0; font-size: 1.75rem; }
+  html.mobile-reading #process .dash { margin-top: 28px; }
+  html.mobile-reading #process .dash-text { display: grid; gap: 8px; }
+  html.mobile-reading .player { max-width: 100%; overflow: hidden; }
+  html.mobile-reading #proof .section-head p { text-wrap: pretty; }
+  html.mobile-reading .about-body { gap: 20px; }
+  html.mobile-reading .founder-photo { width: min(100%, 280px); }
+  html.mobile-reading .about h2 { margin: 12px 0 20px; }
+  html.mobile-reading .about-text p { color: var(--muted); }
+  html.mobile-reading .about-text h3 { font-size: 1.75rem; }
+  html.mobile-reading .contact { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  html.mobile-reading .contact .card { min-width: 0; padding: 0; border: 0; }
+  html.mobile-reading #send { width: 100%; }
+  html.mobile-reading .mobile-chapter { min-width: 0; }
+  html.mobile-reading .nav a[aria-current="location"] { color: var(--accent); }
+}
+@media (max-width: 359px) {
+  html.mobile-reading .tile-t { font-size: 1.125rem; }
+  html.mobile-reading .service { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html.mobile-reading { scroll-behavior: auto; } }
+
 </style>
 </head>
 <body>
@@ -1574,7 +1634,7 @@ dialog.panel .about-text p:last-of-type { text-wrap: balance; }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a || e.defaultPrevented) return;
+    if (!a || e.defaultPrevented || root.classList.contains('mobile-reading')) return;
     setTimeout(function () { history.replaceState(null, '', location.pathname + location.search); }, 0);
   });
 
@@ -1701,6 +1761,14 @@ dialog.panel .about-text p:last-of-type { text-wrap: balance; }
     if (t && t !== p.querySelector('section')) t.scrollIntoView({ block: 'start' }); else b.scrollTop = 0;
   }
   function openTo(id) {
+    if (root.classList.contains('mobile-reading')) {
+      var target = document.getElementById(id);
+      if (target) {
+        if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+        target.scrollIntoView({block:'start', behavior:reduce?'instant':'smooth'});
+      }
+      return;
+    }
     var p = panelOf(id); if (!p) return;
     if (openP) history.replaceState({ panel: id }, '', '#' + id); else history.pushState({ panel: id }, '', '#' + id);
     showPanel(p, id);
@@ -1714,6 +1782,7 @@ dialog.panel .about-text p:last-of-type { text-wrap: balance; }
     if (history.state && history.state.panel) history.back(); else { closeNow(); history.replaceState(null, '', location.pathname + location.search); }
   }
   window.addEventListener('popstate', function () {
+    if (root.classList.contains('mobile-reading')) return;
     var id = location.hash.slice(1), p = panelOf(id);
     if (p) showPanel(p, id); else closeNow();
   });
@@ -1745,6 +1814,46 @@ dialog.panel .about-text p:last-of-type { text-wrap: balance; }
     }
     bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
   });
+  // On narrow screens, move the original section nodes into the reading flow.
+  // No duplicated IDs or content: the same nodes are restored to their original dialogs on desktop.
+  var mobileMedia = window.matchMedia('(max-width: 959px)');
+  var keepPanels = new URLSearchParams(location.search).get('mobile') === 'panels';
+  var chapters = Array.from(document.querySelectorAll('dialog.panel')).map(function(p) {
+    return { panel:p, body:p.querySelector('.panel-body'), slot:null };
+  });
+  function syncReadingLayout() {
+    var reading = mobileMedia.matches && !keepPanels;
+    if (reading === root.classList.contains('mobile-reading')) return;
+    if (reading) {
+      closeNow();
+      root.classList.add('mobile-reading');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+      chapters.forEach(function(c) {
+        c.slot = document.createElement('div'); c.slot.className = 'mobile-chapter';
+        c.panel.insertAdjacentElement('afterend',c.slot);
+        while (c.body.firstChild) c.slot.appendChild(c.body.firstChild);
+        c.panel.dispatchEvent(new Event('panelopen'));
+      });
+      if (location.hash) requestAnimationFrame(function() {
+        var target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView({block:'start',behavior:'instant'});
+      });
+    } else {
+      chapters.forEach(function(c) {
+        if (!c.slot) return;
+        while (c.slot.firstChild) c.body.appendChild(c.slot.firstChild);
+        c.slot.remove(); c.slot = null;
+      });
+      root.classList.remove('mobile-reading');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var id = location.hash.slice(1), p = panelOf(id);
+      if (p) showPanel(p,id);
+    }
+    headerHeight();
+  }
+  syncReadingLayout();
+  if (mobileMedia.addEventListener) mobileMedia.addEventListener('change',syncReadingLayout);
+  else mobileMedia.addListener(syncReadingLayout);
   (function () {
     var id = location.hash.slice(1);
     if (panelOf(id)) { history.replaceState(null, '', location.pathname + location.search); openTo(id); }
