@@ -1025,15 +1025,12 @@ a.status:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 }
 
 /* Dan, Dec 11 fourth review (iPhone) */
-.foot-status { display: none; }
 @media (max-width: 959px) {
   /* No About in the bar (it stays in the menu) */
   .head-about { display: none; }
   .header-row > .menu-btn, html.js .site-header .menu-btn { margin-left: auto; }
-  /* Footer: the "Taking new projects" stamp in place of the seal */
+  /* Footer: keep the mobile footer simple. */
   .site-footer .footer-row img { display: none; }
-  .foot-status { display: inline-flex; align-items: center; min-height: 32px; padding: 5px 9px 5px 8px; border: 1px solid var(--accent); color: var(--accent); font: 500 .6875rem/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
-  .foot-status::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border-radius: 50%; background: var(--accent); }
   /* How We Work: tighter steps so "Your dashboard" shows above the card's foot */
   dialog.panel #process.section { padding-top: 20px; }
   dialog.panel #process .section-head { margin-bottom: 12px; }
@@ -1062,7 +1059,7 @@ a.status:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 @media (max-width: 959px) {
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); }
 }
-/* Phones: the stamp lives in the footer only */
+/* Phones: no duplicate availability stamp in the hero. */
 .hero-kicker { display: none; }
 /* Phones: the contents and footer fill the second screen exactly (header and footer heights set by the script) */
 @media (max-width: 959px) {
@@ -1546,7 +1543,6 @@ dialog.panel .about-text p:last-of-type { text-wrap: balance; }
 <footer class="site-footer">
   <div class="wrap footer-row">
     <img src="/brand/bbv-seal-light-aishu.svg" alt="Built by Vega seal" width="120" height="120">
-    <a class="status foot-status" href="#idea">Taking new projects</a>
     <p class="place">Chicago · New York City</p>
     <div class="meta">
       <a class="email" href="mailto:dan@builtbyvega.com">dan@builtbyvega.com</a>
