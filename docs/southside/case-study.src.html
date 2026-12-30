@@ -176,6 +176,12 @@ textarea.input{min-height:132px;resize:vertical}
 .foot .meta a{color:var(--text);text-decoration:none}
 @media (hover:hover) and (pointer:fine){.foot .meta a:hover{color:var(--accent)}}
 .foot .disc{flex-basis:100%;margin:8px 0 0;font-size:.875rem;color:var(--muted);font-style:italic}
+.business-plan .lead{max-width:56ch}
+.plan-part{border-top:1px solid var(--line);padding:clamp(24px,3.8vw,44px) 0;margin:0}
+.plan-part h3{font-size:clamp(1.65rem,2.6vw,2.15rem);margin:0 0 16px;color:var(--accent)}
+.plan-part .risks{margin-top:12px}
+.plan-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:24px;margin:0}
+@media(max-width:520px){.plan-cta .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -345,10 +351,13 @@ textarea.input{min-height:132px;resize:vertical}
   </div>
 </section>
 
-<section class="sec" aria-labelledby="money-title">
+<section class="sec business-plan" id="business-plan" aria-labelledby="business-title">
   <div class="in">
-    <div class="sec-head"><p class="lab">05</p><h2 id="money-title">The money, roughly</h2></div>
-    <p class="lead">A 100-tee drop clears about $3,400 before shipping, packaging and marketing. Every number below is illustrative, and the $45 price is our assumption.</p>
+    <div class="sec-head"><p class="lab">05</p><h2 id="business-title">The business plan</h2></div>
+    <p class="lead">If we took Southside Drops from idea to activation, here is how we would think about the business: the numbers, the competition and what needs to be in place before launch.</p>
+    <div class="plan-part" aria-labelledby="money-title">
+    <h3 id="money-title">The money</h3>
+    <p>A 100-tee drop sold in full would leave about $3,400 before shipping, packaging, marketing and the other costs listed below. This is an illustrative model, not a sales forecast. The $45 price is our assumption.</p>
     <table class="tbl">
       <thead><tr><th scope="col">Line</th><th scope="col">Amount</th><th scope="col">Basis</th></tr></thead>
       <tbody>
@@ -361,34 +370,31 @@ textarea.input{min-height:132px;resize:vertical}
       </tbody>
     </table>
     <p style="margin-top:24px">Print on demand skips the inventory: Printful lists the same tee at $12.25 one at a time, which leaves about $31 a tee before shipping. Not counted: shipping, packaging, ads, returns and sales tax.</p>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="comp-title">
-  <div class="in">
-    <div class="sec-head"><p class="lab">06</p><h2 id="comp-title">The competition</h2></div>
+    </div>
+    <div class="plan-part" aria-labelledby="comp-title">
+      <h3 id="comp-title">The competition</h3>
     <div class="two">
       <p>Official merch already sells Murakami. Nike lists his licensed tees at $50, and a store listing title shows a Nike kanji name and number tee (we couldn't open the page). A concept has to tell a story the official line doesn't.</p>
       <p>Japanese ballpark culture shaped the range. Fans wave player towels in the seventh inning and bang plastic mini bats together, so the lines include chant towels and mini souvenir bats (<a href="https://www.ticketsinjapan.com/en/articles/cheering_japanese_baseball_127062/" rel="noopener">Tickets in Japan</a>, <a href="https://www.japan.travel/en/guide/japan-baseball/" rel="noopener">Japan National Tourism Organization</a>).</p>
     </div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="risk-title">
-  <div class="in">
-    <div class="sec-head"><p class="lab">07</p><h2 id="risk-title">Risks and rights</h2></div>
+    </div>
+    <div class="plan-part" aria-labelledby="risk-title">
+      <h3 id="risk-title">Risks and rights</h3>
     <ul class="risks">
       <li><b>AI art</b>The renders show the design direction, not production art. Lettering and kanji get reset by hand.</li>
       <li><b>Language</b>A native Japanese speaker reviews every character before anything is printed.</li>
       <li><b>Timing</b>The 2027 season start depends on how the lockout ends.</li>
       <li><b>Tool terms</b>Each image tool has its own rules on commercial use, so check them before any sale.</li>
+      <li><b>Permissions</b>Before a commercial launch, confirm the rights to use any player identity, team references and other protected material.</li>
     </ul>
+    </div>
+    <div class="store-cta plan-cta"><p>See how the brand and launch plan could come together as a shopping experience.</p><a class="btn" href="/southside-drops/shop/">See it as a store</a></div>
   </div>
 </section>
 
 <section class="sec" aria-labelledby="you-title">
   <div class="in">
-    <div class="sec-head"><p class="lab">08</p><h2 id="you-title">What this means for your business</h2></div>
+    <div class="sec-head"><p class="lab">06</p><h2 id="you-title">What this means for your business</h2></div>
     <p class="lead">The same sprint works on your idea. In days, not months: a name, a brand system, product or service mockups, a launch calendar and a rough model of the money.</p>
     <p>AI handles the volume. We handle the judgment: what to cut, what's true and what's worth building.</p>
   </div>

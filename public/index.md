@@ -70,7 +70,7 @@ Every business is different. Our process gives us direction without limiting wha
 3. **Build.** We bring the ideas to life, test them, refine them and make sure they work before going live.
 4. **Evolve.** We learn from the results, look for new opportunities and adapt as your needs change.
 
-**No guessing. No surprises.** You'll know where things stand, what's next and what needs your approval. Explore a sample client dashboard: https://builtbyvega.com/sample-dashboard
+**No guessing. No surprises.** You'll know where things stand, what's next and what needs your approval. See how it works: https://builtbyvega.com/sample-dashboard
 
 ## Our Work
 
@@ -118,3 +118,4 @@ A new idea · An existing business · A community project · Something else
 - [Start a conversation](https://builtbyvega.com/#idea)
 - Email: dan@builtbyvega.com
 - Privacy: https://builtbyvega.com/privacy/
+
